@@ -1,9 +1,11 @@
 import type { Handle, RemixNode } from 'remix/ui'
-import { css } from 'remix/ui'
+import { css, on } from 'remix/ui'
 
 export interface ToggleProps {
   children?: RemixNode
   pressed?: boolean
+  defaultPressed?: boolean
+  onPressedChange?: (pressed: boolean) => void
   disabled?: boolean
   size?: 'default' | 'sm' | 'lg'
   variant?: 'default' | 'outline'
@@ -38,7 +40,6 @@ const toggleStyles = css({
   borderRadius: 'var(--radius)',
   fontWeight: 500,
   cursor: 'pointer',
-  backgroundColor: 'transparent',
   border: 'none',
   outline: 'none',
   transition: 'background-color 150ms ease, color 150ms ease',
@@ -48,16 +49,29 @@ const toggleStyles = css({
 })
 
 export function Toggle(handle: Handle<ToggleProps>) {
+  let internalPressed = handle.props.defaultPressed ?? handle.props.pressed ?? false
   return () => {
     let { pressed, disabled, size = 'default', variant = 'default', children } = handle.props
-
+    let currentPressed = pressed ?? internalPressed
     return (
       <button
         type="button"
-        aria-pressed={pressed}
-        data-state={pressed ? 'on' : 'off'}
+        aria-pressed={currentPressed}
+        data-state={currentPressed ? 'on' : 'off'}
         disabled={disabled}
-        mix={[toggleStyles, variantStyles[variant], sizeStyles[size]]}
+        mix={[
+          toggleStyles,
+          variantStyles[variant],
+          sizeStyles[size],
+          on('click', () => {
+            let nextPressed = !currentPressed
+            if (handle.props.pressed === undefined) {
+              internalPressed = nextPressed
+              void handle.update()
+            }
+            handle.props.onPressedChange?.(nextPressed)
+          }),
+        ]}
       >
         {children}
       </button>

@@ -2,7 +2,8 @@ import type { Handle } from 'remix/ui'
 import { css } from 'remix/ui'
 
 export interface SkeletonProps {
-  className?: string
+  width?: string
+  height?: string
 }
 
 const skeletonStyles = css({
@@ -12,9 +13,13 @@ const skeletonStyles = css({
 })
 
 export function Skeleton(handle: Handle<SkeletonProps>) {
-  return () => {
-    return <div mix={skeletonStyles} />
-  }
+  return () => (
+    <div
+      aria-hidden="true"
+      mix={skeletonStyles}
+      style={{ width: handle.props.width ?? '100%', height: handle.props.height ?? '20px' }}
+    />
+  )
 }
 
 export { skeletonStyles }

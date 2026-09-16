@@ -36,6 +36,12 @@ export const theme = css({
 
   // Radius
   '--radius': '0.5rem',
+  '--code': '#0f172a',
+  '--code-foreground': '#f8fafc',
+  '--brand': '#7c3aed',
+  '--brand-foreground': '#ffffff',
+  '--brand-soft': '#f5f3ff',
+
 
   // Sidebar
   '--sidebar-background': '#fafafa',
@@ -75,6 +81,12 @@ export const theme = css({
     '--border': '#262626',
     '--input': '#262626',
     '--ring': '#d4d4d4',
+    '--code': '#111827',
+    '--code-foreground': '#f8fafc',
+    '--brand': '#a78bfa',
+    '--brand-foreground': '#171717',
+    '--brand-soft': '#211a36',
+
 
     '--sidebar-background': '#0a0a0a',
     '--sidebar-foreground': '#fafafa',
@@ -90,10 +102,17 @@ export const theme = css({
 
 export const baseStyles = css({
   '& *, & *::before, & *::after': { boxSizing: 'border-box' },
-  borderColor: 'var(--border)',
+  minHeight: '100%',
+  margin: 0,
+  backgroundColor: 'var(--background)',
   color: 'var(--foreground)',
   fontFamily:
-    "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif",
+    "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+  WebkitFontSmoothing: 'antialiased',
+  '& a': { color: 'inherit' },
+  '& button, & input, & textarea, & select': { font: 'inherit' },
+  '& button': { color: 'inherit' },
+  '& ::selection': { backgroundColor: 'var(--brand-soft)' },
 })
 
 export const radius = {

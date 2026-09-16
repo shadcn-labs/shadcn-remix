@@ -1,4 +1,9 @@
-import { Tabs, TabList, Tab, TabPanel } from 'remix/ui/tabs'
+import {
+  Tab as RemixTab,
+  TabList as RemixTabList,
+  TabPanel as RemixTabPanel,
+  Tabs as RemixTabs,
+} from 'remix/ui/tabs'
 import type { Handle, RemixNode } from 'remix/ui'
 import { css } from 'remix/ui'
 
@@ -20,7 +25,6 @@ const tabsStyles = css({
 const tabListStyles = css({
   display: 'inline-flex',
   alignItems: 'center',
-  gap: '0',
   backgroundColor: 'var(--muted)',
   borderRadius: 'var(--radius)',
   padding: '4px',
@@ -39,7 +43,7 @@ const tabStyles = css({
   backgroundColor: 'transparent',
   border: 'none',
   color: 'var(--muted-foreground)',
-  transition: 'background-color 150ms ease, color 150ms ease',
+  transition: 'background-color 150ms ease, color 150ms ease, box-shadow 150ms ease',
   outline: 'none',
   whiteSpace: 'nowrap',
   '&:hover': { color: 'var(--foreground)' },
@@ -47,7 +51,7 @@ const tabStyles = css({
   '&[data-state="active"]': {
     backgroundColor: 'var(--background)',
     color: 'var(--foreground)',
-    boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1)',
+    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.12)',
   },
   '&[data-disabled="true"]': { cursor: 'not-allowed', opacity: 0.5 },
 })
@@ -62,9 +66,8 @@ const tabPanelStyles = css({
 export function TabsComponent(handle: Handle<TabsComponentProps>) {
   return () => {
     let { defaultActiveTab, activeTab, onActiveTabChange, disabled, children } = handle.props
-
     return (
-      <Tabs
+      <RemixTabs
         defaultActiveTab={defaultActiveTab}
         activeTab={activeTab}
         onActiveTabChange={onActiveTabChange}
@@ -72,12 +75,35 @@ export function TabsComponent(handle: Handle<TabsComponentProps>) {
         mix={tabsStyles}
       >
         {children}
-      </Tabs>
+      </RemixTabs>
     )
   }
 }
 
-export { Tabs, TabList, Tab, TabPanel }
+export function TabList(handle: Handle<{ children?: RemixNode; ariaLabel?: string }>) {
+  return () => (
+    <RemixTabList aria-label={handle.props.ariaLabel} mix={tabListStyles}>
+      {handle.props.children}
+    </RemixTabList>
+  )
+}
+
+export function Tab(handle: Handle<{ children?: RemixNode; name: string; disabled?: boolean }>) {
+  return () => (
+    <RemixTab name={handle.props.name} disabled={handle.props.disabled} mix={tabStyles}>
+      {handle.props.children}
+    </RemixTab>
+  )
+}
+
+export function TabPanel(handle: Handle<{ children?: RemixNode; name: string }>) {
+  return () => (
+    <RemixTabPanel name={handle.props.name} mix={tabPanelStyles}>
+      {handle.props.children}
+    </RemixTabPanel>
+  )
+}
+
 export { tabListStyles as tabsListStyles }
 export { tabStyles as tabsTabStyles }
 export { tabPanelStyles as tabsPanelStyles }

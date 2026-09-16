@@ -1,27 +1,30 @@
 import {
-  Accordion,
-  AccordionItem,
-  AccordionTrigger,
-  AccordionContent,
+  Accordion as RemixAccordion,
+  AccordionContent as RemixAccordionContent,
+  AccordionItem as RemixAccordionItem,
+  AccordionTrigger as RemixAccordionTrigger,
 } from 'remix/ui/accordion'
 import type { Handle, RemixNode } from 'remix/ui'
 import { css } from 'remix/ui'
 
 export interface AccordionComponentProps {
-  defaultValue?: string[]
-  type?: 'multiple'
+  defaultValue?: string | string[]
+  type?: 'single' | 'multiple'
   disabled?: boolean
   headingLevel?: 1 | 2 | 3 | 4 | 5 | 6
+  collapsible?: boolean
   children?: RemixNode
 }
 
-const accordionStyles = css({
-  width: '100%',
-})
+export interface AccordionItemProps {
+  value: string
+  disabled?: boolean
+  children?: RemixNode
+}
 
-const itemStyles = css({
-  borderBottom: '1px solid var(--border)',
-})
+const accordionStyles = css({ width: '100%' })
+
+const itemStyles = css({ borderBottom: '1px solid var(--border)' })
 
 const triggerStyles = css({
   display: 'flex',
@@ -39,7 +42,7 @@ const triggerStyles = css({
   outline: 'none',
   color: 'var(--foreground)',
   transition: 'color 150ms ease',
-  '&:hover': { color: 'var(--primary)' },
+  '&:hover': { color: 'var(--brand)' },
   '&:focus-visible': { outline: '2px solid var(--ring)', outlineOffset: '2px' },
   '&[data-disabled="true"]': { cursor: 'not-allowed', opacity: 0.5 },
 })
@@ -50,28 +53,25 @@ const indicatorStyles = css({
   flexShrink: 0,
   transition: 'transform 200ms ease',
   color: 'var(--muted-foreground)',
-  '&[data-state="open"]': { transform: 'rotate(180deg)' },
+  '[data-state="open"] &': { transform: 'rotate(180deg)' },
 })
 
 const contentStyles = css({
   overflow: 'hidden',
-  transition: 'height 200ms ease',
-  '&[data-state="closed"]': { height: '0' },
+  '&[data-state="closed"]': { display: 'none' },
 })
 
 const contentBodyStyles = css({
   paddingBottom: '16px',
   fontSize: '14px',
   color: 'var(--muted-foreground)',
-  lineHeight: 1.6,
+  lineHeight: 1.65,
 })
 
 function ChevronIcon() {
   return () => (
     <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
+      aria-hidden="true"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -87,29 +87,71 @@ function ChevronIcon() {
 
 export function AccordionComponent(handle: Handle<AccordionComponentProps>) {
   return () => {
-    let {
-      defaultValue,
-      type,
-      disabled,
-      headingLevel = 3,
-      children,
-    } = handle.props
+    let { defaultValue, type = 'single', disabled, headingLevel = 3, collapsible, children } =
+      handle.props
 
+    if (type === 'multiple') {
+      let values = Array.isArray(defaultValue)
+        ? defaultValue
+        : defaultValue
+          ? [defaultValue]
+          : undefined
+      return (
+        <RemixAccordion
+          defaultValue={values}
+          type="multiple"
+          disabled={disabled}
+          headingLevel={headingLevel}
+          mix={accordionStyles}
+        >
+          {children}
+        </RemixAccordion>
+      )
+    }
+
+    let value = Array.isArray(defaultValue) ? defaultValue[0] : defaultValue
     return (
-      <Accordion
-        defaultValue={defaultValue}
-        type={type as 'multiple'}
+      <RemixAccordion
+        defaultValue={value}
         disabled={disabled}
         headingLevel={headingLevel}
+        collapsible={collapsible}
         mix={accordionStyles}
       >
         {children}
-      </Accordion>
+      </RemixAccordion>
     )
   }
 }
 
-export { AccordionItem, AccordionTrigger, AccordionContent }
+export function AccordionItem(handle: Handle<AccordionItemProps>) {
+  return () => (
+    <RemixAccordionItem
+      value={handle.props.value}
+      disabled={handle.props.disabled}
+      mix={itemStyles}
+    >
+      {handle.props.children}
+    </RemixAccordionItem>
+  )
+}
+
+export function AccordionTrigger(handle: Handle<{ children?: RemixNode }>) {
+  return () => (
+    <RemixAccordionTrigger indicator={<ChevronIcon />} mix={triggerStyles}>
+      {handle.props.children}
+    </RemixAccordionTrigger>
+  )
+}
+
+export function AccordionContent(handle: Handle<{ children?: RemixNode }>) {
+  return () => (
+    <RemixAccordionContent mix={contentStyles}>
+      <div mix={contentBodyStyles}>{handle.props.children}</div>
+    </RemixAccordionContent>
+  )
+}
+
 export { itemStyles as accordionItemStyles }
 export { triggerStyles as accordionTriggerStyles }
 export { contentStyles as accordionContentStyles }

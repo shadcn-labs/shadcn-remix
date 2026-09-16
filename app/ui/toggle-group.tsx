@@ -1,9 +1,10 @@
 import type { Handle, RemixNode } from 'remix/ui'
-import { css } from 'remix/ui'
+import { css, on } from 'remix/ui'
 
 export interface ToggleGroupProps {
   children?: RemixNode
   value?: string[]
+  defaultValue?: string[]
   type?: 'single' | 'multiple'
   disabled?: boolean
   onValueChange?: (value: string[]) => void
@@ -13,6 +14,12 @@ export interface ToggleGroupItemProps {
   value: string
   disabled?: boolean
   children?: RemixNode
+}
+
+interface ToggleGroupState {
+  readonly disabled: boolean
+  isSelected(value: string): boolean
+  toggle(value: string): void
 }
 
 const groupStyles = css({
@@ -45,29 +52,53 @@ const itemStyles = css({
   '&[data-state="on"]': { backgroundColor: 'var(--accent)', color: 'var(--accent-foreground)' },
   '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },
   '&:focus-visible': { outline: '2px solid var(--ring)', outlineOffset: '2px' },
-  '& svg': { width: '14px', height: '14px' },
 })
 
-export function ToggleGroup(handle: Handle<ToggleGroupProps>) {
-  return () => {
-    let { children } = handle.props
-    return <div role="group" mix={groupStyles}>{children}</div>
+export function ToggleGroup(handle: Handle<ToggleGroupProps, ToggleGroupState>) {
+  let internalValue = handle.props.defaultValue ?? handle.props.value ?? []
+  let state: ToggleGroupState = {
+    get disabled() {
+      return handle.props.disabled ?? false
+    },
+    isSelected(value) {
+      return (handle.props.value ?? internalValue).includes(value)
+    },
+    toggle(value) {
+      let current = handle.props.value ?? internalValue
+      let selected = current.includes(value)
+      let nextValue =
+        (handle.props.type ?? 'single') === 'single'
+          ? selected
+            ? []
+            : [value]
+          : selected
+            ? current.filter((item) => item !== value)
+            : [...current, value]
+      if (handle.props.value === undefined) {
+        internalValue = nextValue
+        void handle.update()
+      }
+      handle.props.onValueChange?.(nextValue)
+    },
   }
+  handle.context.set(state)
+  return () => <div role="group" mix={groupStyles}>{handle.props.children}</div>
 }
 
 export function ToggleGroupItem(handle: Handle<ToggleGroupItemProps>) {
+  let state = handle.context.get(ToggleGroup)
   return () => {
-    let { value, disabled, children } = handle.props
+    let selected = state.isSelected(handle.props.value)
     return (
       <button
         type="button"
-        aria-pressed="false"
-        data-state="off"
-        value={value}
-        disabled={disabled}
-        mix={itemStyles}
+        aria-pressed={selected}
+        data-state={selected ? 'on' : 'off'}
+        value={handle.props.value}
+        disabled={state.disabled || handle.props.disabled}
+        mix={[itemStyles, on('click', () => state.toggle(handle.props.value))]}
       >
-        {children}
+        {handle.props.children}
       </button>
     )
   }

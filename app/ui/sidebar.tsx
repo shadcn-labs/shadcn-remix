@@ -11,8 +11,8 @@ const sidebarStyles = css({
   display: 'flex',
   flexDirection: 'column',
   width: '260px',
-  height: '100vh',
-  borderRight: '1px solid var(--border)',
+  minHeight: '320px',
+  borderRight: '1px solid var(--sidebar-border)',
   backgroundColor: 'var(--sidebar-background)',
   color: 'var(--sidebar-foreground)',
   flexShrink: 0,
@@ -23,6 +23,11 @@ const sidebarStyles = css({
 const collapsedStyles = css({
   width: '64px',
 })
+const rightSideStyles = css({
+  borderRight: 0,
+  borderLeft: '1px solid var(--sidebar-border)',
+})
+
 
 const headerStyles = css({
   display: 'flex',
@@ -86,8 +91,18 @@ const itemIconStyles = css({
 
 export function Sidebar(handle: Handle<SidebarProps>) {
   return () => {
-    let { children, collapsed } = handle.props
-    return <aside mix={[sidebarStyles, collapsed ? collapsedStyles : undefined]}>{children}</aside>
+    let { children, collapsed, side = 'left' } = handle.props
+    return (
+      <aside
+        mix={[
+          sidebarStyles,
+          collapsed ? collapsedStyles : undefined,
+          side === 'right' ? rightSideStyles : undefined,
+        ]}
+      >
+        {children}
+      </aside>
+    )
   }
 }
 

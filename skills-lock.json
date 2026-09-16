@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "remix": {
+      "source": "remix-run/remix",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/remix/SKILL.md",
+      "computedHash": "79ba540f4308e7bb4c3b243825cf29f9967b265423403ab9d36405fd43578d2a"
+    }
+  }
+}

@@ -1,23 +1,19 @@
 # Shadcn Remix
 
-A minimal Remix application starter with a home page.
+An open-code component system for Remix 3, inspired by shadcn/ui and built on the
+first-party `remix/ui` runtime.
 
-## Starter Shape
+## Project Shape
 
-- `app/actions/controller.tsx` owns the top-level route actions.
-- `app/routes.ts` defines the route contract.
-- `app/router.ts` wires routes to handlers.
-- `app/middleware/render.tsx` installs the request-scoped renderer used by actions.
-- `app/ui/` holds the shared document shell and home page UI.
-- `app/assets.ts` owns the server-side asset pipeline used by the asset route and renderer.
-- `public/` contains static files served from the app root.
+- `app/ui/` contains the copy-owned component source, design tokens, document shell, and docs shell.
+- `app/assets/component-preview.tsx` is the selective hydration boundary for interactive examples.
+- `app/actions/docs/` owns the introduction and component documentation routes.
+- `app/routes.ts` defines the typed URL contract; `app/router.ts` maps each nested controller.
+- `app/middleware/render.tsx` streams server-rendered Remix UI and resolves browser modules.
+- `app/assets.ts` compiles the browser entry and component-preview dependency graph.
 
-## Growing The App
-
-- Put top-level route actions in `app/actions/controller.tsx`.
-- Add `app/actions/<route-key>/controller.tsx` when a nested route map needs its own actions or middleware.
-- Add directories like `app/data/` or `test/` when the app actually needs them.
-- Move shared UI into `app/ui/` once more than one route needs it.
+The documentation website is the Remix application itself. Component pages render on the server;
+only each preview subtree hydrates in the browser.
 
 ## Commands
 

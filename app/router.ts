@@ -2,6 +2,9 @@ import { createRouter, type MiddlewareContext } from 'remix/router'
 import { staticFiles } from 'remix/middleware/static'
 
 import controller from './actions/controller.tsx'
+import docsController from './actions/docs/controller.tsx'
+import docsComponentsController from './actions/docs/components/controller.tsx'
+
 import { render } from './middleware/render.tsx'
 import { routes } from './routes.ts'
 
@@ -18,3 +21,5 @@ export const router = createRouter<AppContext>({
 })
 
 router.map(routes, controller)
+router.map(routes.docs, docsController)
+router.map(routes.docs.components, docsComponentsController)

@@ -1,6 +1,5 @@
-import * as popover from 'remix/ui/popover'
 import type { Handle, RemixNode } from 'remix/ui'
-import { css } from 'remix/ui'
+import { css, on } from 'remix/ui'
 
 export interface TooltipProps {
   children?: RemixNode
@@ -16,52 +15,78 @@ export interface TooltipContentProps {
   sideOffset?: number
 }
 
-const triggerStyles = css({
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-})
+interface TooltipState {
+  readonly open: boolean
+  setOpen(open: boolean): void
+}
 
+const rootStyles = css({ position: 'relative', display: 'inline-flex' })
+const triggerStyles = css({ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' })
 const contentStyles = css({
-  maxWidth: '200px',
-  padding: '6px 12px',
-  borderRadius: 'var(--radius)',
+  position: 'absolute',
+  zIndex: 50,
+  width: 'max-content',
+  maxWidth: '220px',
+  padding: '6px 10px',
+  borderRadius: 'calc(var(--radius) - 2px)',
   backgroundColor: 'var(--primary)',
   color: 'var(--primary-foreground)',
   fontSize: '12px',
   lineHeight: 1.4,
-  boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)',
-  outline: 'none',
-  zIndex: 50,
+  boxShadow: '0 6px 18px rgba(0, 0, 0, 0.18)',
+  pointerEvents: 'none',
 })
 
-export function TooltipRoot(handle: Handle<TooltipProps>) {
-  return () => {
-    let { children } = handle.props
-    return <popover.Context>{children}</popover.Context>
+const sideStyles = {
+  top: css({ left: '50%', bottom: '100%', transform: 'translateX(-50%)' }),
+  bottom: css({ left: '50%', top: '100%', transform: 'translateX(-50%)' }),
+  left: css({ right: '100%', top: '50%', transform: 'translateY(-50%)' }),
+  right: css({ left: '100%', top: '50%', transform: 'translateY(-50%)' }),
+}
+
+export function TooltipRoot(handle: Handle<TooltipProps, TooltipState>) {
+  let open = false
+  let state: TooltipState = {
+    get open() {
+      return open
+    },
+    setOpen(nextOpen) {
+      if (open === nextOpen) return
+      open = nextOpen
+      void handle.update()
+    },
   }
+  handle.context.set(state)
+  return () => <span mix={rootStyles}>{handle.props.children}</span>
 }
 
 export function TooltipTrigger(handle: Handle<TooltipTriggerProps>) {
-  return () => {
-    let { children } = handle.props
-    return (
-      <span
-        mix={[triggerStyles, popover.anchor({ placement: 'top' })]}
-      >
-        {children}
-      </span>
-    )
-  }
+  let state = handle.context.get(TooltipRoot)
+  return () => (
+    <span
+      mix={[
+        triggerStyles,
+        on('pointerenter', () => state.setOpen(true)),
+        on('pointerleave', () => state.setOpen(false)),
+        on('focusin', () => state.setOpen(true)),
+        on('focusout', () => state.setOpen(false)),
+      ]}
+    >
+      {handle.props.children}
+    </span>
+  )
 }
 
 export function TooltipContent(handle: Handle<TooltipContentProps>) {
+  let state = handle.context.get(TooltipRoot)
   return () => {
-    let { children } = handle.props
+    if (!state.open) return null
+    let { children, side = 'top', sideOffset = 8 } = handle.props
+    let marginProperty = side === 'top' || side === 'bottom' ? 'marginBlock' : 'marginInline'
     return (
-      <div mix={contentStyles}>
+      <span role="tooltip" mix={[contentStyles, sideStyles[side]]} style={{ [marginProperty]: `${sideOffset}px` }}>
         {children}
-      </div>
+      </span>
     )
   }
 }

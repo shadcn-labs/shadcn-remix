@@ -1,8 +1,9 @@
 import type { Handle, RemixNode } from 'remix/ui'
-import { css } from 'remix/ui'
+import { css, on, ref } from 'remix/ui'
 
 export interface DialogProps {
   open?: boolean
+  defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   children?: RemixNode
 }
@@ -13,68 +14,44 @@ export interface DialogTriggerProps {
 
 export interface DialogContentProps {
   children?: RemixNode
+  ariaLabel?: string
 }
 
-const overlayStyles = css({
-  position: 'fixed',
-  inset: 0,
-  backgroundColor: 'rgba(0, 0, 0, 0.5)',
-  zIndex: 49,
-})
+interface DialogState {
+  readonly open: boolean
+  setOpen(open: boolean): void
+}
 
 const contentStyles = css({
-  position: 'fixed',
-  left: '50%',
-  top: '50%',
-  transform: 'translate(-50%, -50%)',
-  zIndex: 50,
-  width: '100%',
+  width: 'calc(100% - 32px)',
   maxWidth: '480px',
-  maxHeight: '85vh',
+  maxHeight: '85dvh',
   overflow: 'auto',
   borderRadius: 'var(--radius)',
   border: '1px solid var(--border)',
   backgroundColor: 'var(--background)',
-  padding: '24px',
-  boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-  outline: 'none',
-})
-
-const headerStyles = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '6px',
-  marginBottom: '16px',
-})
-
-const titleStyles = css({
-  fontSize: '18px',
-  fontWeight: 600,
-  lineHeight: 1.3,
   color: 'var(--foreground)',
-  margin: 0,
+  padding: '24px',
+  boxShadow: '0 24px 70px rgba(0, 0, 0, 0.28)',
+  outline: 'none',
+  '&::backdrop': {
+    backgroundColor: 'rgba(0, 0, 0, 0.55)',
+    backdropFilter: 'blur(2px)',
+  },
 })
 
-const descriptionStyles = css({
-  fontSize: '14px',
-  color: 'var(--muted-foreground)',
-  margin: 0,
-})
-
-const footerStyles = css({
-  display: 'flex',
-  justifyContent: 'flex-end',
-  gap: '8px',
-  marginTop: '24px',
-})
+const headerStyles = css({ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '16px' })
+const titleStyles = css({ fontSize: '18px', fontWeight: 600, lineHeight: 1.3, margin: 0 })
+const descriptionStyles = css({ fontSize: '14px', lineHeight: 1.55, color: 'var(--muted-foreground)', margin: 0 })
+const footerStyles = css({ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '24px' })
 
 const closeStyles = css({
   position: 'absolute',
   top: '16px',
   right: '16px',
-  width: '24px',
-  height: '24px',
-  display: 'flex',
+  minWidth: '28px',
+  height: '28px',
+  display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
   borderRadius: 'var(--radius)',
@@ -83,7 +60,6 @@ const closeStyles = css({
   border: 'none',
   color: 'var(--muted-foreground)',
   outline: 'none',
-  transition: 'background-color 150ms ease',
   '&:hover': { backgroundColor: 'var(--accent)', color: 'var(--foreground)' },
   '&:focus-visible': { outline: '2px solid var(--ring)', outlineOffset: '2px' },
 })
@@ -92,42 +68,75 @@ const triggerStyles = css({
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
+  height: '40px',
+  padding: '0 16px',
+  borderRadius: 'var(--radius)',
+  border: '1px solid var(--border)',
+  backgroundColor: 'var(--background)',
   cursor: 'pointer',
+  fontSize: '14px',
+  fontWeight: 500,
+  '&:hover': { backgroundColor: 'var(--accent)' },
+  '&:focus-visible': { outline: '2px solid var(--ring)', outlineOffset: '2px' },
 })
 
-export function Dialog(handle: Handle<DialogProps>) {
-  return () => {
-    let { children } = handle.props
-    return <>{children}</>
+const overlayStyles = css({ backgroundColor: 'rgba(0, 0, 0, 0.55)' })
+
+export function Dialog(handle: Handle<DialogProps, DialogState>) {
+  let internalOpen = handle.props.defaultOpen ?? handle.props.open ?? false
+  let state: DialogState = {
+    get open() {
+      return handle.props.open ?? internalOpen
+    },
+    setOpen(open) {
+      if (handle.props.open === undefined) {
+        internalOpen = open
+        void handle.update()
+      }
+      handle.props.onOpenChange?.(open)
+    },
   }
+  handle.context.set(state)
+
+  return () => <>{handle.props.children}</>
 }
 
 export function DialogTrigger(handle: Handle<DialogTriggerProps>) {
-  return () => {
-    let { children } = handle.props
-    return (
-      <button type="button" mix={triggerStyles}>
-        {children}
-      </button>
-    )
-  }
+  let state = handle.context.get(Dialog)
+  return () => (
+    <button type="button" aria-haspopup="dialog" aria-expanded={state.open} mix={[triggerStyles, on('click', () => state.setOpen(true))]}>
+      {handle.props.children}
+    </button>
+  )
 }
 
 export function DialogContent(handle: Handle<DialogContentProps>) {
+  let state = handle.context.get(Dialog)
   return () => {
-    let { children } = handle.props
+    if (!state.open) return null
     return (
-      <>
-        <div mix={overlayStyles} />
-        <div mix={contentStyles}>
-          {children}
-          <button type="button" mix={closeStyles} aria-label="Close">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 6 6 18" /><path d="m6 6 12 12" />
-            </svg>
-          </button>
-        </div>
-      </>
+      <dialog
+        aria-label={handle.props.ariaLabel ?? 'Dialog'}
+        mix={[
+          contentStyles,
+          ref((node: HTMLDialogElement) => {
+            if (!node.open) node.showModal()
+          }),
+          on('cancel', (event) => {
+            event.preventDefault()
+            state.setOpen(false)
+          }),
+          on('close', () => state.setOpen(false)),
+          on('click', (event) => {
+            if (event.target === event.currentTarget) state.setOpen(false)
+          }),
+        ]}
+      >
+        {handle.props.children}
+        <button type="button" mix={[closeStyles, on('click', () => state.setOpen(false))]} aria-label="Close dialog">
+          <span aria-hidden="true">×</span>
+        </button>
+      </dialog>
     )
   }
 }
@@ -149,7 +158,12 @@ export function DialogFooter(handle: Handle<{ children?: RemixNode }>) {
 }
 
 export function DialogClose(handle: Handle<{ children?: RemixNode }>) {
-  return () => <button type="button" mix={closeStyles}>{handle.props.children}</button>
+  let state = handle.context.get(Dialog)
+  return () => (
+    <button type="button" mix={[triggerStyles, on('click', () => state.setOpen(false))]}>
+      {handle.props.children}
+    </button>
+  )
 }
 
 export { overlayStyles as dialogOverlayStyles, contentStyles as dialogContentStyles, headerStyles as dialogHeaderStyles, titleStyles as dialogTitleStyles, descriptionStyles as dialogDescriptionStyles, footerStyles as dialogFooterStyles, closeStyles as dialogCloseStyles }

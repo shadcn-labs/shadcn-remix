@@ -1,5 +1,6 @@
+import { MenuItem, MenuList } from 'remix/ui/menu'
+import { onMenuSelect } from 'remix/ui/menu/primitives'
 import * as menu from 'remix/ui/menu/primitives'
-import { MenuList, MenuItem } from 'remix/ui/menu'
 import type { Handle, RemixNode } from 'remix/ui'
 import { css } from 'remix/ui'
 
@@ -69,12 +70,17 @@ const separatorStyles = css({
 export function ContextMenu(handle: Handle<ContextMenuProps>) {
   return () => {
     let { label, children, onSelect } = handle.props
-
     return (
       <menu.Context label={label}>
-        {children}
-        <MenuList mix={onSelect ? undefined : undefined}>
-        </MenuList>
+        <div
+          mix={
+            onSelect
+              ? onMenuSelect((event) => onSelect(event.item.name, event.item.value ?? ''))
+              : undefined
+          }
+        >
+          {children}
+        </div>
       </menu.Context>
     )
   }

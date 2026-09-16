@@ -16,11 +16,13 @@ export interface RadioItemProps {
   children?: RemixNode
 }
 
-const groupStyles = css({
-  display: 'grid',
-  gap: '10px',
-})
+interface RadioGroupState {
+  readonly name: string
+  readonly value: string | undefined
+  readonly disabled: boolean
+}
 
+const groupStyles = css({ display: 'grid', gap: '10px', border: 0, padding: 0, margin: 0 })
 const itemStyles = css({
   display: 'inline-flex',
   alignItems: 'center',
@@ -30,48 +32,47 @@ const itemStyles = css({
   lineHeight: 1,
   '&[data-disabled="true"]': { cursor: 'not-allowed', opacity: 0.5 },
 })
-
 const radioInputStyles = css({
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  width: '16px',
-  height: '16px',
-  borderRadius: '50%',
-  border: '1px solid var(--primary)',
-  backgroundColor: 'transparent',
   cursor: 'pointer',
-  transition: 'background-color 150ms ease, border-color 150ms ease',
-  '&:checked': { borderColor: 'var(--primary)', borderWidth: '4px' },
-  '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },
   '&:focus-visible': { outline: '2px solid var(--ring)', outlineOffset: '2px' },
 })
 
-export function RadioGroup(handle: Handle<RadioGroupProps>) {
-  return () => {
-    let { name, children, disabled } = handle.props
-    return (
-      <fieldset disabled={disabled} mix={groupStyles} data-role="radiogroup">
-        {children}
-      </fieldset>
-    )
+export function RadioGroup(handle: Handle<RadioGroupProps, RadioGroupState>) {
+  let state: RadioGroupState = {
+    get name() {
+      return handle.props.name
+    },
+    get value() {
+      return handle.props.value
+    },
+    get disabled() {
+      return handle.props.disabled ?? false
+    },
   }
+  handle.context.set(state)
+  return () => (
+    <fieldset disabled={handle.props.disabled} mix={groupStyles}>
+      {handle.props.children}
+    </fieldset>
+  )
 }
 
 export function RadioItem(handle: Handle<RadioItemProps>) {
+  let group = handle.context.get(RadioGroup)
   return () => {
-    let { value, disabled, id, children } = handle.props
+    let disabled = group.disabled || handle.props.disabled
     return (
-      <label mix={itemStyles}>
+      <label mix={itemStyles} data-disabled={disabled ? 'true' : undefined}>
         <input
           type="radio"
-          name={undefined}
-          value={value}
+          name={group.name}
+          value={handle.props.value}
+          defaultChecked={group.value === handle.props.value}
           disabled={disabled}
-          id={id}
+          id={handle.props.id}
           mix={[radio(), radioInputStyles]}
         />
-        {children}
+        {handle.props.children}
       </label>
     )
   }
