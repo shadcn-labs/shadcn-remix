@@ -30,7 +30,7 @@ their source, so there is nothing to build:
 - `/r/<name>.json` serves one item (`globals`, `icons`, or a component) with its file contents.
 
 ```bash
-npx shadcn@latest add https://shadcn-remix.vercel.app/r/button.json
+npx shadcn@latest add https://www.shadcn-remix.com/r/button.json
 ```
 
 ## Project Structure

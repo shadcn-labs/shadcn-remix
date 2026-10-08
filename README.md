@@ -18,7 +18,7 @@ Built on top of [@remix-run/ui](https://www.npmjs.com/package/@remix-run/ui) (he
 
 ## Documentation
 
-Visit https://shadcn-remix.vercel.app/docs to view the documentation.
+Visit https://www.shadcn-remix.com/docs to view the documentation.
 
 ## Contributing
 
