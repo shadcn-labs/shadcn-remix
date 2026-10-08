@@ -1,48 +1,68 @@
-import type { Handle } from 'remix/ui'
-import { css } from 'remix/ui'
+import { css, type Handle, type Props } from 'remix/component'
 
-export interface ProgressProps {
-  value?: number
+export interface ProgressProps extends Props<'div'> {
+  /** Progress value between 0 and `max`. `null`/omitted renders an indeterminate progress bar. */
+  value?: number | null
+  /** Maximum value. Defaults to `100`. */
   max?: number
+  /** Accessible value text. Defaults to the rounded percentage, e.g. `"66%"`. */
+  getValueLabel?: (value: number, max: number) => string
 }
 
-const trackStyles = css({
+const rootStyles = css({
   position: 'relative',
+  height: '0.5rem',
   width: '100%',
-  height: '8px',
   overflow: 'hidden',
   borderRadius: '9999px',
-  backgroundColor: 'var(--secondary)',
+  backgroundColor: 'color-mix(in oklab, var(--primary) 20%, transparent)',
 })
 
 const indicatorStyles = css({
   height: '100%',
   width: '100%',
-  borderRadius: '9999px',
+  flex: '1 1 0%',
   backgroundColor: 'var(--primary)',
-  transition: 'transform 150ms ease',
+  transitionProperty: 'all',
+  transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
+  transitionDuration: '150ms',
 })
 
 export function Progress(handle: Handle<ProgressProps>) {
   return () => {
-    let { value = 0, max = 100 } = handle.props
-    let percentage = Math.min(Math.max((value / max) * 100, 0), 100)
+    let { value, max = 100, getValueLabel, mix, ...props } = handle.props
+    let current = value == null ? null : Math.min(Math.max(value, 0), max)
+    let state = current == null ? 'indeterminate' : current === max ? 'complete' : 'loading'
+    let valueText =
+      current == null
+        ? undefined
+        : getValueLabel
+          ? getValueLabel(current, max)
+          : `${Math.round((current / max) * 100)}%`
 
     return (
       <div
+        data-slot="progress"
         role="progressbar"
-        aria-valuenow={value}
-        aria-valuemin={0}
         aria-valuemax={max}
-        mix={trackStyles}
+        aria-valuemin={0}
+        aria-valuenow={current ?? undefined}
+        aria-valuetext={valueText}
+        data-state={state}
+        data-value={current ?? undefined}
+        data-max={max}
+        {...props}
+        mix={[rootStyles, mix]}
       >
         <div
+          data-slot="progress-indicator"
+          data-state={state}
+          data-value={current ?? undefined}
+          data-max={max}
           mix={indicatorStyles}
-          style={{ transform: `translateX(-${100 - percentage}%)` }}
+          style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
         />
       </div>
     )
   }
 }
-
-export { trackStyles as progressTrackStyles, indicatorStyles as progressIndicatorStyles }

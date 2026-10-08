@@ -1,40 +1,58 @@
 # Shadcn Remix Agent Guide
 
-This app was scaffolded with `remix new`. Use these conventions when continuing to build it out.
+A port of shadcn/ui (style `new-york-v4`) to Remix 3, plus the docs site that ships it. Built on
+`remix@3` (`remix/component` runtime and `css()` mixin) and `@remix-run/ui` headless primitives.
 
 ## Commands
 
 ```sh
-npm i
-npm run start
-npm test
-npm run typecheck
+pnpm i
+pnpm dev        # watch + restart server
+pnpm hmr        # live server and browser updates
+pnpm start      # production mode, no build step
+pnpm test
+pnpm typecheck
+pnpm icons      # regenerate app/ui/icons.tsx from scripts/generate-icons.ts
 ```
 
 ## Building Features
 
-Refer to ./.agents/skills/remix/SKILL.md
+Refer to ./.agents/skills/remix/SKILL.md and `node_modules/remix/INDEX.md`.
 
-## Starter Layout
+## Layout
 
-- `app/actions/controller.tsx` owns the top-level route actions
-- `app/routes.ts` defines the route contract
-- `app/router.ts` wires routes to route handlers
-- `app/middleware/render.tsx` installs the request-scoped renderer used by actions
-- `app/ui/` holds the shared document shell and home page UI
-- `app/assets.ts` owns the server-side asset pipeline used by the asset route and renderer
-- `public/` contains static files served from the app root
+- `app/ui/<slug>.tsx` — copy-owned registry components. Same exported names, props, variants, and
+  `data-*` attributes as shadcn/ui; `className` becomes `mix`, `asChild` becomes exported style
+  recipes such as `buttonVariants()`. Browser-reachable (see `app/assets.ts`).
+- `app/ui/globals.css` — theme tokens, Tailwind preflight, `@layer base, rmx`, animation keyframes.
+- `app/ui/icons.tsx` — generated Lucide icons (`pnpm icons`); never edit by hand.
+- `app/ui/site/` — docs site chrome (header, sidebar, TOC, code blocks, command menu).
+- `app/actions/docs/components/content/<slug>.ts` — component page content (`ComponentDoc`).
+- `app/actions/docs/components/public/examples/<name>.tsx` — one example per file, exporting the
+  PascalCase of the file name (or `<PascalCase>Example` when that name is a component it imports,
+  e.g. `field-group.tsx` → `FieldGroupExample`); the docs hydrate each as its own client entry.
+- `app/actions/registry/controller.ts` — shadcn registry at `/r/registry.json` and `/r/<name>.json`.
+- `/view/<example>` renders one example alone for comparison with
+  `https://ui.shadcn.com/view/new-york-v4/<example>`.
+- `app/routes.ts` is the route contract; `app/router.ts` maps each controller.
 
-## Route Ownership
+## Styling Rules
 
-- Start from `app/routes.ts` and map each route to the narrowest owner on disk.
-- Put top-level route actions in `app/actions/controller.tsx`.
-- Add `app/actions/<route-key>/controller.tsx` for nested route maps that need their own actions or middleware.
-- Keep route-owned page modules next to the route that owns them.
-- Move shared UI to `app/ui/`, not `app/actions/`.
+- Translate Tailwind classes exactly (`--radius`, tokens from `globals.css`).
+- Every `css()` descriptor is its own cascade sub-layer ordered by first use: a later layer wins
+  regardless of selector specificity. Compose `[base, variant, size, userMix]` and keep state
+  selectors with the plain declaration they override.
+- Compose box shadows through `--tw-shadow` / `--tw-ring-shadow` / `--tw-ring-color`, as
+  `app/ui/button.tsx` does.
+- Write numeric values of properties `css()` does not know are unitless as strings
+  (`gridColumnStart: '2'`, `zIndex: '50'`); numbers get `px` appended.
+- Top-layer surfaces (`popover="manual"`, `<dialog>`) must not set `display` unconditionally —
+  scope it to `&:popover-open` / `&[open]`, or the closed element stays visible.
 
-## Build-Out Notes
+## Behavior
 
-- This starter intentionally begins small; add directories like `app/data/` and `test/` only when you need them.
-- Prefer putting code in the narrowest owner before introducing shared modules.
-- Avoid generic dumping-ground directories like `app/lib/` or `app/components/`.
+- Floating surfaces (popover, tooltip, hover card, select, combobox) share `floatingLayer()` from
+  `app/ui/popover.tsx`: Radix positioning (side/align/offset, flip, arrow), dismissal, and exit
+  animations. Menus build on `@remix-run/ui/menu`; dialogs and sheets on native `<dialog>`.
+- Docs chrome in `app/ui/site/` renders on the server; only small controllers hydrate
+  (`SiteTabs` toggles server-rendered panels), so highlighted code never crosses a client entry.

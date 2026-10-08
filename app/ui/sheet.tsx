@@ -1,150 +1,221 @@
-import type { Handle, RemixNode } from 'remix/ui'
-import { css, on, ref } from 'remix/ui'
+import { css, ref, type CSSMixinDescriptor, type Handle, type Props } from 'remix/component'
 
-export interface SheetProps {
-  children?: RemixNode
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
+import { Dialog, DialogClose, DialogOverlay, DialogPortal, DialogTrigger, type DialogProps } from './dialog.tsx'
+import { XIcon } from './icons.tsx'
+
+export type SheetSide = 'top' | 'right' | 'bottom' | 'left'
+
+export function Sheet(handle: Handle<DialogProps>) {
+  return () => <Dialog {...handle.props} />
 }
 
-export interface SheetTriggerProps {
-  children?: RemixNode
+export function SheetTrigger(handle: Handle<Props<'button'>>) {
+  return () => <DialogTrigger data-slot="sheet-trigger" {...handle.props} />
 }
 
-export interface SheetContentProps {
-  children?: RemixNode
-  side?: 'top' | 'bottom' | 'left' | 'right'
-  ariaLabel?: string
+export function SheetClose(handle: Handle<Props<'button'>>) {
+  return () => <DialogClose data-slot="sheet-close" {...handle.props} />
 }
 
-interface SheetState {
-  readonly open: boolean
-  setOpen(open: boolean): void
+function SheetPortal(handle: Handle<Props<'dialog'>>) {
+  return () => <DialogPortal data-slot="sheet-portal" {...handle.props} />
 }
 
-const sideStyles = {
-  top: css({ inset: '0 0 auto 0', width: '100%', maxWidth: 'none', borderBottom: '1px solid var(--border)' }),
-  bottom: css({ inset: 'auto 0 0 0', width: '100%', maxWidth: 'none', borderTop: '1px solid var(--border)' }),
-  left: css({ inset: '0 auto 0 0', width: 'min(400px, 90vw)', maxWidth: 'none', height: '100dvh', borderRight: '1px solid var(--border)' }),
-  right: css({ inset: '0 0 0 auto', width: 'min(400px, 90vw)', maxWidth: 'none', height: '100dvh', borderLeft: '1px solid var(--border)' }),
+function SheetOverlay(handle: Handle<Props<'div'>>) {
+  return () => <DialogOverlay data-slot="sheet-overlay" {...handle.props} />
 }
 
-const sheetStyles = css({
-  margin: 0,
-  padding: '24px',
-  border: 0,
+const easeInOut = 'cubic-bezier(0.4, 0, 0.2, 1)'
+
+const contentStyles = css({
+  position: 'fixed',
+  zIndex: 50,
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '1rem',
   backgroundColor: 'var(--background)',
-  color: 'var(--foreground)',
-  boxShadow: '0 0 60px rgba(0, 0, 0, 0.22)',
-  outline: 'none',
-  overflow: 'auto',
-  '&::backdrop': { backgroundColor: 'rgba(0, 0, 0, 0.5)', backdropFilter: 'blur(2px)' },
+  boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
+  transitionProperty:
+    'color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate, filter, backdrop-filter, display, content-visibility, overlay, pointer-events',
+  transitionTimingFunction: easeInOut,
+  transitionDuration: '150ms',
+  '&[data-state="open"]': {
+    transitionDuration: '500ms',
+    animation: `enter 500ms ${easeInOut}`,
+  },
+  '&[data-state="closed"]': {
+    transitionDuration: '300ms',
+    animation: `exit 300ms ${easeInOut}`,
+    animationFillMode: 'forwards',
+  },
 })
 
-const triggerStyles = css({
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  height: '40px',
-  padding: '0 16px',
-  borderRadius: 'var(--radius)',
-  border: '1px solid var(--border)',
-  backgroundColor: 'var(--background)',
-  cursor: 'pointer',
-  fontSize: '14px',
-  fontWeight: 500,
-  '&:hover': { backgroundColor: 'var(--accent)' },
-  '&:focus-visible': { outline: '2px solid var(--ring)', outlineOffset: '2px' },
-})
+const sides: Record<SheetSide, CSSMixinDescriptor> = {
+  right: css({
+    top: 0,
+    bottom: 0,
+    right: 0,
+    height: '100%',
+    width: '75%',
+    borderLeftWidth: '1px',
+    '--tw-enter-translate-x': '100%',
+    '--tw-exit-translate-x': '100%',
+    '@media (min-width: 40rem)': { maxWidth: '24rem' },
+  }),
+  left: css({
+    top: 0,
+    bottom: 0,
+    left: 0,
+    height: '100%',
+    width: '75%',
+    borderRightWidth: '1px',
+    '--tw-enter-translate-x': '-100%',
+    '--tw-exit-translate-x': '-100%',
+    '@media (min-width: 40rem)': { maxWidth: '24rem' },
+  }),
+  top: css({
+    left: 0,
+    right: 0,
+    top: 0,
+    height: 'auto',
+    borderBottomWidth: '1px',
+    '--tw-enter-translate-y': '-100%',
+    '--tw-exit-translate-y': '-100%',
+  }),
+  bottom: css({
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: 'auto',
+    borderTopWidth: '1px',
+    '--tw-enter-translate-y': '100%',
+    '--tw-exit-translate-y': '100%',
+  }),
+}
 
-const closeStyles = css({
+const closeButtonStyles = css({
   position: 'absolute',
-  top: '16px',
-  right: '16px',
-  width: '30px',
-  height: '30px',
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  borderRadius: 'var(--radius)',
-  cursor: 'pointer',
-  backgroundColor: 'transparent',
-  border: 'none',
-  color: 'var(--muted-foreground)',
-  '&:hover': { backgroundColor: 'var(--accent)', color: 'var(--foreground)' },
-  '&:focus-visible': { outline: '2px solid var(--ring)', outlineOffset: '2px' },
+  top: '1rem',
+  right: '1rem',
+  borderRadius: '0.125rem',
+  opacity: 0.7,
+  transitionProperty: 'opacity',
+  transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
+  transitionDuration: '150ms',
+  '&:hover': { opacity: 1 },
+  '&:focus': {
+    boxShadow: '0 0 0 2px var(--background), 0 0 0 4px var(--ring)',
+    outlineStyle: 'none',
+  },
+  '&:disabled': { pointerEvents: 'none' },
 })
 
-const overlayStyles = css({ backgroundColor: 'rgba(0, 0, 0, 0.5)' })
+const iconSize = css({ width: '1rem', height: '1rem' })
 
-export function Sheet(handle: Handle<SheetProps, SheetState>) {
-  let internalOpen = handle.props.defaultOpen ?? handle.props.open ?? false
-  let state: SheetState = {
-    get open() {
-      return handle.props.open ?? internalOpen
-    },
-    setOpen(open) {
-      if (handle.props.open === undefined) {
-        internalOpen = open
-        void handle.update()
-      }
-      handle.props.onOpenChange?.(open)
-    },
-  }
-  handle.context.set(state)
-  return () => <>{handle.props.children}</>
-}
+const srOnly = css({
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  padding: 0,
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)',
+  whiteSpace: 'nowrap',
+  borderWidth: 0,
+})
 
-export function SheetTrigger(handle: Handle<SheetTriggerProps>) {
-  let state = handle.context.get(Sheet)
-  return () => (
-    <button type="button" aria-haspopup="dialog" aria-expanded={state.open} mix={[triggerStyles, on('click', () => state.setOpen(true))]}>
-      {handle.props.children}
-    </button>
-  )
+export interface SheetContentProps extends Props<'div'> {
+  /** The edge of the screen the sheet slides in from. */
+  side?: SheetSide
+  /** Render the close (X) button in the top-right corner. */
+  showCloseButton?: boolean
 }
 
 export function SheetContent(handle: Handle<SheetContentProps>) {
-  let state = handle.context.get(Sheet)
+  let dialog = handle.context.get(Dialog)
+
   return () => {
-    if (!state.open) return null
-    let { side = 'right', children, ariaLabel = 'Sheet' } = handle.props
+    let { side = 'right', showCloseButton = true, mix, children, ...props } = handle.props
     return (
-      <dialog
-        aria-label={ariaLabel}
-        mix={[
-          sheetStyles,
-          sideStyles[side],
-          ref((node: HTMLDialogElement) => {
-            if (!node.open) node.showModal()
-          }),
-          on('cancel', (event) => {
-            event.preventDefault()
-            state.setOpen(false)
-          }),
-          on('close', () => state.setOpen(false)),
-          on('click', (event) => {
-            if (event.target === event.currentTarget) state.setOpen(false)
-          }),
-        ]}
-      >
-        {children}
-        <button type="button" mix={[closeStyles, on('click', () => state.setOpen(false))]} aria-label="Close sheet">
-          <span aria-hidden="true">×</span>
-        </button>
-      </dialog>
+      <SheetPortal>
+        <SheetOverlay />
+        <div
+          data-slot="sheet-content"
+          data-state={dialog.open ? 'open' : 'closed'}
+          {...props}
+          mix={[
+            contentStyles,
+            sides[side],
+            ref((node, signal) => {
+              dialog.content = node
+              signal.addEventListener('abort', () => {
+                if (dialog.content === node) dialog.content = null
+              })
+            }),
+            mix,
+          ]}
+        >
+          {children}
+          {showCloseButton && (
+            <SheetClose mix={closeButtonStyles}>
+              <XIcon class="size-4" mix={iconSize} />
+              <span mix={srOnly}>Close</span>
+            </SheetClose>
+          )}
+        </div>
+      </SheetPortal>
     )
   }
 }
 
-export function SheetClose(handle: Handle<{ children?: RemixNode }>) {
-  let state = handle.context.get(Sheet)
-  return () => (
-    <button type="button" mix={[triggerStyles, on('click', () => state.setOpen(false))]}>
-      {handle.props.children}
-    </button>
-  )
+const headerStyles = css({ display: 'flex', flexDirection: 'column', gap: '0.375rem', padding: '1rem' })
+
+export function SheetHeader(handle: Handle<Props<'div'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <div data-slot="sheet-header" {...props} mix={[headerStyles, mix]} />
+  }
 }
 
-export { sheetStyles, triggerStyles as sheetTriggerStyles, closeStyles as sheetCloseStyles, overlayStyles as sheetOverlayStyles }
+const footerStyles = css({
+  marginTop: 'auto',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '0.5rem',
+  padding: '1rem',
+})
+
+export function SheetFooter(handle: Handle<Props<'div'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <div data-slot="sheet-footer" {...props} mix={[footerStyles, mix]} />
+  }
+}
+
+const titleStyles = css({ fontWeight: 600, color: 'var(--foreground)' })
+
+export function SheetTitle(handle: Handle<Props<'h2'>>) {
+  let dialog = handle.context.get(Dialog)
+
+  return () => {
+    let { mix, ...props } = handle.props
+    return <h2 id={dialog.titleId} data-slot="sheet-title" {...props} mix={[titleStyles, mix]} />
+  }
+}
+
+const descriptionStyles = css({
+  fontSize: '0.875rem',
+  lineHeight: 'calc(1.25 / 0.875)',
+  color: 'var(--muted-foreground)',
+})
+
+export function SheetDescription(handle: Handle<Props<'p'>>) {
+  let dialog = handle.context.get(Dialog)
+
+  return () => {
+    let { mix, ...props } = handle.props
+    return (
+      <p id={dialog.descriptionId} data-slot="sheet-description" {...props} mix={[descriptionStyles, mix]} />
+    )
+  }
+}

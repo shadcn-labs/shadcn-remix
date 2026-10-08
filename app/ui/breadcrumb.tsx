@@ -1,72 +1,139 @@
-import { Breadcrumbs } from 'remix/ui/breadcrumbs'
-import type { Handle, RemixNode } from 'remix/ui'
-import { css } from 'remix/ui'
+import { css, type Handle, type Props } from 'remix/component'
 
-export interface BreadcrumbProps {
-  items: Array<{ label: string; href?: string; current?: boolean }>
-  separator?: RemixNode
-}
+import { ChevronRightIcon, MoreHorizontalIcon } from './icons.tsx'
 
-const navStyles = css({
-  display: 'flex',
-  alignItems: 'center',
+const srOnly = css({
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  padding: 0,
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)',
+  whiteSpace: 'nowrap',
+  borderWidth: 0,
 })
 
 const listStyles = css({
   display: 'flex',
-  alignItems: 'center',
-  gap: '4px',
-  listStyle: 'none',
-  margin: 0,
-  padding: 0,
   flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: '0.375rem',
+  fontSize: '0.875rem',
+  lineHeight: 'calc(1.25 / 0.875)',
+  overflowWrap: 'break-word',
+  color: 'var(--muted-foreground)',
+  '@media (min-width: 40rem)': { gap: '0.625rem' },
 })
 
 const itemStyles = css({
   display: 'inline-flex',
   alignItems: 'center',
-  gap: '4px',
+  gap: '0.375rem',
 })
 
 const linkStyles = css({
-  fontSize: '14px',
-  color: 'var(--muted-foreground)',
-  textDecoration: 'none',
-  transition: 'color 150ms ease',
+  transitionProperty: 'color, background-color, border-color, outline-color, text-decoration-color, fill, stroke',
+  transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
+  transitionDuration: '150ms',
   '&:hover': { color: 'var(--foreground)' },
-  '&:focus-visible': { outline: '2px solid var(--ring)', outlineOffset: '2px', borderRadius: '2px' },
 })
 
-const currentStyles = css({
-  fontSize: '14px',
+const pageStyles = css({
+  fontWeight: 400,
   color: 'var(--foreground)',
-  fontWeight: 500,
 })
 
 const separatorStyles = css({
-  color: 'var(--muted-foreground)',
-  fontSize: '14px',
+  '& > svg': { width: '0.875rem', height: '0.875rem' },
 })
 
-export function Breadcrumb(handle: Handle<BreadcrumbProps>) {
-  return () => {
-    let { items, separator } = handle.props
+const ellipsisStyles = css({
+  display: 'flex',
+  width: '2.25rem',
+  height: '2.25rem',
+  alignItems: 'center',
+  justifyContent: 'center',
+})
 
+const ellipsisIconStyles = css({ width: '1rem', height: '1rem' })
+
+export function Breadcrumb(handle: Handle<Props<'nav'>>) {
+  return () => <nav aria-label="breadcrumb" data-slot="breadcrumb" {...handle.props} />
+}
+
+export function BreadcrumbList(handle: Handle<Props<'ol'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <ol data-slot="breadcrumb-list" {...props} mix={[listStyles, mix]} />
+  }
+}
+
+export function BreadcrumbItem(handle: Handle<Props<'li'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <li data-slot="breadcrumb-item" {...props} mix={[itemStyles, mix]} />
+  }
+}
+
+/**
+ * A breadcrumb `<a>`. Remix has no `asChild`: links are plain anchors, so pass `href` (and any
+ * other anchor attribute or mixin, e.g. `link(...)`) directly.
+ */
+export function BreadcrumbLink(handle: Handle<Props<'a'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <a data-slot="breadcrumb-link" {...props} mix={[linkStyles, mix]} />
+  }
+}
+
+export function BreadcrumbPage(handle: Handle<Props<'span'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
     return (
-      <nav aria-label="Breadcrumb" mix={navStyles}>
-        <Breadcrumbs
-          items={items}
-          separator={separator}
-        />
-      </nav>
+      <span
+        data-slot="breadcrumb-page"
+        role="link"
+        aria-disabled="true"
+        aria-current="page"
+        {...props}
+        mix={[pageStyles, mix]}
+      />
     )
   }
 }
 
-export { Breadcrumbs }
-export { navStyles as breadcrumbNavStyles }
-export { listStyles as breadcrumbListStyles }
-export { itemStyles as breadcrumbItemStyles }
-export { linkStyles as breadcrumbLinkStyles }
-export { currentStyles as breadcrumbCurrentStyles }
-export { separatorStyles as breadcrumbSeparatorStyles }
+export function BreadcrumbSeparator(handle: Handle<Props<'li'>>) {
+  return () => {
+    let { children, mix, ...props } = handle.props
+    return (
+      <li
+        data-slot="breadcrumb-separator"
+        role="presentation"
+        aria-hidden="true"
+        {...props}
+        mix={[separatorStyles, mix]}
+      >
+        {children ?? <ChevronRightIcon />}
+      </li>
+    )
+  }
+}
+
+export function BreadcrumbEllipsis(handle: Handle<Props<'span'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return (
+      <span
+        data-slot="breadcrumb-ellipsis"
+        role="presentation"
+        aria-hidden="true"
+        {...props}
+        mix={[ellipsisStyles, mix]}
+      >
+        <MoreHorizontalIcon mix={ellipsisIconStyles} />
+        <span mix={srOnly}>More</span>
+      </span>
+    )
+  }
+}

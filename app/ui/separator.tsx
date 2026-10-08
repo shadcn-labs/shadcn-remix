@@ -1,38 +1,34 @@
-import type { Handle } from 'remix/ui'
-import { css } from 'remix/ui'
+import { css, type Handle, type Props } from 'remix/component'
 
-export interface SeparatorProps {
+export interface SeparatorProps extends Props<'div'> {
   orientation?: 'horizontal' | 'vertical'
+  /**
+   * When `true` (default) the separator is purely visual (`role="none"`); when `false` it is
+   * exposed to assistive technology as `role="separator"`.
+   */
   decorative?: boolean
 }
 
-const horizontalStyles = css({
-  height: '1px',
-  width: '100%',
-  backgroundColor: 'var(--border)',
+const separatorStyles = css({
   flexShrink: 0,
-})
-
-const verticalStyles = css({
-  width: '1px',
-  height: '100%',
   backgroundColor: 'var(--border)',
-  alignSelf: 'stretch',
-  flexShrink: 0,
+  '&[data-orientation="horizontal"]': { height: '1px', width: '100%' },
+  '&[data-orientation="vertical"]': { height: '100%', width: '1px' },
 })
 
 export function Separator(handle: Handle<SeparatorProps>) {
   return () => {
-    let { orientation = 'horizontal', decorative = true } = handle.props
+    let { orientation = 'horizontal', decorative = true, mix, ...props } = handle.props
 
     return (
       <div
+        data-slot="separator"
+        data-orientation={orientation}
         role={decorative ? 'none' : 'separator'}
-        aria-orientation={orientation}
-        mix={orientation === 'horizontal' ? horizontalStyles : verticalStyles}
+        aria-orientation={!decorative && orientation === 'vertical' ? 'vertical' : undefined}
+        {...props}
+        mix={[separatorStyles, mix]}
       />
     )
   }
 }
-
-export { horizontalStyles as separatorHorizontalStyles, verticalStyles as separatorVerticalStyles }

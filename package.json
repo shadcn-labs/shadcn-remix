@@ -2,20 +2,28 @@
   "name": "shadcn-remix",
   "private": true,
   "type": "module",
+  "imports": {
+    "#app/*": "./app/*"
+  },
   "scripts": {
     "dev": "NODE_ENV=development node --watch --import remix/node-tsx server.ts",
+    "hmr": "NODE_ENV=development node hmr.ts",
     "start": "NODE_ENV=production node --import remix/node-tsx server.ts",
-    "test": "NODE_ENV=test node --import remix/node-tsx --test",
-    "typecheck": "tsc --noEmit"
+    "test": "NODE_ENV=test remix test",
+    "typecheck": "tsc --noEmit",
+    "icons": "node scripts/generate-icons.ts"
   },
   "engines": {
     "node": ">=24.3.0"
   },
   "dependencies": {
-    "remix": "^3.0.0-beta.5"
+    "@remix-run/ui": "0.12.1",
+    "remix": "^3.0.0",
+    "shiki": "^4.5.0"
   },
   "devDependencies": {
     "@types/node": "latest",
+    "lucide": "^1.52.0",
     "typescript": "latest"
   }
 }

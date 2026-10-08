@@ -1,116 +1,153 @@
-import * as popover from 'remix/ui/popover'
-import type { Handle, RemixNode } from 'remix/ui'
-import { css, on } from 'remix/ui'
+import { css, on, ref, type Handle, type Props, type RemixNode } from 'remix/component'
+
+import { fadeZoomByState, floatingLayer, slideInFromSide, type Align, type Side } from './popover.tsx'
+
+interface HoverCardContext {
+  readonly open: boolean
+  trigger: HTMLElement | null
+  /** Opens after `openDelay`; cancels a pending close. */
+  scheduleOpen(): void
+  /** Closes after `closeDelay`; cancels a pending open. */
+  scheduleClose(): void
+  setOpen(open: boolean): void
+}
 
 export interface HoverCardProps {
   children?: RemixNode
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  openDelay?: number
+  closeDelay?: number
 }
 
-export interface HoverCardTriggerProps {
-  children?: RemixNode
-}
+export function HoverCard(handle: Handle<HoverCardProps, HoverCardContext>) {
+  let uncontrolledOpen = handle.props.defaultOpen ?? false
+  let timer = 0
 
-export interface HoverCardContentProps {
-  children?: RemixNode
-  align?: 'start' | 'center' | 'end'
-  sideOffset?: number
-}
-
-interface HoverCardState {
-  readonly open: boolean
-  openCard(): void
-  scheduleClose(): void
-}
-
-const triggerStyles = css({
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  cursor: 'pointer',
-  color: 'var(--brand)',
-  fontWeight: 500,
-  textDecoration: 'underline',
-  textUnderlineOffset: '4px',
-  outline: 'none',
-})
-
-const contentStyles = css({
-  width: '320px',
-  backgroundColor: 'var(--popover)',
-  color: 'var(--popover-foreground)',
-  borderRadius: 'var(--radius)',
-  border: '1px solid var(--border)',
-  padding: '16px',
-  boxShadow: '0 12px 32px rgba(0, 0, 0, 0.16)',
-  outline: 'none',
-  zIndex: 50,
-})
-
-export function HoverCardRoot(handle: Handle<HoverCardProps, HoverCardState>) {
-  let open = false
-  let closeTimer: NodeJS.Timeout | undefined
-  let state: HoverCardState = {
+  let context: HoverCardContext = {
     get open() {
-      return open
+      return handle.props.open ?? uncontrolledOpen
     },
-    openCard() {
-      clearTimeout(closeTimer)
-      if (!open) {
-        open = true
-        void handle.update()
-      }
+    trigger: null,
+    scheduleOpen() {
+      clearTimeout(timer)
+      timer = window.setTimeout(() => context.setOpen(true), handle.props.openDelay ?? 700)
     },
     scheduleClose() {
-      clearTimeout(closeTimer)
-      closeTimer = setTimeout(() => {
-        open = false
+      clearTimeout(timer)
+      timer = window.setTimeout(() => context.setOpen(false), handle.props.closeDelay ?? 300)
+    },
+    setOpen(open) {
+      clearTimeout(timer)
+      if (open === context.open) return
+      if (handle.props.open === undefined) {
+        uncontrolledOpen = open
         void handle.update()
-      }, 120)
+      }
+      handle.props.onOpenChange?.(open)
     },
   }
-  handle.signal.addEventListener('abort', () => clearTimeout(closeTimer))
-  handle.context.set(state)
-  return () => <popover.Context>{handle.props.children}</popover.Context>
+  handle.signal.addEventListener('abort', () => clearTimeout(timer))
+  handle.context.set(context)
+  return () => handle.props.children
 }
 
+export type HoverCardTriggerProps = Props<'a'>
+
+/**
+ * Renders an `<a>` like Radix. shadcn's `asChild` maps to `mix`:
+ * `<HoverCardTrigger href="…" mix={buttonVariants({ variant: 'link' })}>@nextjs</HoverCardTrigger>`.
+ */
 export function HoverCardTrigger(handle: Handle<HoverCardTriggerProps>) {
-  let state = handle.context.get(HoverCardRoot)
-  return () => (
-    <span
-      tabIndex={0}
-      mix={[
-        triggerStyles,
-        popover.anchor({ placement: 'bottom-start' }),
-        popover.focusOnHide(),
-        on('pointerenter', () => state.openCard()),
-        on('pointerleave', () => state.scheduleClose()),
-        on('focusin', () => state.openCard()),
-        on('focusout', () => state.scheduleClose()),
-      ]}
-    >
-      {handle.props.children}
-    </span>
-  )
+  let context = handle.context.get(HoverCard)
+
+  let behavior = [
+    ref<HTMLElement>((node, signal) => {
+      context.trigger = node
+      signal.addEventListener('abort', () => {
+        if (context.trigger === node) context.trigger = null
+      })
+    }),
+    on<HTMLElement, 'pointerenter'>('pointerenter', (event) => {
+      if (event.pointerType !== 'touch') context.scheduleOpen()
+    }),
+    on<HTMLElement, 'pointerleave'>('pointerleave', (event) => {
+      if (event.pointerType !== 'touch') context.scheduleClose()
+    }),
+    on<HTMLElement, 'focus'>('focus', () => context.scheduleOpen()),
+    on<HTMLElement, 'blur'>('blur', () => context.scheduleClose()),
+  ]
+
+  return () => {
+    let { mix, ...props } = handle.props
+    return (
+      <a
+        data-slot="hover-card-trigger"
+        data-state={context.open ? 'open' : 'closed'}
+        {...props}
+        mix={[behavior, mix]}
+      />
+    )
+  }
 }
+
+export interface HoverCardContentProps extends Props<'div'> {
+  side?: Side
+  align?: Align
+  sideOffset?: number
+  alignOffset?: number
+}
+
+const contentStyles = css({
+  zIndex: '50',
+  width: '16rem',
+  transformOrigin: 'var(--radix-hover-card-content-transform-origin)',
+  borderRadius: 'calc(var(--radius) - 2px)',
+  borderWidth: '1px',
+  backgroundColor: 'var(--popover)',
+  padding: '1rem',
+  color: 'var(--popover-foreground)',
+  '--tw-shadow': '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
+  boxShadow: 'var(--tw-ring-shadow), var(--tw-shadow)',
+  outline: '2px solid transparent',
+  outlineOffset: '2px',
+  ...slideInFromSide,
+  ...fadeZoomByState,
+})
 
 export function HoverCardContent(handle: Handle<HoverCardContentProps>) {
-  let state = handle.context.get(HoverCardRoot)
-  return () => (
-    <div
-      tabIndex={-1}
-      data-align={handle.props.align ?? 'start'}
-      style={{ marginTop: `${handle.props.sideOffset ?? 8}px` }}
-      mix={[
-        contentStyles,
-        popover.surface({ open: state.open, onHide: () => state.scheduleClose() }),
-        on('pointerenter', () => state.openCard()),
-        on('pointerleave', () => state.scheduleClose()),
-      ]}
-    >
-      {handle.props.children}
-    </div>
-  )
-}
+  let context = handle.context.get(HoverCard)
 
-export { triggerStyles as hoverCardTriggerStyles }
-export { contentStyles as hoverCardContentStyles }
+  return () => {
+    let { side = 'bottom', align = 'center', sideOffset = 4, alignOffset = 0, mix, ...props } = handle.props
+    return (
+      <div
+        data-slot="hover-card-content"
+        data-state={context.open ? 'open' : 'closed'}
+        {...props}
+        mix={[
+          contentStyles,
+          floatingLayer({
+            open: context.open,
+            anchor: () => context.trigger,
+            name: 'hover-card',
+            side,
+            align,
+            sideOffset,
+            alignOffset,
+            inside: (target) => !!context.trigger?.contains(target),
+            onDismiss: () => context.setOpen(false),
+          }),
+          on<HTMLElement, 'pointerenter'>('pointerenter', (event) => {
+            if (event.pointerType !== 'touch') context.scheduleOpen()
+          }),
+          on<HTMLElement, 'pointerleave'>('pointerleave', (event) => {
+            if (event.pointerType !== 'touch') context.scheduleClose()
+          }),
+          mix,
+        ]}
+      />
+    )
+  }
+}

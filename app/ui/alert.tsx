@@ -1,85 +1,91 @@
-import type { Handle, RemixNode } from 'remix/ui'
-import { css } from 'remix/ui'
+import { css, type CSSMixinDescriptor, type Handle, type Props } from 'remix/component'
 
-export interface AlertProps {
-  children?: RemixNode
-  variant?: 'default' | 'destructive'
+export type AlertVariant = 'default' | 'destructive'
+
+export interface AlertVariantOptions {
+  variant?: AlertVariant
 }
 
-const variantStyles = {
-  default: css({
-    backgroundColor: 'var(--background)',
-    color: 'var(--foreground)',
-    border: '1px solid var(--border)',
-  }),
-  destructive: css({
-    backgroundColor: 'transparent',
-    color: 'var(--destructive)',
-    border: '1px solid var(--destructive)',
-  }),
-}
+export interface AlertProps extends Props<'div'>, AlertVariantOptions {}
 
-const alertStyles = css({
+const base = css({
   position: 'relative',
+  display: 'grid',
   width: '100%',
+  gridTemplateColumns: '0 1fr',
+  alignItems: 'start',
+  rowGap: '0.125rem',
   borderRadius: 'var(--radius)',
-  padding: '16px',
-  fontSize: '14px',
-  lineHeight: 1.5,
-  '& a': { textDecoration: 'underline', textUnderlineOffset: '4px', '&:hover': { color: 'var(--foreground)' } },
+  borderWidth: '1px',
+  paddingInline: '1rem',
+  paddingBlock: '0.75rem',
+  fontSize: '0.875rem',
+  lineHeight: 'calc(1.25 / 0.875)',
+  '&:has(>svg)': { gridTemplateColumns: '1rem 1fr', columnGap: '0.75rem' },
+  '& > svg': { width: '1rem', height: '1rem', translate: '0 0.125rem', color: 'currentColor' },
 })
 
-const titleStyles = css({
+const variants: Record<AlertVariant, CSSMixinDescriptor> = {
+  default: css({ backgroundColor: 'var(--card)', color: 'var(--card-foreground)' }),
+  destructive: css({
+    backgroundColor: 'var(--card)',
+    color: 'var(--destructive)',
+    '& > svg': { color: 'currentColor' },
+  }),
+}
+
+const alertTitleStyles = css({
+  gridColumnStart: '2',
+  overflow: 'hidden',
+  display: '-webkit-box',
+  WebkitBoxOrient: 'vertical',
+  WebkitLineClamp: '1',
+  minHeight: '1rem',
   fontWeight: 500,
-  marginBottom: '4px',
-  lineHeight: 1.3,
-  '&:not(:first-child)': { marginTop: '8px' },
+  letterSpacing: '-0.025em',
 })
 
-const descriptionStyles = css({
+const alertDescriptionStyles = css({
+  gridColumnStart: '2',
+  display: 'grid',
+  justifyItems: 'start',
+  gap: '0.25rem',
+  fontSize: '0.875rem',
+  lineHeight: 'calc(1.25 / 0.875)',
   color: 'var(--muted-foreground)',
-  '&:not(:first-child)': { marginTop: '4px' },
-  '& a': { textDecoration: 'underline', textUnderlineOffset: '4px', '&:hover': { color: 'var(--foreground)' } },
-})
-
-const actionStyles = css({
-  display: 'flex',
-  justifyContent: 'flex-end',
-  marginTop: '8px',
-  '&:empty': { display: 'none' },
+  '& p': { lineHeight: 1.625 },
+  // shadcn: `*:data-[slot=alert-description]:text-destructive/90` on the destructive alert. Kept in
+  // this descriptor so it wins over the muted color regardless of cascade-layer order.
+  '[data-slot="alert"][data-variant="destructive"] > &': {
+    color: 'color-mix(in oklab, var(--destructive) 90%, transparent)',
+  },
 })
 
 export function Alert(handle: Handle<AlertProps>) {
   return () => {
-    let { variant = 'default', children } = handle.props
-
+    let { variant = 'default', mix, ...props } = handle.props
     return (
-      <div role="alert" mix={[alertStyles, variantStyles[variant]]}>
-        {children}
-      </div>
+      <div
+        data-slot="alert"
+        data-variant={variant}
+        role="alert"
+        {...props}
+        mix={[base, variants[variant], mix]}
+      />
     )
   }
 }
 
-export function AlertTitle(handle: Handle<{ children?: RemixNode }>) {
+export function AlertTitle(handle: Handle<Props<'div'>>) {
   return () => {
-    let { children } = handle.props
-    return <h5 mix={titleStyles}>{children}</h5>
+    let { mix, ...props } = handle.props
+    return <div data-slot="alert-title" {...props} mix={[alertTitleStyles, mix]} />
   }
 }
 
-export function AlertDescription(handle: Handle<{ children?: RemixNode }>) {
+export function AlertDescription(handle: Handle<Props<'div'>>) {
   return () => {
-    let { children } = handle.props
-    return <div mix={descriptionStyles}>{children}</div>
+    let { mix, ...props } = handle.props
+    return <div data-slot="alert-description" {...props} mix={[alertDescriptionStyles, mix]} />
   }
 }
-
-export function AlertAction(handle: Handle<{ children?: RemixNode }>) {
-  return () => {
-    let { children } = handle.props
-    return <div mix={actionStyles}>{children}</div>
-  }
-}
-
-export { alertStyles, variantStyles as alertVariantStyles, titleStyles as alertTitleStyles, descriptionStyles as alertDescriptionStyles }

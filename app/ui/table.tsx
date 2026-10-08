@@ -1,90 +1,128 @@
-import type { Handle, RemixNode } from 'remix/ui'
-import { css } from 'remix/ui'
+import { css, type Handle, type Props } from 'remix/component'
+
+const checkboxCell = {
+  '&:has([role="checkbox"])': { paddingRight: 0 },
+  '& > [role="checkbox"]': { translate: '0 2px' },
+}
+
+const containerStyles = css({ position: 'relative', width: '100%', overflowX: 'auto' })
 
 const tableStyles = css({
   width: '100%',
-  borderCollapse: 'collapse',
-  fontSize: '14px',
   captionSide: 'bottom',
+  fontSize: '0.875rem',
+  lineHeight: 'calc(1.25 / 0.875)',
 })
 
-const headerStyles = css({
-  borderBottom: '1px solid var(--border)',
-})
+const tableHeaderStyles = css({ '& tr': { borderBottomWidth: '1px' } })
 
-const bodyStyles = css({
-  '& > tr': { borderBottom: '1px solid var(--border)' },
-  '& > tr:last-child': { borderBottom: 'none' },
-})
+const tableBodyStyles = css({ '& tr:last-child': { borderWidth: 0 } })
 
-const footerStyles = css({
-  borderTop: '1px solid var(--border)',
+const tableFooterStyles = css({
+  borderTopWidth: '1px',
+  backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)',
   fontWeight: 500,
+  '& > tr:last-child': { borderBottomWidth: 0 },
 })
 
-const rowStyles = css({
-  borderBottom: '1px solid var(--border)',
-  transition: 'background-color 150ms ease',
-  '&:hover': { backgroundColor: 'var(--muted)' },
-  '&:last-child': { borderBottom: 'none' },
+const tableRowStyles = css({
+  borderBottomWidth: '1px',
+  transitionProperty:
+    'color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to',
+  transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
+  transitionDuration: '150ms',
+  '&:hover': { backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)' },
+  '&:has([aria-expanded="true"])': {
+    backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)',
+  },
+  '&[data-state="selected"]': { backgroundColor: 'var(--muted)' },
+  // TableBody/TableFooter remove the last row's border. Repeated here because this descriptor's
+  // cascade layer may come after theirs, where its own border would otherwise win.
+  '[data-slot="table-body"] &:last-child': { borderWidth: 0 },
+  '[data-slot="table-footer"] > &:last-child': { borderBottomWidth: 0 },
 })
 
-const headStyles = css({
-  height: '44px',
-  padding: '0 16px',
+const tableHeadStyles = css({
+  height: '2.5rem',
+  paddingInline: '0.5rem',
   textAlign: 'left',
   verticalAlign: 'middle',
   fontWeight: 500,
-  color: 'var(--muted-foreground)',
-  '&:not([align])': { textAlign: 'left' },
+  whiteSpace: 'nowrap',
+  color: 'var(--foreground)',
+  ...checkboxCell,
 })
 
-const cellStyles = css({
-  padding: '12px 16px',
+const tableCellStyles = css({
+  padding: '0.5rem',
   verticalAlign: 'middle',
-  '&:not([align])': { textAlign: 'left' },
+  whiteSpace: 'nowrap',
+  ...checkboxCell,
 })
 
-const captionStyles = css({
-  marginTop: '16px',
-  fontSize: '13px',
+const tableCaptionStyles = css({
+  marginTop: '1rem',
+  fontSize: '0.875rem',
+  lineHeight: 'calc(1.25 / 0.875)',
   color: 'var(--muted-foreground)',
 })
 
-export function Table(handle: Handle<{ children?: RemixNode }>) {
-  return () => (
-    <div style={{ width: '100%', overflow: 'auto' }}>
-      <table mix={tableStyles}>{handle.props.children}</table>
-    </div>
-  )
+export function Table(handle: Handle<Props<'table'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return (
+      <div data-slot="table-container" mix={containerStyles}>
+        <table data-slot="table" {...props} mix={[tableStyles, mix]} />
+      </div>
+    )
+  }
 }
 
-export function TableHeader(handle: Handle<{ children?: RemixNode }>) {
-  return () => <thead mix={headerStyles}>{handle.props.children}</thead>
+export function TableHeader(handle: Handle<Props<'thead'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <thead data-slot="table-header" {...props} mix={[tableHeaderStyles, mix]} />
+  }
 }
 
-export function TableBody(handle: Handle<{ children?: RemixNode }>) {
-  return () => <tbody mix={bodyStyles}>{handle.props.children}</tbody>
+export function TableBody(handle: Handle<Props<'tbody'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <tbody data-slot="table-body" {...props} mix={[tableBodyStyles, mix]} />
+  }
 }
 
-export function TableFooter(handle: Handle<{ children?: RemixNode }>) {
-  return () => <tfoot mix={footerStyles}>{handle.props.children}</tfoot>
+export function TableFooter(handle: Handle<Props<'tfoot'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <tfoot data-slot="table-footer" {...props} mix={[tableFooterStyles, mix]} />
+  }
 }
 
-export function TableRow(handle: Handle<{ children?: RemixNode }>) {
-  return () => <tr mix={rowStyles}>{handle.props.children}</tr>
+export function TableRow(handle: Handle<Props<'tr'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <tr data-slot="table-row" {...props} mix={[tableRowStyles, mix]} />
+  }
 }
 
-export function TableHead(handle: Handle<{ children?: RemixNode; align?: 'left' | 'center' | 'right' }>) {
-  return () => <th mix={headStyles}>{handle.props.children}</th>
+export function TableHead(handle: Handle<Props<'th'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <th data-slot="table-head" {...props} mix={[tableHeadStyles, mix]} />
+  }
 }
 
-export function TableCell(handle: Handle<{ children?: RemixNode; align?: 'left' | 'center' | 'right' }>) {
-  return () => <td mix={cellStyles}>{handle.props.children}</td>
+export function TableCell(handle: Handle<Props<'td'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <td data-slot="table-cell" {...props} mix={[tableCellStyles, mix]} />
+  }
 }
 
-export function TableCaption(handle: Handle<{ children?: RemixNode }>) {
-  return () => <caption mix={captionStyles}>{handle.props.children}</caption>
+export function TableCaption(handle: Handle<Props<'caption'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <caption data-slot="table-caption" {...props} mix={[tableCaptionStyles, mix]} />
+  }
 }
-
-export { tableStyles, headerStyles as tableHeaderStyles, bodyStyles as tableBodyStyles, rowStyles as tableRowStyles, headStyles as tableHeadStyles, cellStyles as tableCellStyles }

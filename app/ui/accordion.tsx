@@ -1,159 +1,226 @@
-import {
-  Accordion as RemixAccordion,
-  AccordionContent as RemixAccordionContent,
-  AccordionItem as RemixAccordionItem,
-  AccordionTrigger as RemixAccordionTrigger,
-} from 'remix/ui/accordion'
-import type { Handle, RemixNode } from 'remix/ui'
-import { css } from 'remix/ui'
+import * as accordion from '@remix-run/ui/accordion'
+import { css, ref, type Handle, type Props } from 'remix/component'
 
-export interface AccordionComponentProps {
-  defaultValue?: string | string[]
-  type?: 'single' | 'multiple'
+import { ChevronDownIcon } from './icons.tsx'
+
+interface AccordionBaseProps extends Omit<Props<'div'>, 'defaultValue'> {
   disabled?: boolean
-  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6
-  collapsible?: boolean
-  children?: RemixNode
 }
 
-export interface AccordionItemProps {
+export interface AccordionSingleProps extends AccordionBaseProps {
+  type: 'single'
+  /** The controlled open item; `""` when none is open. */
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  /** Allow closing the open item by clicking its trigger. */
+  collapsible?: boolean
+}
+
+export interface AccordionMultipleProps extends AccordionBaseProps {
+  type: 'multiple'
+  value?: string[]
+  defaultValue?: string[]
+  onValueChange?: (value: string[]) => void
+}
+
+export type AccordionProps = AccordionSingleProps | AccordionMultipleProps
+
+export interface AccordionItemProps extends Props<'div'> {
   value: string
   disabled?: boolean
-  children?: RemixNode
 }
 
-const accordionStyles = css({ width: '100%' })
+const accordionItemStyles = css({
+  borderBottomWidth: '1px',
+  '&:last-child': { borderBottomWidth: 0 },
+})
 
-const itemStyles = css({ borderBottom: '1px solid var(--border)' })
+const accordionHeaderStyles = css({ display: 'flex' })
 
-const triggerStyles = css({
+const accordionTriggerStyles = css({
   display: 'flex',
-  alignItems: 'center',
+  flex: '1 1 0%',
+  alignItems: 'flex-start',
   justifyContent: 'space-between',
-  width: '100%',
-  padding: '16px 0',
-  fontSize: '15px',
-  fontWeight: 500,
-  lineHeight: 1,
+  gap: '1rem',
+  borderRadius: 'calc(var(--radius) - 2px)',
+  paddingBlock: '1rem',
   textAlign: 'left',
-  cursor: 'pointer',
-  backgroundColor: 'transparent',
-  border: 'none',
-  outline: 'none',
-  color: 'var(--foreground)',
-  transition: 'color 150ms ease',
-  '&:hover': { color: 'var(--brand)' },
-  '&:focus-visible': { outline: '2px solid var(--ring)', outlineOffset: '2px' },
-  '&[data-disabled="true"]': { cursor: 'not-allowed', opacity: 0.5 },
+  fontSize: '0.875rem',
+  lineHeight: 'calc(1.25 / 0.875)',
+  fontWeight: 500,
+  transitionProperty: 'all',
+  transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
+  transitionDuration: '150ms',
+  outlineStyle: 'none',
+  boxShadow: 'var(--tw-ring-shadow), var(--tw-shadow)',
+  '&:hover': { textDecorationLine: 'underline' },
+  '&:focus-visible': {
+    borderColor: 'var(--ring)',
+    '--tw-ring-shadow':
+      '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
+  },
+  '&:disabled': { pointerEvents: 'none', opacity: 0.5 },
+  '&[data-state="open"] > svg': { rotate: '180deg' },
 })
 
-const indicatorStyles = css({
-  width: '16px',
-  height: '16px',
+const accordionChevronStyles = css({
+  pointerEvents: 'none',
+  width: '1rem',
+  height: '1rem',
   flexShrink: 0,
-  transition: 'transform 200ms ease',
+  translate: '0 0.125rem',
   color: 'var(--muted-foreground)',
-  '[data-state="open"] &': { transform: 'rotate(180deg)' },
+  transitionProperty: 'transform, translate, scale, rotate',
+  transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
+  transitionDuration: '200ms',
 })
 
-const contentStyles = css({
+const accordionContentStyles = css({
   overflow: 'hidden',
-  '&[data-state="closed"]': { display: 'none' },
+  fontSize: '0.875rem',
+  lineHeight: 'calc(1.25 / 0.875)',
+  '&[data-state="closed"]': {
+    height: 0,
+    animation: 'shadcn-accordion-up 200ms ease-out',
+  },
+  '&[data-state="open"]': { animation: 'shadcn-accordion-down 200ms ease-out' },
+  '@keyframes shadcn-accordion-down': {
+    from: { height: 0 },
+    to: { height: 'var(--radix-accordion-content-height, auto)' },
+  },
+  '@keyframes shadcn-accordion-up': {
+    from: { height: 'var(--radix-accordion-content-height, auto)' },
+    to: { height: 0 },
+  },
 })
 
-const contentBodyStyles = css({
-  paddingBottom: '16px',
-  fontSize: '14px',
-  color: 'var(--muted-foreground)',
-  lineHeight: 1.65,
-})
+const accordionContentInnerStyles = css({ paddingTop: 0, paddingBottom: '1rem' })
 
-function ChevronIcon() {
-  return () => (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      mix={indicatorStyles}
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  )
-}
-
-export function AccordionComponent(handle: Handle<AccordionComponentProps>) {
+export function Accordion(handle: Handle<AccordionProps>) {
   return () => {
-    let { defaultValue, type = 'single', disabled, headingLevel = 3, collapsible, children } =
-      handle.props
+    let props = handle.props
+    let content = (
+      <div
+        data-slot="accordion"
+        data-orientation="vertical"
+        {...omitAccordionProps(props)}
+        mix={[accordion.root(), props.mix]}
+      />
+    )
 
-    if (type === 'multiple') {
-      let values = Array.isArray(defaultValue)
-        ? defaultValue
-        : defaultValue
-          ? [defaultValue]
-          : undefined
+    if (props.type === 'multiple') {
       return (
-        <RemixAccordion
-          defaultValue={values}
+        <accordion.Context
           type="multiple"
-          disabled={disabled}
-          headingLevel={headingLevel}
-          mix={accordionStyles}
+          value={props.value}
+          defaultValue={props.defaultValue}
+          onValueChange={props.onValueChange}
+          disabled={props.disabled}
         >
-          {children}
-        </RemixAccordion>
+          {content}
+        </accordion.Context>
       )
     }
 
-    let value = Array.isArray(defaultValue) ? defaultValue[0] : defaultValue
+    let { value, defaultValue, onValueChange } = props
     return (
-      <RemixAccordion
-        defaultValue={value}
-        disabled={disabled}
-        headingLevel={headingLevel}
-        collapsible={collapsible}
-        mix={accordionStyles}
+      <accordion.Context
+        type="single"
+        value={value === undefined ? undefined : value || null}
+        defaultValue={defaultValue || null}
+        onValueChange={onValueChange && ((next) => onValueChange(next ?? ''))}
+        collapsible={props.collapsible ?? false}
+        disabled={props.disabled}
       >
-        {children}
-      </RemixAccordion>
+        {content}
+      </accordion.Context>
     )
   }
 }
 
+function omitAccordionProps(props: AccordionProps): Props<'div'> {
+  let { type, value, defaultValue, onValueChange, disabled, mix, ...rest } = props as AccordionSingleProps
+  let { collapsible, ...domProps } = rest
+  return domProps
+}
+
 export function AccordionItem(handle: Handle<AccordionItemProps>) {
-  return () => (
-    <RemixAccordionItem
-      value={handle.props.value}
-      disabled={handle.props.disabled}
-      mix={itemStyles}
-    >
-      {handle.props.children}
-    </RemixAccordionItem>
-  )
+  return () => {
+    let { value, disabled, mix, ...props } = handle.props
+    return (
+      <accordion.ItemContext value={value} disabled={disabled}>
+        <div
+          data-slot="accordion-item"
+          data-orientation="vertical"
+          {...props}
+          mix={[accordionItemStyles, accordion.item(), mix]}
+        />
+      </accordion.ItemContext>
+    )
+  }
 }
 
-export function AccordionTrigger(handle: Handle<{ children?: RemixNode }>) {
-  return () => (
-    <RemixAccordionTrigger indicator={<ChevronIcon />} mix={triggerStyles}>
-      {handle.props.children}
-    </RemixAccordionTrigger>
-  )
+export function AccordionTrigger(handle: Handle<Props<'button'>>) {
+  let item = handle.context.get(accordion.ItemContext)
+
+  return () => {
+    let { children, mix, ...props } = handle.props
+    return (
+      <h3
+        data-orientation="vertical"
+        data-state={item.open ? 'open' : 'closed'}
+        data-disabled={item.disabled ? '' : undefined}
+        mix={accordionHeaderStyles}
+      >
+        <button
+          type="button"
+          data-slot="accordion-trigger"
+          data-orientation="vertical"
+          data-disabled={item.disabled ? '' : undefined}
+          {...props}
+          mix={[accordionTriggerStyles, accordion.trigger(), mix]}
+        >
+          {children}
+          <ChevronDownIcon mix={accordionChevronStyles} />
+        </button>
+      </h3>
+    )
+  }
 }
 
-export function AccordionContent(handle: Handle<{ children?: RemixNode }>) {
-  return () => (
-    <RemixAccordionContent mix={contentStyles}>
-      <div mix={contentBodyStyles}>{handle.props.children}</div>
-    </RemixAccordionContent>
-  )
-}
+export function AccordionContent(handle: Handle<Props<'div'>>) {
+  let item = handle.context.get(accordion.ItemContext)
+  let node: HTMLDivElement | undefined
+  let wasOpen: boolean | undefined
+  // Like Radix, the open/close animation is suppressed until the item is first toggled, so items
+  // that render open (or closed) don't animate on page load.
+  let animate = false
 
-export { itemStyles as accordionItemStyles }
-export { triggerStyles as accordionTriggerStyles }
-export { contentStyles as accordionContentStyles }
-export { contentBodyStyles as accordionContentBodyStyles }
-export { ChevronIcon as accordionChevron }
+  return () => {
+    let { children, mix, style, ...props } = handle.props
+    if (wasOpen !== undefined && wasOpen !== item.open) {
+      animate = true
+      handle.queueTask(() => {
+        node?.style.setProperty('--radix-accordion-content-height', `${node.scrollHeight}px`)
+      })
+    }
+    wasOpen = item.open
+
+    return (
+      <div
+        data-slot="accordion-content"
+        role="region"
+        data-orientation="vertical"
+        {...props}
+        style={animate || typeof style === 'string' ? style : { ...style, animationName: 'none' }}
+        mix={[accordionContentStyles, accordion.content(), ref((el: HTMLDivElement) => (node = el))]}
+      >
+        <div mix={[accordionContentInnerStyles, mix]}>
+          {children}
+        </div>
+      </div>
+    )
+  }
+}

@@ -1,0 +1,144 @@
+/*
+ * Docs-site chrome styles (not part of the component registry). Loaded after `app/ui/globals.css`.
+ * Mirrors the site-only tokens and rehype-pretty-code rules of the shadcn/pdfcn docs sites.
+ * Everything sits in the `base` layer so `css(...)` mixins (layer `rmx`) can override it.
+ */
+:root {
+  --surface: oklch(0.98 0 0);
+  --surface-foreground: var(--foreground);
+  --code: var(--surface);
+  --code-foreground: var(--surface-foreground);
+  --code-highlight: oklch(0.96 0 0);
+  --code-number: oklch(0.56 0 0);
+  --selection: oklch(0.145 0 0);
+  --selection-foreground: oklch(1 0 0);
+  /* pdfcn's site accent (sidebar active item); the registry keeps shadcn's `--accent`. */
+  --site-accent: var(--accent);
+  --header-height: 3.5rem;
+  --footer-height: 3.5rem;
+}
+
+.dark {
+  --surface: oklch(0.2 0 0);
+  --surface-foreground: oklch(0.708 0 0);
+  --code-highlight: oklch(0.27 0 0);
+  --code-number: oklch(0.72 0 0);
+  --selection: oklch(0.922 0 0);
+  --selection-foreground: oklch(0.205 0 0);
+  --site-accent: oklch(0.371 0 0);
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --footer-height: 6rem;
+  }
+}
+
+@layer base {
+  ::selection {
+    background-color: var(--selection);
+    color: var(--selection-foreground);
+  }
+
+  html {
+    overscroll-behavior-y: none;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overscroll-behavior: none;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (max-width: 47.99rem) {
+    a:active,
+    button:active {
+      opacity: 0.6;
+    }
+  }
+
+  /* Highlighted code (shiki HTML injected by the docs). */
+  [data-slot='code-block'] pre {
+    min-width: 0;
+    overflow-x: auto;
+    padding: 0.875rem 1rem;
+    outline: none;
+    background-color: transparent !important;
+    scrollbar-width: none;
+  }
+
+  [data-slot='code-block'] pre::-webkit-scrollbar {
+    display: none;
+  }
+
+  [data-slot='code-block'] pre:has([data-line-numbers]) {
+    padding-inline: 0;
+  }
+
+  [data-slot='code-block'] code {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  [data-line-numbers] {
+    display: grid;
+    min-width: 100%;
+    white-space: pre;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    counter-reset: line;
+    box-decoration-break: clone;
+  }
+
+  [data-line-numbers] [data-line]::before {
+    font-size: 0.875rem;
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: 4rem;
+    padding-right: 1.5rem;
+    text-align: right;
+    color: var(--code-number);
+    background-color: var(--code);
+    position: sticky;
+    left: 0;
+  }
+
+  [data-line] {
+    padding-top: 0.125rem;
+    padding-bottom: 0.125rem;
+    min-height: 0.25rem;
+    width: 100%;
+    display: inline-block;
+  }
+
+  [data-line] span {
+    color: var(--shiki-light);
+  }
+
+  .dark [data-line] span {
+    color: var(--shiki-dark) !important;
+  }
+}
+
+@layer base {
+  /* shiki dual-theme tokens: colors arrive as --shiki-light / --shiki-dark custom properties. */
+  .shiki,
+  .shiki span {
+    color: var(--shiki-light);
+  }
+
+  .dark .shiki,
+  .dark .shiki span {
+    color: var(--shiki-dark);
+  }
+
+  [data-slot='code-block'] .line {
+    display: inline-block;
+    min-height: 0.25rem;
+    width: 100%;
+    padding-block: 0.125rem;
+  }
+}

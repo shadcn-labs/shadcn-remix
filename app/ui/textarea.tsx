@@ -1,49 +1,48 @@
-import type { Handle } from 'remix/ui'
-import { css } from 'remix/ui'
+import { css, type Handle, type Props } from 'remix/component'
 
-export interface TextareaProps {
-  placeholder?: string
-  value?: string
-  name?: string
-  disabled?: boolean
-  required?: boolean
-  id?: string
-  rows?: number
-  defaultValue?: string
-}
+export interface TextareaProps extends Props<'textarea'> {}
 
 const textareaStyles = css({
   display: 'flex',
+  fieldSizing: 'content',
+  minHeight: '4rem',
   width: '100%',
-  minHeight: '80px',
-  borderRadius: 'var(--radius)',
-  border: '1px solid var(--input)',
+  borderRadius: 'calc(var(--radius) - 2px)',
+  borderWidth: '1px',
+  borderColor: 'var(--input)',
   backgroundColor: 'transparent',
-  padding: '8px 12px',
-  fontSize: '14px',
+  paddingInline: '0.75rem',
+  paddingBlock: '0.5rem',
+  fontSize: '1rem',
   lineHeight: 1.5,
-  resize: 'vertical',
+  '--tw-shadow': '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+  boxShadow: 'var(--tw-ring-shadow), var(--tw-shadow)',
+  transitionProperty: 'color, box-shadow',
+  transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
+  transitionDuration: '150ms',
+  outlineStyle: 'none',
   '&::placeholder': { color: 'var(--muted-foreground)' },
+  '&:focus-visible': {
+    borderColor: 'var(--ring)',
+    '--tw-ring-shadow':
+      '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
+  },
   '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },
-  '&:focus-visible': { outline: '2px solid var(--ring)', outlineOffset: '2px' },
+  '&[aria-invalid="true"]': {
+    borderColor: 'var(--destructive)',
+    '--tw-ring-color': 'color-mix(in oklab, var(--destructive) 20%, transparent)',
+  },
+  '@media (min-width: 48rem)': { fontSize: '0.875rem', lineHeight: 'calc(1.25 / 0.875)' },
+  '.dark &': { backgroundColor: 'color-mix(in oklab, var(--input) 30%, transparent)' },
+  '.dark &[aria-invalid="true"]': {
+    '--tw-ring-color': 'color-mix(in oklab, var(--destructive) 40%, transparent)',
+  },
 })
 
 export function Textarea(handle: Handle<TextareaProps>) {
   return () => {
-    let { placeholder, value, name, disabled, required, id, rows, defaultValue } = handle.props
+    let { mix, ...props } = handle.props
 
-    return (
-      <textarea
-        placeholder={placeholder}
-        value={value}
-        defaultValue={defaultValue}
-        name={name}
-        disabled={disabled}
-        required={required}
-        id={id}
-        rows={rows}
-        mix={textareaStyles}
-      />
-    )
+    return <textarea data-slot="textarea" {...props} mix={[textareaStyles, mix]} />
   }
 }
