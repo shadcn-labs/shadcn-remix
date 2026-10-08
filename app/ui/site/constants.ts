@@ -1,7 +1,5 @@
 export const SITE = {
-  NAME: 'shadcn/remix',
-  /** Shown in the project switcher next to the Shadcn Labs mark. */
-  SHORT_NAME: 'shadcn-remix',
+  NAME: 'shadcn-remix',
   AUTHOR: 'Aniket Pawar',
 } as const
 

@@ -6,8 +6,6 @@ import { Popover, PopoverContent, PopoverTrigger } from '../popover.tsx'
 import { kbd } from './styles.ts'
 import { THEME_CHANGE_EVENT, followSystemTheme, readTheme, resolveTheme, setTheme, type Theme } from './theme.ts'
 
-const triggerStyles = css({ width: '2rem', height: '2rem' })
-
 const contentStyles = css({
   width: '14rem !important',
   padding: '0.5rem !important',
@@ -82,7 +80,7 @@ export const SiteSettings = clientEntry(import.meta.url, function SiteSettings(h
 
   return () => (
     <Popover>
-      <PopoverTrigger aria-label="Settings" mix={[buttonVariants({ variant: 'ghost', size: 'icon' }), triggerStyles]}>
+      <PopoverTrigger aria-label="Settings" mix={[buttonVariants({ variant: 'ghost', size: 'icon-sm' })]}>
         <SettingsIcon />
       </PopoverTrigger>
       <PopoverContent align="end" mix={contentStyles}>

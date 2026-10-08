@@ -142,3 +142,10 @@
     padding-block: 0.125rem;
   }
 }
+
+@layer base {
+  /* The theme customizer's Mono palette swaps `--font-sans` on `.theme-container`. */
+  .theme-container {
+    font-family: var(--font-sans);
+  }
+}

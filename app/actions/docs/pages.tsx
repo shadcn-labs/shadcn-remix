@@ -121,18 +121,18 @@ function pages(origin: string): Record<'introduction' | 'installation' | 'themin
       blocks: [
         {
           type: 'p',
-          text: '**shadcn/remix** is shadcn/ui for [Remix 3](https://remix.run): the same components, the same API and the same styles, written with `remix/component` and its `css()` mixin, with behavior from the [`@remix-run/ui`](https://www.npmjs.com/package/@remix-run/ui) headless primitives.',
+          text: '**shadcn-remix** is shadcn/ui for [Remix 3](https://remix.run): the same components, the same API and the same styles, written with `remix/component` and its `css()` mixin, with behavior from the [@remix-run/ui](https://www.npmjs.com/package/@remix-run/ui) headless primitives.',
         },
         { type: 'h2', text: 'Philosophy' },
         {
           type: 'p',
-          text: 'shadcn/remix follows the shadcn model: copy-paste components you own, with zero lock-in and sensible defaults that work immediately. It is not a component library you install — it is the source, distributed through a shadcn registry.',
+          text: 'shadcn-remix follows the shadcn model: copy-paste components you own, with zero lock-in and sensible defaults that work immediately. It is not a component library you install — it is the source, distributed through a shadcn registry.',
         },
         {
           type: 'p',
-          text: 'Remix 3 components are not React components. A component is a setup function that returns a render function, styles are mixins instead of class names, and interactivity hydrates per `clientEntry`. shadcn/remix keeps the shadcn/ui API — names, props, variants and `data-*` attributes — and translates only what the runtime requires.',
+          text: 'Remix 3 components are not React components. A component is a setup function that returns a render function, styles are mixins instead of class names, and interactivity hydrates per `clientEntry`. shadcn-remix keeps the shadcn/ui API — names, props, variants and `data-*` attributes — and translates only what the runtime requires.',
         },
-        { type: 'h2', text: 'Why shadcn/remix?' },
+        { type: 'h2', text: 'Why shadcn-remix?' },
         {
           type: 'list',
           items: [
@@ -147,7 +147,7 @@ function pages(origin: string): Record<'introduction' | 'installation' | 'themin
         { type: 'h2', text: 'From shadcn/ui to Remix' },
         {
           type: 'table',
-          head: ['shadcn/ui (React)', 'shadcn/remix'],
+          head: ['shadcn/ui (React)', 'shadcn-remix'],
           rows: [
             ['`className="w-40"`', "`mix={css({ width: '10rem' })}`"],
             ['`<Button asChild><a href="/" /></Button>`', "`<a href=\"/\" mix={buttonVariants()} />`"],
@@ -160,7 +160,7 @@ function pages(origin: string): Record<'introduction' | 'installation' | 'themin
     },
     installation: {
       title: 'Installation',
-      description: 'How to install and set up shadcn/remix in a Remix 3 app.',
+      description: 'How to install and set up shadcn-remix in a Remix 3 app.',
       sourcePath: 'app/actions/docs/pages.tsx',
       blocks: [
         {

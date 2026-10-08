@@ -1,59 +1,29 @@
-# shadcn/remix
+<p align="center">
+  <img src="public/favicon.svg" alt="shadcn-remix logo" height="96" />
+</p>
 
-A faithful port of [shadcn/ui](https://ui.shadcn.com) to [Remix 3](https://remix.run). Same
-components, same API, same styles — written with `remix/component` and its `css()` mixin, with
-behavior from the [`@remix-run/ui`](https://www.npmjs.com/package/@remix-run/ui) headless
-primitives. Copy the source into your app and own it.
+<h1 align="center">shadcn-remix</h1>
 
-## Using the components
+shadcn-remix is an unofficial community-led [Remix 3](https://remix.run) port of [shadcn/ui](https://ui.shadcn.com/).
 
-1. Copy `app/ui/globals.css` into your app and link it first in `<head>`. It declares
-   `@layer base, rmx` so component styles override the reset, and defines the theme tokens.
-2. Add the `#app/*` import alias to `package.json`: `"imports": { "#app/*": "./app/*" }`.
-3. Add components with the shadcn CLI, e.g.
-   `npx shadcn@latest add https://<docs-host>/r/button.json`, or copy `app/ui/<name>.tsx`.
-4. Interactive components (dialogs, menus, tabs, …) run in the browser, so render them inside a
-   `clientEntry(...)` boundary.
+> **Note** <br>
+> **We are not affiliated with shadcn or Remix, but this project follows the same open-source philosophy.** <br>
+> This is a project born out of the need for a shadcn/ui-like experience in Remix 3, where components are not React components.
 
-## Project shape
+Accessible and customizable components that you can copy and paste into your apps. Free. Open Source. **Use this to build your own component library.**
 
-- `app/ui/` — registry components, `globals.css`, generated `icons.tsx`, and docs chrome in `site/`.
-- `app/actions/docs/` — docs pages; component content in `components/content/`, examples in
-  `components/public/examples/`.
-- `app/actions/registry/` — shadcn registry JSON at `/r/registry.json` and `/r/<name>.json`.
-- `/view/<example>` — a single example, for comparison with `ui.shadcn.com/view/new-york-v4/<example>`.
+Built on top of [@remix-run/ui](https://www.npmjs.com/package/@remix-run/ui) (headless primitives) and styled with the `css()` mixin of [remix/component](https://github.com/remix-run/remix/tree/main/packages/component).
 
-## Commands
+![hero](public/opengraph-image.png)
 
-```sh
-pnpm i
-pnpm dev
-pnpm hmr
-pnpm start
-pnpm typecheck
-pnpm icons
-```
+## Documentation
 
-## Deploying
+Visit https://shadcn-remix.vercel.app/docs to view the documentation.
 
-There is no build step: the server runs the TypeScript source through `remix/node-tsx`, and
-`remix/assets` compiles browser modules on request. In production, asset URLs are content-hashed
-and served `immutable`, so a CDN caches them after the first request.
+## Contributing
 
-### Vercel
+Please refer to the [Contributing Guide](./CONTRIBUTING.md) for more details.
 
-Import the repository in Vercel (Framework Preset: **Other**) or run `vercel deploy`. `vercel.json`
-does the rest:
+## License
 
-- `api/index.mjs` is a Node.js Vercel Function using the fetch web-handler export. It registers
-  `remix/node-tsx` and forwards every request to `router.fetch`.
-- Every path rewrites to that function; files in `public/` are served by the CDN first.
-- `app/**` and `node_modules/**` ship with the function, because the asset server reads source
-  files at request time.
-
-`.npmrc` sets `node-linker=hoisted` so `node_modules` holds real directories at stable paths
-inside the function bundle.
-
-### Docker
-
-`Dockerfile` runs `node --import remix/node-tsx server.ts` on port 8080 (Fly.io, Railway, etc.).
+Published under the [MIT](./LICENSE) license.

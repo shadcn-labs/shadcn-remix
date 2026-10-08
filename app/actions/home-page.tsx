@@ -174,7 +174,7 @@ export function HomePage(handle: Handle<HomePageProps>) {
   return () => {
     let { pathname, nav, stars, origin, showcase } = handle.props
     let registry = `${origin}/r/`
-    let prompt = `Use the shadcn/remix registry (${origin}${routes.registry.index.href()}) to add Remix 3 components to my app. Install with \`npx shadcn@latest add ${registry}<name>.json\`; components live in app/ui and use remix/component css() mixins.`
+    let prompt = `Use the shadcn-remix registry (${origin}${routes.registry.index.href()}) to add Remix 3 components to my app. Install with \`npx shadcn@latest add ${registry}<name>.json\`; components live in app/ui and use remix/component css() mixins.`
     let [first] = showcase
 
     return (

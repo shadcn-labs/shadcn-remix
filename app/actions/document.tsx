@@ -2,7 +2,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { unsafeHTML } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 
-import { globalStylesHref, scriptEntry, siteStylesHref } from '../assets.ts'
+import { globalStylesHref, scriptEntry, siteStylesHref, themesStylesHref } from '../assets.ts'
 
 export interface DocumentProps {
   children?: RemixNode
@@ -11,20 +11,29 @@ export interface DocumentProps {
   description?: string
 }
 
-export const SITE_NAME = 'shadcn/remix'
+export const SITE_NAME = 'shadcn-remix'
 export const SITE_DESCRIPTION =
   'Beautifully designed components for Remix 3. A faithful port of shadcn/ui built on remix/component and @remix-run/ui.'
 
 const META_THEME_COLORS = { light: '#ffffff', dark: '#0a0a0a' }
 
-// Runs before first paint so the stored theme never flashes. `localStorage.theme` is
-// 'light' | 'dark' | 'system' (missing = system), matching next-themes in the React docs sites.
+/** Absolute site origin for Open Graph tags (Vercel sets the production host). */
+const SITE_URL = process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://shadcn-remix.vercel.app')
+
+// Runs before first paint so stored preferences never flash. `localStorage.theme` is
+// 'light' | 'dark' | 'system' (missing = system), matching next-themes in the React docs sites;
+// `theme-color` / `theme-radius` come from the theme customizer (`app/ui/site/theme-customizer.tsx`).
 const themeScript = `(() => {
   try {
+    let root = document.documentElement
     let stored = localStorage.getItem('theme')
     let dark = stored === 'dark' || ((stored === null || stored === 'system') && matchMedia('(prefers-color-scheme: dark)').matches)
-    document.documentElement.classList.toggle('dark', dark)
-    document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+    root.classList.toggle('dark', dark)
+    root.style.colorScheme = dark ? 'dark' : 'light'
+    root.classList.add('theme-' + (localStorage.getItem('theme-color') || 'default'))
+    let radius = localStorage.getItem('theme-radius')
+    if (radius) root.style.setProperty('--radius', radius)
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '${META_THEME_COLORS.dark}' : '${META_THEME_COLORS.light}')
   } catch {}
 })()`
@@ -44,9 +53,18 @@ export function Document(handle: Handle<DocumentProps>) {
           <title>{title ? `${title} - ${SITE_NAME}` : `${SITE_NAME} - ${SITE_DESCRIPTION.split('.')[0]}`}</title>
           <meta name="description" content={description} />
           <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+          <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content={SITE_NAME} />
+          <meta property="og:title" content={title ? `${title} - ${SITE_NAME}` : SITE_NAME} />
+          <meta property="og:description" content={description} />
+          <meta property="og:image" content={`${SITE_URL}/opengraph-image.png`} />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:image" content={`${SITE_URL}/opengraph-image.png`} />
           {/* Declares `@layer base, rmx` before any generated component styles. */}
           <link rel="stylesheet" href={globalStylesHref} />
           <link rel="stylesheet" href={siteStylesHref} />
+          <link rel="stylesheet" href={themesStylesHref} />
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
           <link
@@ -60,7 +78,7 @@ export function Document(handle: Handle<DocumentProps>) {
           ))}
           <script type="module" src={href}></script>
         </head>
-        <body>{children}</body>
+        <body class="theme-container">{children}</body>
       </html>
     )
   }

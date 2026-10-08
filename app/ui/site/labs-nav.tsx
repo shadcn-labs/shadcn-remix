@@ -1,18 +1,13 @@
 import { clientEntry, css, on, type Handle } from 'remix/component'
 
 import { ArrowUpRightIcon, ChevronDownIcon } from '../icons.tsx'
-import { LABS_LATEST, LABS_NAV_SECTIONS, SITE, withUtm, type LabsNavLink } from './constants.ts'
+import { LABS_LATEST, LABS_NAV_SECTIONS, withUtm, type LabsNavLink } from './constants.ts'
 
 const triggerStyles = css({
   display: 'inline-flex',
   alignItems: 'center',
-  gap: '0.25rem',
   borderRadius: 'calc(var(--radius) - 2px)',
-  paddingInline: '0.75rem',
-  paddingBlock: '0.375rem',
-  fontSize: '1rem',
-  lineHeight: 1.5,
-  fontWeight: 500,
+  padding: '0.375rem',
   outlineStyle: 'none',
   '&:focus-visible': { boxShadow: '0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent)' },
   '& svg': { width: '0.75rem', height: '0.75rem', transition: 'transform 200ms' },
@@ -170,9 +165,9 @@ export const LabsNav = clientEntry(import.meta.url, function LabsNav(handle: Han
         type="button"
         aria-expanded={open ? 'true' : 'false'}
         aria-controls="labs-nav"
+        aria-label="Shadcn Labs projects"
         mix={[triggerStyles, on('click', () => setOpen(!open))]}
       >
-        {SITE.NAME}
         <ChevronDownIcon strokeWidth={2.5} />
       </button>
       {open ? (

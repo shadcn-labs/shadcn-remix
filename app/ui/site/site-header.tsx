@@ -1,7 +1,7 @@
 import { clientEntry, css, type Handle } from 'remix/component'
 
+import { routes } from '../../routes.ts'
 import { buttonVariants } from '../button.tsx'
-import { HeartHandshakeIcon } from '../icons.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../tooltip.tsx'
 import { GithubIcon, LogoMark } from './brand-icons.tsx'
 import { CommandMenu } from './command-menu.tsx'
@@ -10,6 +10,7 @@ import { LabsNav } from './labs-nav.tsx'
 import { MobileNav } from './mobile-nav.tsx'
 import { SiteSettings } from './site-settings.tsx'
 import { containerWrapper, srOnly } from './styles.ts'
+import { ThemeCustomizer } from './theme-customizer.tsx'
 
 const headerStyles = css({
   position: 'sticky',
@@ -28,13 +29,7 @@ const innerStyles = css({
 
 const logoStyles = css({
   '&:hover, &:focus-visible': { backgroundColor: 'transparent !important' },
-  '@media (min-width: 64rem)': { width: '2.25rem', height: '2.25rem' },
   '& svg': { width: '1.25rem', height: '1.25rem' },
-})
-
-const slashStyles = css({
-  marginLeft: '0.25rem',
-  color: 'color-mix(in oklab, var(--muted-foreground) 50%, transparent)',
 })
 
 const mainNavStyles = css({
@@ -61,25 +56,6 @@ const searchSlotStyles = css({
   '@media (min-width: 48rem)': { display: 'flex', width: 'auto', flex: 'none' },
 })
 
-const sponsorStyles = css({
-  '& svg': { color: 'oklch(0.656 0.241 354.308)' },
-  '@media (max-width: 39.99rem)': { width: '2rem', paddingInline: 0 },
-})
-
-const sponsorLabelStyles = css({
-  '@media (max-width: 39.99rem)': {
-    position: 'absolute',
-    width: '1px',
-    height: '1px',
-    padding: 0,
-    margin: '-1px',
-    overflow: 'hidden',
-    clip: 'rect(0, 0, 0, 0)',
-    whiteSpace: 'nowrap',
-    borderWidth: 0,
-  },
-})
-
 export interface SiteHeaderProps {
   pathname: string
   nav: SiteNav
@@ -95,16 +71,10 @@ export function SiteHeader(handle: Handle<SiteHeaderProps>) {
           <div mix={innerStyles}>
             <MobileNav nav={nav} />
             <div style={{ display: 'flex', alignItems: 'center' }}>
-              <a
-                href={LINK.SHADCN_LABS}
-                target="_blank"
-                rel="noopener noreferrer"
-                mix={[buttonVariants({ variant: 'ghost', size: 'icon-sm' }), logoStyles]}
-              >
+              <a href={routes.home.href()} mix={[buttonVariants({ variant: 'ghost', size: 'icon-sm' }), logoStyles]}>
                 <LogoMark />
-                <span mix={srOnly}>Shadcn Labs</span>
+                <span mix={srOnly}>{SITE.NAME}</span>
               </a>
-              <span mix={slashStyles}>/</span>
               <LabsNav />
             </div>
             <nav mix={mainNavStyles}>
@@ -119,16 +89,16 @@ export function SiteHeader(handle: Handle<SiteHeaderProps>) {
                   {item.title}
                 </a>
               ))}
+              <a href={LINK.SPONSOR} target="_blank" rel="noopener noreferrer" mix={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+                Sponsors
+              </a>
             </nav>
             <div mix={rightStyles}>
               <div mix={searchSlotStyles}>
                 <CommandMenu nav={nav} />
               </div>
               <GithubStars stars={stars} />
-              <a href={LINK.SPONSOR} target="_blank" rel="noopener noreferrer" mix={[buttonVariants({ variant: 'ghost', size: 'sm' }), sponsorStyles]}>
-                <HeartHandshakeIcon />
-                <span mix={sponsorLabelStyles}>Sponsor</span>
-              </a>
+              <ThemeCustomizer />
               <SiteSettings />
             </div>
           </div>

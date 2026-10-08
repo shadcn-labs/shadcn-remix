@@ -35,3 +35,5 @@ export const scriptEntry = await assets.getScriptEntry('app/actions/public/entry
 export const globalStylesHref = await assets.getHref('app/ui/globals.css')
 
 export const siteStylesHref = await assets.getHref('app/ui/site/site.css')
+
+export const themesStylesHref = await assets.getHref('app/ui/site/themes.css')
