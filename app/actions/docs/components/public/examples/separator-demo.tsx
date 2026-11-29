@@ -6,7 +6,7 @@ export function SeparatorDemo() {
   return () => (
     <div>
       <div mix={css({ '& > :not(:last-child)': { marginBottom: '0.25rem' } })}>
-        <h4 mix={css({ fontSize: '0.875rem', lineHeight: 1, fontWeight: 500 })}>Radix Primitives</h4>
+        <h4 mix={css({ fontSize: '0.875rem', lineHeight: 1, fontWeight: 500 })}>shadcn-remix</h4>
         <p
           mix={css({
             fontSize: '0.875rem',

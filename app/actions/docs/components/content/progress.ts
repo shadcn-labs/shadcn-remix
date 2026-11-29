@@ -5,10 +5,6 @@ export default {
   title: 'Progress',
   description:
     'Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.',
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/docs/primitives/components/progress' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/docs/primitives/components/progress#api-reference' },
-  ],
   usage: {
     imports: "import { Progress } from '#app/ui/progress.tsx'",
     code: '<Progress value={33} />',

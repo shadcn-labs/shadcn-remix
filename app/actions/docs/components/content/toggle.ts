@@ -4,10 +4,6 @@ export default {
   slug: 'toggle',
   title: 'Toggle',
   description: 'A two-state button that can be either on or off.',
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/docs/primitives/components/toggle' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/docs/primitives/components/toggle#api-reference' },
-  ],
   usage: {
     imports: `import { Toggle } from '#app/ui/toggle.tsx'`,
     code: `<Toggle>Toggle</Toggle>`,

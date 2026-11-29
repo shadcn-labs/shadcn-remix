@@ -4,10 +4,6 @@ export default {
   slug: 'separator',
   title: 'Separator',
   description: 'Visually or semantically separates content.',
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/docs/primitives/components/separator' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/docs/primitives/components/separator#api-reference' },
-  ],
   usage: {
     imports: `import { Separator } from '#app/ui/separator.tsx'`,
     code: `<Separator />`,

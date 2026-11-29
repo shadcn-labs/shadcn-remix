@@ -29,9 +29,9 @@ export interface LabsNavLink {
 }
 
 export const LABS_LATEST: LabsNavLink = {
-  description: 'Beautiful markdown UIs, made simple',
-  href: 'https://mdxcn.dev',
-  name: 'mdxcn',
+  description: 'Beautiful transitions, made simple',
+  href: 'https://transition-kit.space',
+  name: 'transition-kit',
 }
 
 export const LABS_NAV_SECTIONS: Array<{
@@ -51,6 +51,11 @@ export const LABS_NAV_SECTIONS: Array<{
       { href: 'https://mcpcn.dev', name: 'mcpcn' },
       { href: 'https://editorcn.vercel.app', name: 'editorcn' },
       { href: 'https://shadercn.run', name: 'shadercn' },
+      { href: 'https://mdxcn.dev', name: 'mdxcn' },
+      { href: 'https://snapcn.dev', name: 'snapcn' },
+      { href: 'https://www.shadcn-form.com', name: 'form-builder' },
+      { href: 'https://sensory-ui.com', name: 'sensory-ui' },
+      { href: 'https://pinui.xyz', name: 'pin-ui' },
       { href: 'https://pdfcn.dev', name: 'pdfcn' },
     ],
   },

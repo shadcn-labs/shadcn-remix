@@ -5,10 +5,6 @@ export default {
   title: 'Tooltip',
   description: 'A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.',
   registryDependencies: ['popover'],
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/docs/primitives/components/tooltip' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/docs/primitives/components/tooltip#api-reference' },
-  ],
   usage: {
     imports: `import {
   Tooltip,

@@ -12,7 +12,7 @@ import { Skeleton } from '#app/ui/skeleton.tsx'`,
   },
   examples: [
     { name: 'skeleton-demo' },
-    { name: 'skeleton-card', title: 'Card', description: 'styleName="radix-nova"' },
+    { name: 'skeleton-card', title: 'Card' },
   ],
   api: [
     {

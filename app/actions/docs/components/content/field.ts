@@ -45,7 +45,7 @@ export default {
     { name: 'field-textarea', title: 'Textarea' },
     { name: 'field-select', title: 'Select' },
     { name: 'field-fieldset', title: 'Fieldset' },
-    { name: 'field-checkbox', title: 'Checkbox', description: 'styleName="radix-nova"' },
+    { name: 'field-checkbox', title: 'Checkbox' },
     { name: 'field-radio', title: 'Radio' },
     { name: 'field-switch', title: 'Switch' },
     { name: 'field-choice-card', title: 'Choice Card', description: 'Wrap `Field` components inside `FieldLabel` to create selectable field groups. This works with `RadioItem`, `Checkbox` and `Switch` components.' },

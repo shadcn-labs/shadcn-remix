@@ -5,10 +5,6 @@ export default {
   title: 'Hover Card',
   description: 'For sighted users to preview content available behind a link.',
   registryDependencies: ['popover'],
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/docs/primitives/components/hover-card' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/docs/primitives/components/hover-card#api-reference' },
-  ],
   usage: {
     imports: `import {
   HoverCard,
@@ -38,7 +34,7 @@ export default {
     },
     {
       name: 'HoverCardTrigger',
-      description: 'Renders an `<a>` like Radix. shadcn\'s `asChild` maps to `mix`: `<HoverCardTrigger href="…" mix={buttonVariants({ variant: \'link\' })}>@nextjs</HoverCardTrigger>`.',
+      description: 'Renders an anchor. Use `href` for the destination and `mix` to style the link.',
       props: [
         { name: 'mix', type: 'MixValue', description: 'Extra mixins, e.g. `css(...)`; applied last.' },
       ],

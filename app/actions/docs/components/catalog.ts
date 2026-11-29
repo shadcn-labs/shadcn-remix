@@ -12,8 +12,8 @@ export interface ComponentDoc {
   dependencies?: string[]
   /** Other registry items the component imports (e.g. `button`). */
   registryDependencies?: string[]
-  /** External references rendered as badges under the title. */
-  links?: Array<{ label: string; href: string }>
+  /** The underlying Remix UI module, when it has published docs and an API reference. */
+  remixUiPrimitive?: 'accordion' | 'menu' | 'tabs'
   usage: {
     /** Import statement(s), e.g. `import { Button } from '#app/ui/button.tsx'`. */
     imports: string

@@ -1,15 +1,11 @@
-import { clientEntry, css, on, type Handle } from 'remix/component'
+import { clientEntry, css, on, ref, type Handle } from 'remix/component'
 
+import { Button } from '../button.tsx'
 import { ArrowUpRightIcon, ChevronDownIcon } from '../icons.tsx'
 import { LABS_LATEST, LABS_NAV_SECTIONS, withUtm, type LabsNavLink } from './constants.ts'
 
 const triggerStyles = css({
-  display: 'inline-flex',
-  alignItems: 'center',
-  borderRadius: 'calc(var(--radius) - 2px)',
-  padding: '0.375rem',
-  outlineStyle: 'none',
-  '&:focus-visible': { boxShadow: '0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent)' },
+  '&:hover, .dark &:hover': { backgroundColor: 'transparent' },
   '& svg': { width: '0.75rem', height: '0.75rem', transition: 'transform 200ms' },
   '&[aria-expanded="true"] svg': { transform: 'rotate(180deg)' },
 })
@@ -19,7 +15,7 @@ const backdropStyles = css({
   insetInline: 0,
   top: 'var(--header-height)',
   bottom: 0,
-  zIndex: 20,
+  zIndex: '20',
   cursor: 'default',
   backgroundColor: 'color-mix(in oklab, var(--background) 60%, transparent)',
 })
@@ -28,14 +24,16 @@ const panelStyles = css({
   position: 'fixed',
   insetInline: 0,
   top: 'var(--header-height)',
-  zIndex: 30,
-  width: '100vw',
+  zIndex: '30',
+  maxHeight: 'calc(100dvh - var(--header-height))',
+  overflowY: 'auto',
+  overscrollBehaviorY: 'contain',
   backgroundColor: 'var(--background)',
   boxShadow: '0 1px 0 0 var(--border)',
   '.dark &': { backgroundColor: 'black' },
   '@media (max-width: 63.99rem)': {
     bottom: 0,
-    overflowY: 'auto',
+    scrollbarWidth: 'none',
     backgroundColor: 'color-mix(in oklab, var(--background) 90%, transparent)',
     backdropFilter: 'blur(8px)',
     boxShadow: 'none',
@@ -48,16 +46,27 @@ const panelInnerStyles = css({
   gap: '3rem',
   paddingInline: '1.5rem',
   paddingBlock: '1.5rem',
-  '@media (min-width: 64rem)': { flexDirection: 'row', gap: '2rem', paddingBlock: '1rem', paddingLeft: '2.25rem' },
+  '@media (min-width: 64rem)': {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: '1.25rem',
+    paddingBlock: '1rem',
+    paddingInlineStart: '2.25rem',
+  },
+  '@media (min-width: 86rem)': { gap: '2rem' },
 })
 
 const sectionStyles = css({
   display: 'flex',
   flexDirection: 'column',
   gap: '1rem',
-  '@media (min-width: 64rem)': { width: '11rem', gap: '0.75rem' },
-  '&[data-wide]': { '@media (min-width: 64rem)': { width: '18rem' } },
-  '&[data-latest]': { '@media (min-width: 64rem)': { width: '16rem' } },
+  minWidth: 0,
+  '@media (min-width: 64rem)': {
+    minWidth: '11rem',
+    gap: '0.75rem',
+    '&[data-labs-section="latest"]': { minWidth: '16rem' },
+    '&[data-labs-section="registries"], &[data-labs-section="skills"]': { minWidth: '18rem' },
+  },
 })
 
 const sectionTitleStyles = css({
@@ -71,8 +80,11 @@ const listStyles = css({
   display: 'flex',
   flexDirection: 'column',
   gap: '0.75rem',
-  '@media (min-width: 64rem)': { display: 'block', columns: 1, gap: '0.25rem' },
-  '&[data-columns]': { '@media (min-width: 64rem)': { columns: 2, columnGap: '1.5rem' } },
+  '@media (min-width: 64rem)': {
+    display: 'block',
+    '& > li': { breakInside: 'avoid', paddingBlockEnd: '0.25rem' },
+    '&[data-columns]': { columns: '2', columnGap: '1rem' },
+  },
 })
 
 const linkStyles = css({
@@ -82,7 +94,7 @@ const linkStyles = css({
   fontSize: '1.5rem',
   lineHeight: 'calc(2 / 1.5)',
   fontWeight: 500,
-  whiteSpace: 'nowrap',
+  overflowWrap: 'anywhere',
   textUnderlineOffset: '4px',
   textDecorationColor: 'color-mix(in oklab, var(--muted-foreground) 50%, transparent)',
   textDecorationThickness: '1px',
@@ -91,12 +103,17 @@ const linkStyles = css({
   '@media (min-width: 64rem)': {
     display: 'flex',
     width: '100%',
-    breakInside: 'avoid',
-    marginBottom: '0.25rem',
     fontSize: '1rem',
     lineHeight: 1.5,
     fontWeight: 400,
     '& svg': { width: '1rem', height: '1rem' },
+  },
+})
+
+const arrowMotion = css({
+  '& svg': { transition: 'transform 150ms ease' },
+  '@media (prefers-reduced-motion: no-preference)': {
+    '&:hover svg, &:focus-visible svg': { transform: 'translate(2px, -2px)' },
   },
 })
 
@@ -111,16 +128,21 @@ const latestStyles = css({
   fontSize: '1rem',
   transitionProperty: 'color, background-color, border-color',
   transitionDuration: '150ms',
-  '&:hover': { borderColor: 'color-mix(in oklab, var(--foreground) 25%, transparent)' },
-  '@media (min-width: 64rem)': { width: '15rem', gap: '0.5rem', padding: '0.75rem' },
+  '&:hover, &:focus-visible': { borderColor: 'color-mix(in oklab, var(--foreground) 25%, transparent)' },
+  '@media (min-width: 64rem)': { flex: '1 1 0%', maxWidth: '15rem', gap: '0.5rem', padding: '0.75rem' },
 })
 
 const latestNameStyles = css({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  borderRadius: 'calc(var(--radius) - 2px)',
+  backgroundColor: 'var(--muted)',
   minHeight: '4rem',
   fontSize: '1.5rem',
   lineHeight: 'calc(2 / 1.5)',
   fontWeight: 500,
-  '@media (min-width: 64rem)': { minHeight: '2rem', fontSize: '1.5rem' },
+  '@media (min-width: 64rem)': { flex: '1 1 0%', minHeight: '2rem' },
 })
 
 const latestTextStyles = css({
@@ -129,12 +151,12 @@ const latestTextStyles = css({
   gap: '0.25rem',
   fontSize: '1rem',
   '@media (min-width: 64rem)': { fontSize: '0.875rem' },
-  '& svg': { width: '1rem', height: '1rem' },
+  '& svg': { width: '1rem', height: '1rem', flexShrink: 0 },
 })
 
 function ExternalLink(handle: Handle<{ item: LabsNavLink }>) {
   return () => (
-    <a href={withUtm(handle.props.item.href)} target="_blank" rel="noopener noreferrer" mix={linkStyles}>
+    <a href={withUtm(handle.props.item.href)} target="_blank" rel="noopener noreferrer" mix={[linkStyles, arrowMotion]}>
       {handle.props.item.name}
       <ArrowUpRightIcon />
     </a>
@@ -144,16 +166,22 @@ function ExternalLink(handle: Handle<{ item: LabsNavLink }>) {
 /** The Shadcn Labs project switcher next to the logo, as on every Shadcn Labs site. */
 export const LabsNav = clientEntry(import.meta.url, function LabsNav(handle: Handle) {
   let open = false
+  let trigger: HTMLButtonElement | undefined
+  let panelId = `${handle.id}-labs-nav`
   let setOpen = (next: boolean) => {
     open = next
     void handle.update()
+  }
+  let close = () => {
+    setOpen(false)
+    trigger?.focus()
   }
 
   handle.queueTask(() => {
     document.addEventListener(
       'keydown',
       (event) => {
-        if (event.key === 'Escape' && open) setOpen(false)
+        if (event.key === 'Escape' && open) close()
       },
       { signal: handle.signal },
     )
@@ -161,23 +189,33 @@ export const LabsNav = clientEntry(import.meta.url, function LabsNav(handle: Han
 
   return () => (
     <>
-      <button
+      <Button
+        variant="ghost"
+        size="icon-sm"
         type="button"
         aria-expanded={open ? 'true' : 'false'}
-        aria-controls="labs-nav"
+        aria-controls={open ? panelId : undefined}
         aria-label="Shadcn Labs projects"
-        mix={[triggerStyles, on('click', () => setOpen(!open))]}
+        mix={[
+          triggerStyles,
+          ref((node) => { trigger = node }),
+          on('click', () => setOpen(!open)),
+        ]}
       >
         <ChevronDownIcon strokeWidth={2.5} />
-      </button>
+      </Button>
       {open ? (
         <>
-          <button type="button" aria-label="Close menu" mix={[backdropStyles, on('click', () => setOpen(false))]} />
-          <div id="labs-nav" mix={panelStyles}>
+          <nav id={panelId} aria-label="Shadcn Labs projects" mix={[
+            panelStyles,
+            on('click', (event) => {
+              if (event.target instanceof Element && event.target.closest('a')) close()
+            }),
+          ]}>
             <div mix={panelInnerStyles}>
-              <div mix={sectionStyles} data-latest="">
+              <div data-labs-section="latest" mix={sectionStyles}>
                 <div mix={sectionTitleStyles}>Latest</div>
-                <a href={withUtm(LABS_LATEST.href)} target="_blank" rel="noopener noreferrer" mix={latestStyles}>
+                <a href={withUtm(LABS_LATEST.href)} target="_blank" rel="noopener noreferrer" mix={[latestStyles, arrowMotion]}>
                   <span mix={latestNameStyles}>{LABS_LATEST.name}</span>
                   <span mix={latestTextStyles}>
                     {LABS_LATEST.description}
@@ -186,20 +224,18 @@ export const LabsNav = clientEntry(import.meta.url, function LabsNav(handle: Han
                 </a>
               </div>
               {LABS_NAV_SECTIONS.map((section) => (
-                <div
-                  mix={sectionStyles}
-                  data-wide={section.id === 'registries' || section.id === 'skills' ? '' : undefined}
-                >
+                <div key={section.id} data-labs-section={section.id} mix={sectionStyles}>
                   <div mix={sectionTitleStyles}>{section.title}</div>
-                  <div mix={listStyles} data-columns={section.id === 'registries' ? '' : undefined}>
+                  <ul mix={listStyles} data-columns={section.id === 'registries' ? '' : undefined}>
                     {section.items.map((item) => (
-                      <ExternalLink item={item} />
+                      <li key={item.href}><ExternalLink item={item} /></li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               ))}
             </div>
-          </div>
+          </nav>
+          <button type="button" tabIndex={-1} aria-label="Close menu" mix={[backdropStyles, on('click', close)]} />
         </>
       ) : null}
     </>

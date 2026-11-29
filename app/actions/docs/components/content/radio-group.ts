@@ -5,10 +5,6 @@ export default {
   title: 'Radio Group',
   description: 'A set of checkable buttons—known as radio buttons—where no more than one of the buttons can be checked at a time.',
   registryDependencies: ['icons'],
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/docs/primitives/components/radio-group' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/docs/primitives/components/radio-group#api-reference' },
-  ],
   usage: {
     imports: `import { css } from 'remix/component'
 

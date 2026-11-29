@@ -5,10 +5,6 @@ export default {
   title: 'Combobox',
   description: 'Autocomplete input with a list of suggestions.',
   registryDependencies: ['button', 'icons', 'input-group', 'popover'],
-  links: [
-    { label: 'Docs', href: 'https://base-ui.com/react/components/combobox' },
-    { label: 'API Reference', href: 'https://base-ui.com/react/components/combobox#api-reference' },
-  ],
   usage: {
     imports: `import {
   Combobox,

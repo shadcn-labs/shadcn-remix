@@ -5,11 +5,8 @@ export default {
   title: 'Accordion',
   description: 'A vertically stacked set of interactive headings that each reveal a section of content.',
   dependencies: ['@remix-run/ui'],
+  remixUiPrimitive: 'accordion',
   registryDependencies: ['icons'],
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/primitives/docs/components/accordion' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/primitives/docs/components/accordion#api-reference' },
-  ],
   usage: {
     imports: `import {
   Accordion,

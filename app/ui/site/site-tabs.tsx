@@ -14,7 +14,7 @@ export interface SiteTabsProps {
    * remembered in `localStorage` (the package manager).
    */
   storageKey?: string
-  variant: 'underline' | 'package-manager' | 'list'
+  variant: 'underline' | 'package-manager'
 }
 
 const pmIcons: Record<string, typeof NpmIcon> = { pnpm: PnpmIcon, npm: NpmIcon, yarn: YarnIcon, bun: BunIcon }
@@ -105,7 +105,7 @@ export const SiteTabs = clientEntry(import.meta.url, function SiteTabs(handle: H
       <div
         role="tablist"
         mix={[
-          variant === 'list' ? listStyles : isPm ? pmList : underlineList,
+          isPm ? pmList : underlineList,
           ref((node, signal) => {
             root = node.closest('[data-slot="site-tabs"]')
             if (!storageKey) return
@@ -130,7 +130,7 @@ export const SiteTabs = clientEntry(import.meta.url, function SiteTabs(handle: H
               type="button"
               role="tab"
               aria-selected={tab.value === value ? 'true' : 'false'}
-              mix={[variant === 'list' ? listTrigger : isPm ? pmTrigger : underlineTrigger, on('click', () => select(tab.value))]}
+              mix={[isPm ? pmTrigger : underlineTrigger, on('click', () => select(tab.value))]}
             >
               {tab.label}
             </button>
@@ -139,25 +139,6 @@ export const SiteTabs = clientEntry(import.meta.url, function SiteTabs(handle: H
       </div>
     )
   }
-})
-
-const listStyles = css({ display: 'flex', flexDirection: 'column', gap: '0.25rem', padding: '0.5rem' })
-
-const listTrigger = css({
-  display: 'flex',
-  height: '2.25rem',
-  alignItems: 'center',
-  borderRadius: 'calc(var(--radius) - 2px)',
-  paddingInline: '0.5rem',
-  textAlign: 'left',
-  fontSize: '0.875rem',
-  lineHeight: 'calc(1.25 / 0.875)',
-  fontWeight: 500,
-  color: 'var(--muted-foreground)',
-  transitionProperty: 'color, background-color',
-  transitionDuration: '150ms',
-  '&:hover': { color: 'var(--foreground)' },
-  '&[aria-selected="true"]': { backgroundColor: 'var(--accent)', color: 'var(--foreground)' },
 })
 
 const pmIconStyles = css({

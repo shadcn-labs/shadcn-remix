@@ -6,10 +6,7 @@ export default {
   description:
     'A set of layered sections of content—known as tab panels—that are displayed one at a time.',
   dependencies: ['@remix-run/ui'],
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/docs/primitives/components/tabs' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/docs/primitives/components/tabs#api-reference' },
-  ],
+  remixUiPrimitive: 'tabs',
   usage: {
     imports: "import { Tabs, TabsContent, TabsList, TabsTrigger } from '#app/ui/tabs.tsx'",
     code: `<Tabs defaultValue="account">

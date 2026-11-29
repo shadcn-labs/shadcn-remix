@@ -4,10 +4,6 @@ export default {
   slug: 'avatar',
   title: 'Avatar',
   description: 'An image element with a fallback for representing the user.',
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/primitives/docs/components/avatar' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/primitives/docs/components/avatar#api-reference' },
-  ],
   usage: {
     imports: "import { Avatar, AvatarFallback, AvatarImage } from '#app/ui/avatar.tsx'",
     code: `<Avatar>

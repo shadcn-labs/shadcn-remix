@@ -4,10 +4,6 @@ export default {
   slug: 'switch',
   title: 'Switch',
   description: 'A control that allows the user to toggle between checked and not checked.',
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/docs/primitives/components/switch' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/docs/primitives/components/switch#api-reference' },
-  ],
   usage: {
     imports: `import { Switch } from '#app/ui/switch.tsx'`,
     code: `<Switch />`,

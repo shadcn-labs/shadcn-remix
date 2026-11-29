@@ -5,10 +5,6 @@ export default {
   title: 'Sheet',
   description: 'Extends the Dialog component to display content that complements the main content of the screen.',
   registryDependencies: ['dialog', 'icons'],
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/docs/primitives/components/dialog' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/docs/primitives/components/dialog#api-reference' },
-  ],
   usage: {
     imports: `import {
   Sheet,

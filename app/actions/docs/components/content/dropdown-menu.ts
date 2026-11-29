@@ -5,11 +5,8 @@ export default {
   title: 'Dropdown Menu',
   description: 'Displays a menu to the user — such as a set of actions or functions — triggered by a button.',
   dependencies: ['@remix-run/ui'],
+  remixUiPrimitive: 'menu',
   registryDependencies: ['icons'],
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/docs/primitives/components/dropdown-menu' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/docs/primitives/components/dropdown-menu#api-reference' },
-  ],
   usage: {
     imports: `import { buttonVariants } from '#app/ui/button.tsx'
 import {
@@ -54,7 +51,7 @@ import {
     },
     {
       name: 'DropdownMenuPortal',
-      description: 'Radix portals menu content; here content renders in the top layer (`popover`) instead.',
+      description: 'Renders menu content in the browser’s top layer using a native popover.',
       props: [
       ],
     },

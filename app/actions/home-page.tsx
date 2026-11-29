@@ -10,15 +10,16 @@ import { SiteTabs } from '../ui/site/site-tabs.tsx'
 import { SiteFooter, SiteHeader } from '../ui/site/site-header.tsx'
 import { PACKAGE_MANAGER_STORAGE_KEY, type PackageManager } from '../ui/site/constants.ts'
 import { container, containerWrapper } from '../ui/site/styles.ts'
-import type { LoadedExample } from './docs/components/examples.ts'
+import { ClaimableBalance, ContributionHistory, DividendIncome, NewMilestone, PayoutThreshold } from './public/home-finance.tsx'
+import { NotificationSettings, PaymentMethods } from './public/home-payments.tsx'
+import { ComponentSampler, SavingsTargets, ShowcaseNavigation } from './public/home-sampler.tsx'
 import { Document } from './document.tsx'
 
-export interface HomePageProps {
+interface HomePageProps {
   pathname: string
   nav: SiteNav
   stars?: number
   origin: string
-  showcase: Array<LoadedExample & { title: string }>
 }
 
 const shellStyles = css({
@@ -104,78 +105,37 @@ const ctasStyles = css({ marginTop: '1rem', display: 'flex', alignItems: 'center
 const PM_ORDER: PackageManager[] = ['bun', 'npm', 'pnpm', 'yarn']
 const PM_RUN: Record<PackageManager, string> = { bun: 'bunx --bun', npm: 'npx', pnpm: 'pnpm dlx', yarn: 'yarn' }
 
-// --- Showcase --------------------------------------------------------------------------------
-
-const showcaseStyles = css({
-  overflow: 'hidden',
-  borderRadius: 'calc(var(--radius) + 4px)',
-  borderWidth: '1px',
-  backgroundColor: 'var(--card)',
-  '--tw-shadow': '0 1px 2px 0 rgb(0 0 0 / 0.05)',
-  boxShadow: 'var(--tw-shadow)',
+const showcaseCanvas = css({
+  '--showcase-gap': '1rem',
+  padding: 'var(--showcase-gap)',
+  paddingBlockEnd: '3rem',
+  backgroundImage: 'linear-gradient(var(--background), var(--muted) 10rem, var(--muted) calc(100% - 8rem), var(--background))',
+  '.dark &': { backgroundImage: 'none' },
+  '@media (min-width: 48rem)': { '--showcase-gap': '1.5rem' },
+  '@media (min-width: 87.5rem)': { paddingBlockEnd: '5rem' },
 })
 
-const windowBarStyles = css({
-  position: 'relative',
-  display: 'flex',
-  height: '3rem',
-  alignItems: 'center',
-  borderBottomWidth: '1px',
-  paddingInline: '1rem',
-})
-
-const dotStyles = css({ width: '0.75rem', height: '0.75rem', borderRadius: '9999px' })
-
-const windowTitleStyles = css({
-  position: 'absolute',
-  left: '50%',
-  translate: '-50% 0',
-  display: 'flex',
-  alignItems: 'center',
-  gap: '0.5rem',
-  fontSize: '0.875rem',
-  lineHeight: 'calc(1.25 / 0.875)',
-  color: 'var(--muted-foreground)',
-  '& svg': { width: '1rem', height: '1rem' },
-})
-
-const showcaseBodyStyles = css({
+const showcaseGrid = css({
   display: 'grid',
-  '@media (min-width: 64rem)': { gridTemplateColumns: '14rem minmax(0, 1fr)' },
+  gridTemplateColumns: 'minmax(0, 1fr)',
+  gap: 'var(--showcase-gap)',
+  width: '100%',
+  maxWidth: '100rem',
+  marginInline: 'auto',
+  '@media (min-width: 48rem)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
+  '@media (min-width: 64rem)': { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' },
+  '@media (min-width: 87.5rem)': { gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' },
 })
 
-const showcaseNavStyles = css({
-  display: 'none',
-  borderRightWidth: '1px',
-  '@media (min-width: 64rem)': { display: 'block' },
-})
-
-const showcaseHeadingStyles = css({
-  display: 'flex',
-  height: '2.75rem',
-  alignItems: 'center',
-  borderBottomWidth: '1px',
-  paddingInline: '1rem',
-  fontSize: '0.875rem',
-  lineHeight: 'calc(1.25 / 0.875)',
-  fontWeight: 500,
-})
-
-const showcasePreviewStyles = css({
-  display: 'flex',
-  minHeight: '32rem',
-  alignItems: 'center',
-  justifyContent: 'center',
-  padding: '2.5rem',
-  '&[hidden]': { display: 'none' },
-})
+const showcaseStack = css({ display: 'flex', flexDirection: 'column', gap: 'var(--showcase-gap)' })
+const activityStack = css({ '@media (width < 64rem)': { display: 'none' } })
+const goalsStack = css({ '@media (width < 87.5rem)': { display: 'none' } })
 
 export function HomePage(handle: Handle<HomePageProps>) {
   return () => {
-    let { pathname, nav, stars, origin, showcase } = handle.props
+    let { pathname, nav, stars, origin } = handle.props
     let registry = `${origin}/r/`
     let prompt = `Use the shadcn-remix registry (${origin}${routes.registry.index.href()}) to add Remix 3 components to my app. Install with \`npx shadcn@latest add ${registry}<name>.json\`; components live in app/ui and use remix/component css() mixins.`
-    let [first] = showcase
 
     return (
       <Document>
@@ -235,45 +195,28 @@ export function HomePage(handle: Handle<HomePageProps>) {
               </div>
             </section>
 
-            {first ? (
-              <section mix={[containerWrapper, css({ paddingBottom: '3rem', '@media (min-width: 48rem)': { paddingBottom: '4rem' }, '@media (min-width: 64rem)': { paddingBottom: '6rem' } })]}>
-                <div mix={container}>
-                  <div data-slot="site-tabs" mix={showcaseStyles}>
-                    <div mix={windowBarStyles}>
-                      <div style={{ display: 'flex', gap: '0.5rem' }}>
-                        <span mix={dotStyles} style={{ backgroundColor: '#ff5f57' }} />
-                        <span mix={dotStyles} style={{ backgroundColor: '#febc2e' }} />
-                        <span mix={dotStyles} style={{ backgroundColor: '#28c840' }} />
-                      </div>
-                      <div mix={windowTitleStyles}>
-                        <LayoutGridIcon />
-                        app/ui
-                      </div>
-                    </div>
-                    <div mix={showcaseBodyStyles}>
-                      <div mix={showcaseNavStyles}>
-                        <div mix={showcaseHeadingStyles}>Components</div>
-                        <SiteTabs
-                          variant="list"
-                          defaultValue={first.name}
-                          tabs={showcase.map((example) => ({ value: example.name, label: example.title }))}
-                        />
-                      </div>
-                      <div>
-                        {showcase.map((example) => {
-                          let { Component } = example
-                          return (
-                            <div data-tab-panel={example.name} hidden={example !== first} mix={showcasePreviewStyles}>
-                              <Component />
-                            </div>
-                          )
-                        })}
-                      </div>
-                    </div>
-                  </div>
+            <section aria-label="Component showcase" mix={showcaseCanvas}>
+              <div mix={showcaseGrid}>
+                <div mix={showcaseStack}>
+                  <ComponentSampler />
+                  <ShowcaseNavigation />
+                  <SavingsTargets />
                 </div>
-              </section>
-            ) : null}
+                <div mix={[showcaseStack, activityStack]}>
+                  <ContributionHistory />
+                  <ClaimableBalance />
+                  <DividendIncome />
+                </div>
+                <div mix={[showcaseStack, goalsStack]}>
+                  <NewMilestone />
+                  <PayoutThreshold />
+                </div>
+                <div mix={showcaseStack}>
+                  <PaymentMethods />
+                  <NotificationSettings />
+                </div>
+              </div>
+            </section>
           </main>
           <SiteFooter />
         </div>

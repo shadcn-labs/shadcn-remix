@@ -5,10 +5,6 @@ export default {
   title: 'Dialog',
   description: 'A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.',
   registryDependencies: ['button', 'icons'],
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/docs/primitives/components/dialog' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/docs/primitives/components/dialog#api-reference' },
-  ],
   usage: {
     imports: `import {
   Dialog,
@@ -52,7 +48,7 @@ export default {
     },
     {
       name: 'DialogPortal',
-      description: 'Radix portals the overlay and content to `document.body`. Here they render inside a native modal `<dialog>` in the top layer instead: it escapes overflow/stacking contexts, traps focus, makes the rest of the page inert, and closes on Escape. The `<dialog>` stays open until the exit animations of its overlay and content have finished.',
+      description: 'Renders the overlay and content in a native modal `<dialog>`. The browser places it in the top layer, traps focus, makes the rest of the page inert, and supports Escape to dismiss. The dialog stays open until both exit animations finish.',
       props: [
         { name: 'mix', type: 'MixValue', description: 'Extra mixins, e.g. `css(...)`; applied last.' },
       ],

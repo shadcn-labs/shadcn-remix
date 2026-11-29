@@ -4,10 +4,6 @@ export default {
   slug: 'popover',
   title: 'Popover',
   description: 'Displays rich content in a portal, triggered by a button.',
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/docs/primitives/components/popover' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/docs/primitives/components/popover#api-reference' },
-  ],
   usage: {
     imports: `import { buttonVariants } from '#app/ui/button.tsx'
 import {

@@ -5,10 +5,6 @@ export default {
   title: 'Select',
   description: 'Displays a list of options for the user to pick from—triggered by a button.',
   registryDependencies: ['icons', 'popover'],
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/docs/primitives/components/select' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/docs/primitives/components/select#api-reference' },
-  ],
   usage: {
     imports: `import { css } from 'remix/component'
 

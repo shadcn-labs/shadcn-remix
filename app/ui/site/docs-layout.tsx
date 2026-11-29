@@ -16,7 +16,7 @@ export interface DocsLayoutProps {
   stars?: number
   title: string
   description?: string
-  links?: Array<{ label: string; href: string }>
+  links?: NavLink[]
   toc: TocItem[]
   /** Page as Markdown, for "Copy Page". */
   markdown: string
@@ -352,9 +352,9 @@ export function DocsLayout(handle: Handle<DocsLayoutProps>) {
                         {description ? <p mix={descriptionStyles}>{description}</p> : null}
                         {links?.length ? (
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', paddingTop: '1rem' }}>
-                            {links.map((link) => (
-                              <a href={link.href} target="_blank" rel="noreferrer" mix={badgeVariants({ variant: 'secondary' })}>
-                                {link.label} <ArrowUpRightIcon />
+                            {links.map(({ href, title }) => (
+                              <a key={href} href={href} target="_blank" rel="noopener noreferrer" mix={badgeVariants({ variant: 'secondary' })}>
+                                {title} <ArrowUpRightIcon />
                               </a>
                             ))}
                           </div>

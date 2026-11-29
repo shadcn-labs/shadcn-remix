@@ -5,10 +5,6 @@ export default {
   title: 'Toggle Group',
   description: 'A set of two-state buttons that can be toggled on or off.',
   registryDependencies: ['toggle'],
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/docs/primitives/components/toggle-group' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/docs/primitives/components/toggle-group#api-reference' },
-  ],
   usage: {
     imports: `import { ToggleGroup, ToggleGroupItem } from '#app/ui/toggle-group.tsx'`,
     code: `<ToggleGroup type="single">

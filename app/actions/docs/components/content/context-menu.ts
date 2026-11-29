@@ -5,11 +5,8 @@ export default {
   title: 'Context Menu',
   description: 'Displays a menu of actions triggered by a right click.',
   dependencies: ['@remix-run/ui'],
+  remixUiPrimitive: 'menu',
   registryDependencies: ['icons'],
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/docs/primitives/components/context-menu' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/docs/primitives/components/context-menu#api-reference' },
-  ],
   usage: {
     imports: `import {
   ContextMenu,
@@ -39,7 +36,7 @@ export default {
     },
     {
       name: 'ContextMenuPortal',
-      description: 'Radix portals menu content; here content renders in the top layer (`popover`) instead.',
+      description: 'Renders menu content in the browser’s top layer using a native popover.',
       props: [
       ],
     },

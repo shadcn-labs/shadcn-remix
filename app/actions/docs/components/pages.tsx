@@ -70,6 +70,8 @@ export function ComponentPage(handle: Handle<ComponentPageProps>) {
     let restDocs = doc.examples.slice(1)
     let addCommand = commandsFor(`shadcn@latest add ${origin}${routes.registry.item.href({ name: doc.slug })}`)
     let deps = ['remix', ...(doc.dependencies ?? [])].join(' ')
+    let primitive = doc.remixUiPrimitive
+    let primitiveDocs = primitive && `https://github.com/remix-run/remix/blob/main/packages/ui/src/${primitive}/README.md`
 
     let toc: TocItem[] = [
       { id: 'installation', title: 'Installation', depth: 2 },
@@ -95,7 +97,10 @@ export function ComponentPage(handle: Handle<ComponentPageProps>) {
           {...handle.props}
           title={doc.title}
           description={doc.description}
-          links={doc.links}
+          links={primitiveDocs ? [
+            { title: 'Docs', href: primitiveDocs },
+            { title: 'API Reference', href: `${primitiveDocs}#remix-runui${primitive}` },
+          ] : undefined}
           toc={toc}
           markdown={componentMarkdown(handle.props)}
           sourcePath={`app/actions/docs/components/content/${doc.slug}.ts`}
@@ -232,6 +237,7 @@ const gridStyles = css({
   display: 'grid',
   gap: '1rem',
   '@media (min-width: 40rem)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', columnGap: '3rem' },
+  '@media (min-width: 48rem)': { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' },
 })
 
 const linkStyles = css({

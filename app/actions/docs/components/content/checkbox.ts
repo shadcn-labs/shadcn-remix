@@ -5,10 +5,6 @@ export default {
   title: 'Checkbox',
   description: 'A control that allows the user to toggle between checked and not checked.',
   registryDependencies: ['icons'],
-  links: [
-    { label: 'Docs', href: 'https://www.radix-ui.com/docs/primitives/components/checkbox' },
-    { label: 'API Reference', href: 'https://www.radix-ui.com/docs/primitives/components/checkbox#api-reference' },
-  ],
   usage: {
     imports: `import { Checkbox } from '#app/ui/checkbox.tsx'`,
     code: `<Checkbox />`,
