@@ -20,7 +20,9 @@ export async function docsMarkdown(href: string, origin: string): Promise<string
   let componentsHref = routes.docs.components.index.href()
   if (href === componentsHref) return componentsIndexMarkdown()
 
-  let doc = href.startsWith(`${componentsHref}/`) ? await loadComponentDoc(href.slice(componentsHref.length + 1)) : undefined
+  let doc = href.startsWith(`${componentsHref}/`)
+    ? await loadComponentDoc(href.slice(componentsHref.length + 1))
+    : undefined
   return doc && componentMarkdown(doc, origin)
 }
 

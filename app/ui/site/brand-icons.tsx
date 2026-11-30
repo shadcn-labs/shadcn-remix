@@ -215,13 +215,7 @@ export function ClaudeIcon(handle: Handle<Props<'svg'>>) {
 
 export function CursorIcon(handle: Handle<Props<'svg'>>) {
   return () => (
-    <svg
-      width="16"
-      height="16"
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      {...handle.props}
-    >
+    <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" {...handle.props}>
       <path
         d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"
         fill="currentColor"
@@ -268,13 +262,7 @@ export function PerplexityIcon(handle: Handle<Props<'svg'>>) {
 
 export function GrokIcon(handle: Handle<Props<'svg'>>) {
   return () => (
-    <svg
-      width="16"
-      height="16"
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      {...handle.props}
-    >
+    <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" {...handle.props}>
       <path
         d="m9.269 14.855 7.979-5.923c.39-.29.95-.177 1.136.274.981 2.379.543 5.237-1.409 7.2s-4.667 2.393-7.15 1.413l-2.71 1.262c3.888 2.674 8.61 2.013 11.562-.957 2.34-2.354 3.066-5.563 2.388-8.457l.006.007c-.983-4.251.242-5.95 2.75-9.425Q23.912.126 24 0l-3.302 3.32v-.01L9.267 14.857M7.622 16.295c-2.79-2.682-2.31-6.832.072-9.225C9.455 5.3 12.341 4.576 14.86 5.64l2.705-1.256a7.8 7.8 0 0 0-1.829-1.003 8.95 8.95 0 0 0-9.752 1.973C3.451 7.9 2.654 11.817 4.022 15.16c1.022 2.498-.653 4.265-2.34 6.049C1.082 21.84.482 22.473 0 23.143l7.62-6.846"
         fill="currentColor"
@@ -301,14 +289,7 @@ export function V0Icon(handle: Handle<Props<'svg'>>) {
 
 export function MarkdownDocIcon(handle: Handle<Props<'svg'>>) {
   return () => (
-    <svg
-      width="16"
-      height="16"
-      aria-hidden="true"
-      strokeLinejoin="round"
-      viewBox="0 0 22 16"
-      {...handle.props}
-    >
+    <svg width="16" height="16" aria-hidden="true" strokeLinejoin="round" viewBox="0 0 22 16" {...handle.props}>
       <path
         clipRule="evenodd"
         d="M19.5 2.25H2.5C1.80964 2.25 1.25 2.80964 1.25 3.5V12.5C1.25 13.1904 1.80964 13.75 2.5 13.75H19.5C20.1904 13.75 20.75 13.1904 20.75 12.5V3.5C20.75 2.80964 20.1904 2.25 19.5 2.25ZM2.5 1C1.11929 1 0 2.11929 0 3.5V12.5C0 13.8807 1.11929 15 2.5 15H19.5C20.8807 15 22 13.8807 22 12.5V3.5C22 2.11929 20.8807 1 19.5 1H2.5ZM3 4.5H4H4.25H4.6899L4.98715 4.82428L7 7.02011L9.01285 4.82428L9.3101 4.5H9.75H10H11V5.5V11.5H9V7.79807L7.73715 9.17572L7 9.97989L6.26285 9.17572L5 7.79807V11.5H3V5.5V4.5ZM15 8V4.5H17V8H19.5L17 10.5L16 11.5L15 10.5L12.5 8H15Z"

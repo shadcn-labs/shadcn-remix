@@ -137,18 +137,21 @@ function renderBlocks(nodes: RootContent[], context: Context): Promise<RemixNode
 
 async function renderBlock(node: RootContent, context: Context): Promise<RemixNode> {
   switch (node.type) {
-    case 'heading':
+    case 'heading': {
       if (node.depth === 2) return <H2>{toString(node)}</H2>
       if (node.depth === 3) return <H3>{toString(node)}</H3>
       break
-    case 'paragraph':
+    }
+    case 'paragraph': {
       return <P>{renderInline(node.children, context)}</P>
-    case 'list':
+    }
+    case 'list': {
       return (
         <ul mix={node.ordered ? orderedListStyles : listStyles}>
           {await Promise.all(node.children.map(async (item) => <li>{await renderListItem(item, context)}</li>))}
         </ul>
       )
+    }
     case 'code': {
       let lang = codeLanguage(node.lang, context)
       let title = node.meta ? /(?:^|\s)title="([^"]*)"/.exec(node.meta)?.[1] : undefined
@@ -164,8 +167,9 @@ async function renderBlock(node: RootContent, context: Context): Promise<RemixNo
       )
     }
     case 'containerDirective':
-    case 'leafDirective':
+    case 'leafDirective': {
       return directive(node, context).render(node, context)
+    }
   }
   throw unsupported(node, context)
 }
@@ -180,17 +184,22 @@ function renderListItem(item: ListItem, context: Context): RemixNode | Promise<R
 function renderInline(nodes: PhrasingContent[], context: Context): RemixNode[] {
   return nodes.map((node): RemixNode => {
     switch (node.type) {
-      case 'text':
+      case 'text': {
         return node.value
-      case 'inlineCode':
+      }
+      case 'inlineCode': {
         return <code mix={inlineCode}>{node.value}</code>
-      case 'strong':
+      }
+      case 'strong': {
         return <strong style={{ fontWeight: 500 }}>{renderInline(node.children, context)}</strong>
-      case 'emphasis':
+      }
+      case 'emphasis': {
         return <em>{renderInline(node.children, context)}</em>
-      case 'break':
+      }
+      case 'break': {
         return <br />
-      case 'link':
+      }
+      case 'link': {
         return (
           <a
             href={node.url}
@@ -200,6 +209,7 @@ function renderInline(nodes: PhrasingContent[], context: Context): RemixNode[] {
             {renderInline(node.children, context)}
           </a>
         )
+      }
     }
     throw unsupported(node, context)
   })
@@ -424,7 +434,7 @@ const DIRECTIVES: Record<string, DirectiveHandler> = {
   'component-install': {
     async render(node, context) {
       let doc = component(node, context)
-      let source = await fs.readFile(new URL(`${doc.slug}.tsx`, uiDir), 'utf8')
+      let source = await fs.readFile(new URL(`${doc.slug}.tsx`, uiDir), 'utf-8')
       let deps = ['remix', ...(doc.dependencies ?? [])].join(' ')
       return (
         <UnderlineTabs
@@ -432,7 +442,11 @@ const DIRECTIVES: Record<string, DirectiveHandler> = {
             {
               value: 'cli',
               label: 'Command',
-              content: <CommandBlock commands={commandsFor(`shadcn@latest add ${registryItemUrl(doc.slug, context.origin)}`)} />,
+              content: (
+                <CommandBlock
+                  commands={commandsFor(`shadcn@latest add ${registryItemUrl(doc.slug, context.origin)}`)}
+                />
+              ),
             },
             {
               value: 'manual',

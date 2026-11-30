@@ -60,14 +60,39 @@ const card = css({ gap: 0, height: '35rem', width: '100%', maxWidth: '24rem', ma
 const header = css({ borderBottomWidth: '1px', paddingBottom: 'var(--card-spacing)' })
 const content = css({ flex: '1 1 0%', overflow: 'hidden', padding: 0 })
 const fullHeight = css({ height: '100%' })
-const log = css({ display: 'flex', height: '100%', flexDirection: 'column', gap: '1rem', overflowY: 'auto', padding: '1.5rem' })
-const bubble = css({ borderRadius: '0.75rem', paddingInline: '0.75rem', paddingBlock: '0.5rem', fontSize: '0.875rem', lineHeight: 'calc(1.25 / 0.875)' })
-const userBubble = css({ marginLeft: 'auto', maxWidth: '85%', backgroundColor: 'var(--primary)', color: 'var(--primary-foreground)' })
+const log = css({
+  display: 'flex',
+  height: '100%',
+  flexDirection: 'column',
+  gap: '1rem',
+  overflowY: 'auto',
+  padding: '1.5rem',
+})
+const bubble = css({
+  borderRadius: '0.75rem',
+  paddingInline: '0.75rem',
+  paddingBlock: '0.5rem',
+  fontSize: '0.875rem',
+  lineHeight: 'calc(1.25 / 0.875)',
+})
+const userBubble = css({
+  marginLeft: 'auto',
+  maxWidth: '85%',
+  backgroundColor: 'var(--primary)',
+  color: 'var(--primary-foreground)',
+})
 const assistantBubble = css({ maxWidth: '90%', backgroundColor: 'var(--muted)' })
 const thinking = css({ color: 'var(--muted-foreground)' })
 const footer = css({ flexDirection: 'column', gap: '0.5rem' })
 const form = css({ width: '100%' })
-const draft = css({ height: '3.5rem', width: '100%', paddingInline: '0.75rem', paddingBlock: '0.625rem', fontSize: '0.875rem', lineHeight: 'calc(1.25 / 0.875)' })
+const draft = css({
+  height: '3.5rem',
+  width: '100%',
+  paddingInline: '0.75rem',
+  paddingBlock: '0.625rem',
+  fontSize: '0.875rem',
+  lineHeight: 'calc(1.25 / 0.875)',
+})
 const draftText = css({
   display: '-webkit-box',
   overflow: 'hidden',
@@ -122,7 +147,13 @@ export const MessageScrollerDemo = clientEntry(import.meta.url, function Message
           <CardTitle>New Chat</CardTitle>
           <CardDescription>How can I help you today?</CardDescription>
           <CardAction>
-            <Button aria-label="Reset conversation" disabled={busy} size="icon" variant="outline" mix={on('click', reset)}>
+            <Button
+              aria-label="Reset conversation"
+              disabled={busy}
+              size="icon"
+              variant="outline"
+              mix={on('click', reset)}
+            >
               <RotateCwIcon />
             </Button>
           </CardAction>
@@ -135,7 +166,9 @@ export const MessageScrollerDemo = clientEntry(import.meta.url, function Message
                   <MessageCircleDashedIcon />
                 </EmptyMedia>
                 <EmptyTitle>Morning, shadcn!</EmptyTitle>
-                <EmptyDescription>What are we working on today? Press send to start a new conversation</EmptyDescription>
+                <EmptyDescription>
+                  What are we working on today? Press send to start a new conversation
+                </EmptyDescription>
               </EmptyHeader>
             </Empty>
           ) : (
@@ -170,7 +203,11 @@ export const MessageScrollerDemo = clientEntry(import.meta.url, function Message
               </div>
               <InputGroupAddon align="block-end" mix={addon}>
                 <DropdownMenu>
-                  <DropdownMenuTrigger aria-label="Add files" type="button" mix={inputGroupButtonVariants({ variant: 'outline', size: 'icon-sm' })}>
+                  <DropdownMenuTrigger
+                    aria-label="Add files"
+                    type="button"
+                    mix={inputGroupButtonVariants({ variant: 'outline', size: 'icon-sm' })}
+                  >
                     <PlusIcon />
                   </DropdownMenuTrigger>
                   <DropdownMenuContent side="top" align="start" mix={menu}>
@@ -193,7 +230,14 @@ export const MessageScrollerDemo = clientEntry(import.meta.url, function Message
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-                <InputGroupButton aria-label="Send" type="submit" variant="default" size="icon-sm" disabled={!nextTurn} mix={sendButton}>
+                <InputGroupButton
+                  aria-label="Send"
+                  type="submit"
+                  variant="default"
+                  size="icon-sm"
+                  disabled={!nextTurn}
+                  mix={sendButton}
+                >
                   <ArrowUpIcon />
                 </InputGroupButton>
               </InputGroupAddon>

@@ -4,8 +4,8 @@ import { buttonVariants } from '../button.tsx'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../dropdown-menu.tsx'
 import { CheckIcon, ChevronDownIcon, CopyIcon } from '../icons.tsx'
 import { ChatGptIcon, ClaudeIcon, CursorIcon, GeminiIcon, GrokIcon, PerplexityIcon, V0Icon } from './brand-icons.tsx'
-import { copyText } from './copy-button.tsx'
 import { SITE } from './constants.ts'
+import { copyText } from './copy-button.tsx'
 import { playFeedback } from './feedback.ts'
 
 const groupStyles = css({
@@ -50,12 +50,36 @@ const prompt = (url: string) =>
 
 const TARGETS = [
   { label: 'Open in v0', Icon: V0Icon, href: (url: string) => `https://v0.dev?q=${encodeURIComponent(prompt(url))}` },
-  { label: 'Open in Cursor', Icon: CursorIcon, href: (url: string) => `https://cursor.com/link/prompt?text=${encodeURIComponent(prompt(url))}` },
-  { label: 'Open in ChatGPT', Icon: ChatGptIcon, href: (url: string) => `https://chatgpt.com?q=${encodeURIComponent(prompt(url))}` },
-  { label: 'Open in Claude', Icon: ClaudeIcon, href: (url: string) => `https://claude.ai/new?q=${encodeURIComponent(prompt(url))}` },
-  { label: 'Open in Perplexity', Icon: PerplexityIcon, href: (url: string) => `https://perplexity.ai?q=${encodeURIComponent(prompt(url))}` },
-  { label: 'Open in Gemini', Icon: GeminiIcon, href: (url: string) => `https://gemini.google.com/app?q=${encodeURIComponent(prompt(url))}` },
-  { label: 'Open in Grok', Icon: GrokIcon, href: (url: string) => `https://grok.com?q=${encodeURIComponent(prompt(url))}` },
+  {
+    label: 'Open in Cursor',
+    Icon: CursorIcon,
+    href: (url: string) => `https://cursor.com/link/prompt?text=${encodeURIComponent(prompt(url))}`,
+  },
+  {
+    label: 'Open in ChatGPT',
+    Icon: ChatGptIcon,
+    href: (url: string) => `https://chatgpt.com?q=${encodeURIComponent(prompt(url))}`,
+  },
+  {
+    label: 'Open in Claude',
+    Icon: ClaudeIcon,
+    href: (url: string) => `https://claude.ai/new?q=${encodeURIComponent(prompt(url))}`,
+  },
+  {
+    label: 'Open in Perplexity',
+    Icon: PerplexityIcon,
+    href: (url: string) => `https://perplexity.ai?q=${encodeURIComponent(prompt(url))}`,
+  },
+  {
+    label: 'Open in Gemini',
+    Icon: GeminiIcon,
+    href: (url: string) => `https://gemini.google.com/app?q=${encodeURIComponent(prompt(url))}`,
+  },
+  {
+    label: 'Open in Grok',
+    Icon: GrokIcon,
+    href: (url: string) => `https://grok.com?q=${encodeURIComponent(prompt(url))}`,
+  },
 ]
 
 /** pdfcn's split "Copy Page" button: copies the page as Markdown, or opens it in an AI tool. */
@@ -91,7 +115,10 @@ export const CopyPage = clientEntry(
           Copy Page
         </button>
         <DropdownMenu onOpenChange={(open) => playFeedback(open ? 'dropdownOpen' : 'dropdownClose', { haptic: false })}>
-          <DropdownMenuTrigger aria-label="More page actions" mix={[buttonVariants({ variant: 'secondary', size: 'sm' }), menuTriggerStyles]}>
+          <DropdownMenuTrigger
+            aria-label="More page actions"
+            mix={[buttonVariants({ variant: 'secondary', size: 'sm' }), menuTriggerStyles]}
+          >
             <ChevronDownIcon />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" mix={menuStyles}>

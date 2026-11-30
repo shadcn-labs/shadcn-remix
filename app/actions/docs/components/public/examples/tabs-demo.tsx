@@ -1,14 +1,7 @@
 import { css } from 'remix/component'
 
 import { Button } from '#app/ui/button.tsx'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '#app/ui/card.tsx'
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#app/ui/card.tsx'
 import { Input } from '#app/ui/input.tsx'
 import { Label } from '#app/ui/label.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#app/ui/tabs.tsx'
@@ -36,9 +29,7 @@ export function TabsDemo() {
           <Card>
             <CardHeader>
               <CardTitle>Account</CardTitle>
-              <CardDescription>
-                Make changes to your account here. Click save when you&apos;re done.
-              </CardDescription>
+              <CardDescription>Make changes to your account here. Click save when you&apos;re done.</CardDescription>
             </CardHeader>
             <CardContent mix={content}>
               <div mix={field}>
@@ -59,9 +50,7 @@ export function TabsDemo() {
           <Card>
             <CardHeader>
               <CardTitle>Password</CardTitle>
-              <CardDescription>
-                Change your password here. After saving, you&apos;ll be logged out.
-              </CardDescription>
+              <CardDescription>Change your password here. After saving, you&apos;ll be logged out.</CardDescription>
             </CardHeader>
             <CardContent mix={content}>
               <div mix={field}>

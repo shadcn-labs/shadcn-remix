@@ -1,13 +1,7 @@
 import { css } from 'remix/component'
 
 import { ChevronRightIcon, ExternalLinkIcon } from '#app/ui/icons.tsx'
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemTitle,
-} from '#app/ui/item.tsx'
+import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '#app/ui/item.tsx'
 
 const stackStyles = css({
   display: 'flex',

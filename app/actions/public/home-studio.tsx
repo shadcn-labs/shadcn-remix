@@ -25,7 +25,12 @@ const forgotLink = css({
   color: 'var(--muted-foreground)',
   '&:hover': { color: 'var(--foreground)' },
 })
-const lineClamp1 = css({ display: '-webkit-box', overflow: 'hidden', WebkitBoxOrient: 'vertical', WebkitLineClamp: '1' })
+const lineClamp1 = css({
+  display: '-webkit-box',
+  overflow: 'hidden',
+  WebkitBoxOrient: 'vertical',
+  WebkitLineClamp: '1',
+})
 const destructiveIcon = css({ color: 'var(--destructive)' })
 
 export function AccountAccess() {
@@ -108,17 +113,27 @@ export function QrConnect() {
     <Card mix={showcaseCard}>
       <CardContent mix={[showcaseCardContent, qrContent]}>
         <div mix={qrFrame}>
-          <svg viewBox="0 0 21 21" role="img" aria-label="Connect device QR code" shape-rendering="crispEdges" mix={qrCode}>
+          <svg
+            viewBox="0 0 21 21"
+            role="img"
+            aria-label="Connect device QR code"
+            shape-rendering="crispEdges"
+            mix={qrCode}
+          >
             <rect width="21" height="21" fill="white" />
             {QR_CELLS.flatMap((row, y) =>
-              [...row].map((cell, x) => (cell === '1' ? <rect x={x} y={y} width="1" height="1" fill="currentColor" /> : null)),
+              [...row].map((cell, x) =>
+                cell === '1' ? <rect x={x} y={y} width="1" height="1" fill="currentColor" /> : null,
+              ),
             )}
           </svg>
         </div>
       </CardContent>
       <CardHeader mix={[showcaseCardHeader, centered]}>
         <CardTitle>Scan to connect your mobile device</CardTitle>
-        <CardDescription mix={balanced}>Open the Ledger mobile app and scan this code to link your device.</CardDescription>
+        <CardDescription mix={balanced}>
+          Open the Ledger mobile app and scan this code to link your device.
+        </CardDescription>
       </CardHeader>
     </Card>
   )
@@ -191,13 +206,35 @@ const maxUsage = Math.max(...usage.map(({ kw }) => kw))
 
 const usageContent = css({ display: 'flex', flexDirection: 'column', gap: '1rem' })
 const usageChart = css({ display: 'flex', height: '140px', width: '100%', alignItems: 'flex-end', gap: '0.5rem' })
-const usageColumn = css({ display: 'flex', height: '100%', flex: '1 1 0%', flexDirection: 'column', justifyContent: 'flex-end', gap: '0.375rem' })
-const usageBar = css({ minHeight: '0.5rem', borderTopLeftRadius: '0.25rem', borderTopRightRadius: '0.25rem', backgroundColor: 'var(--chart-2)' })
-const usageLabel = css({ textAlign: 'center', fontSize: '0.75rem', lineHeight: 'calc(1 / 0.75)', color: 'var(--muted-foreground)' })
+const usageColumn = css({
+  display: 'flex',
+  height: '100%',
+  flex: '1 1 0%',
+  flexDirection: 'column',
+  justifyContent: 'flex-end',
+  gap: '0.375rem',
+})
+const usageBar = css({
+  minHeight: '0.5rem',
+  borderTopLeftRadius: '0.25rem',
+  borderTopRightRadius: '0.25rem',
+  backgroundColor: 'var(--chart-2)',
+})
+const usageLabel = css({
+  textAlign: 'center',
+  fontSize: '0.75rem',
+  lineHeight: 'calc(1 / 0.75)',
+  color: 'var(--muted-foreground)',
+})
 const statGrid = css({ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem' })
 const stat = css({ display: 'flex', flexDirection: 'column', gap: '0.125rem' })
 const statLabel = css({ fontSize: '0.875rem', lineHeight: 'calc(1.25 / 0.875)', color: 'var(--muted-foreground)' })
-const statValue = css({ fontSize: '1.125rem', lineHeight: 'calc(1.75 / 1.125)', fontWeight: 600, fontVariantNumeric: 'tabular-nums' })
+const statValue = css({
+  fontSize: '1.125rem',
+  lineHeight: 'calc(1.75 / 1.125)',
+  fontWeight: 600,
+  fontVariantNumeric: 'tabular-nums',
+})
 
 export function PowerUsage() {
   return () => (

@@ -8,8 +8,8 @@ import { githubStargazers, githubStars, siteNav } from './docs/navigation.ts'
 import { Document, SITE_DESCRIPTION, SITE_NAME } from './document.tsx'
 import { HomePage } from './home-page.tsx'
 import { llmsTxt, robotsTxt, sitemapXml } from './llms.ts'
-import { SponsorsPage } from './sponsors-page.tsx'
 import { renderOgImage } from './og/image.ts'
+import { SponsorsPage } from './sponsors-page.tsx'
 
 function text(body: string, contentType = 'text/plain') {
   return new Response(body, {
@@ -24,12 +24,7 @@ export default createController(routes, {
     },
     home(context) {
       return context.render(
-        <HomePage
-          pathname={context.url.pathname}
-          nav={siteNav}
-          stars={githubStars()}
-          origin={context.url.origin}
-        />,
+        <HomePage pathname={context.url.pathname} nav={siteNav} stars={githubStars()} origin={context.url.origin} />,
       )
     },
     async sponsors(context) {

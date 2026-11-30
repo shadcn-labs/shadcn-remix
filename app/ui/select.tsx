@@ -141,8 +141,8 @@ export function SelectValue(handle: Handle<SelectValueProps>) {
   let context = handle.context.get(Select)
   return () => {
     let { placeholder, children, ...props } = handle.props
-    let value = context.value
-    let content = children ?? (value !== undefined ? context.items.get(value) : undefined)
+    let {value} = context
+    let content = children ?? (value === undefined ? undefined : context.items.get(value))
     return (
       <span data-slot="select-value" style={{ pointerEvents: 'none' }} {...props}>
         {value === undefined ? placeholder : content}
@@ -182,8 +182,7 @@ const triggerStyles = css({
   outlineStyle: 'none',
   '&:focus-visible': {
     borderColor: 'var(--ring)',
-    '--tw-ring-shadow':
-      '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
+    '--tw-ring-shadow': '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
   },
   '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },
   '&[aria-invalid="true"]': {
@@ -379,10 +378,10 @@ export function SelectContent(handle: Handle<SelectContentProps>) {
       focus(items[0])
     } else if (event.key === 'End' || event.key === 'PageDown') {
       event.preventDefault()
-      focus(items[items.length - 1])
+      focus(items.at(-1))
     } else if ((event.key === 'Enter' || event.key === ' ') && index !== -1) {
       event.preventDefault()
-      let value = items[index]!.dataset.value
+      let {value} = items[index]!.dataset
       if (value !== undefined) context.select(value)
     }
   })
@@ -474,7 +473,7 @@ function alignToSelectedItem(
   getViewport: () => HTMLElement | null,
 ): () => void {
   let place = () => {
-    let trigger = context.trigger
+    let {trigger} = context
     let viewport = getViewport()
     if (!trigger || !viewport) return
     let item = currentItem(context) ?? itemElements(node)[0]
@@ -498,7 +497,7 @@ function alignToSelectedItem(
     node.style.left = `${Math.min(Math.max(left, CONTENT_MARGIN), maxLeft)}px`
 
     // Vertical: centre the selected item on the trigger.
-    let height = node.getBoundingClientRect().height
+    let {height} = node.getBoundingClientRect()
     let itemMiddle = item
       ? node.clientTop + viewport.offsetTop + item.offsetTop - viewport.scrollTop + item.offsetHeight / 2
       : height / 2
@@ -510,7 +509,7 @@ function alignToSelectedItem(
     }
     top = Math.min(top, window.innerHeight - CONTENT_MARGIN - height)
     node.style.top = `${Math.max(CONTENT_MARGIN, top)}px`
-    node.removeAttribute('data-side')
+    delete node.dataset.side
   }
 
   // Item-aligned content does not follow scrolling (Radix blocks page scroll while open), so
@@ -739,7 +738,7 @@ function itemElements(content: HTMLElement | null): HTMLElement[] {
 }
 
 function currentItem(context: SelectContext): HTMLElement | undefined {
-  let value = context.value
+  let {value} = context
   if (value === undefined) return undefined
   return itemElements(context.content).find((item) => item.dataset.value === value)
 }

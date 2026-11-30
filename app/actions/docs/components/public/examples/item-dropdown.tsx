@@ -2,20 +2,9 @@ import { css } from 'remix/component'
 
 import { Avatar, AvatarFallback, AvatarImage } from '#app/ui/avatar.tsx'
 import { buttonVariants } from '#app/ui/button.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '#app/ui/dropdown-menu.tsx'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '#app/ui/dropdown-menu.tsx'
 import { ChevronDownIcon } from '#app/ui/icons.tsx'
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from '#app/ui/item.tsx'
+import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '#app/ui/item.tsx'
 
 const people = [
   { username: 'shadcn', avatar: 'https://github.com/shadcn.png', email: 'shadcn@vercel.com' },
@@ -48,9 +37,7 @@ export function ItemDropdown() {
   return () => (
     <div mix={containerStyles}>
       <DropdownMenu>
-        <DropdownMenuTrigger
-          mix={[buttonVariants({ variant: 'outline', size: 'sm' }), triggerStyles]}
-        >
+        <DropdownMenuTrigger mix={[buttonVariants({ variant: 'outline', size: 'sm' }), triggerStyles]}>
           Select <ChevronDownIcon />
         </DropdownMenuTrigger>
         <DropdownMenuContent mix={contentStyles} align="end">

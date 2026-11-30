@@ -1,14 +1,6 @@
 import { css } from 'remix/component'
 
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldSet,
-  FieldTitle,
-} from '#app/ui/field.tsx'
+import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldSet, FieldTitle } from '#app/ui/field.tsx'
 import { RadioGroup, RadioGroupItem } from '#app/ui/radio-group.tsx'
 
 const wrapperStyles = css({ width: '100%', maxWidth: '28rem' })
@@ -34,9 +26,7 @@ export function FieldChoiceCard() {
               <Field orientation="horizontal">
                 <FieldContent>
                   <FieldTitle>Virtual Machine</FieldTitle>
-                  <FieldDescription>
-                    Access a VM configured cluster to run GPU workloads.
-                  </FieldDescription>
+                  <FieldDescription>Access a VM configured cluster to run GPU workloads.</FieldDescription>
                 </FieldContent>
                 <RadioGroupItem value="vm" id="vm-z4k" />
               </Field>

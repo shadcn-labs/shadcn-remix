@@ -2,14 +2,7 @@ import { css } from 'remix/component'
 
 import { Avatar, AvatarFallback, AvatarImage } from '#app/ui/avatar.tsx'
 import { Button } from '#app/ui/button.tsx'
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '#app/ui/empty.tsx'
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#app/ui/empty.tsx'
 
 const avatarStyles = css({ width: '3rem', height: '3rem' })
 const grayscale = css({ filter: 'grayscale(100%)' })

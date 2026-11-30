@@ -1,13 +1,7 @@
 import { css } from 'remix/component'
 
 import { Field, FieldDescription, FieldLabel } from '#app/ui/field.tsx'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '#app/ui/select.tsx'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#app/ui/select.tsx'
 
 const wrapperStyles = css({ width: '100%', maxWidth: '28rem' })
 

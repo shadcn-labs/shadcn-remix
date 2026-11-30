@@ -1,13 +1,6 @@
 import { css } from 'remix/component'
 
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-} from '#app/ui/field.tsx'
+import { Field, FieldDescription, FieldGroup, FieldLabel, FieldLegend, FieldSet } from '#app/ui/field.tsx'
 import { Input } from '#app/ui/input.tsx'
 
 const wrapperStyles = css({

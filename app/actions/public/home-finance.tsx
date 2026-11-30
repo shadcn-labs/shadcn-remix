@@ -27,17 +27,38 @@ const contributionSummary = contributions.map(({ month, amount }) => `${month}: 
 const fullWidth = css({ width: '100%' })
 const stack = css({ display: 'grid', gap: '0.75rem' })
 const pair = css({ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.75rem' })
-const spread = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: '0.25rem 0.75rem' })
+const spread = css({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'baseline',
+  justifyContent: 'space-between',
+  gap: '0.25rem 0.75rem',
+})
 const quiet = css({ color: 'var(--muted-foreground)', fontSize: '0.875rem' })
 const figure = css({ fontSize: '2rem', fontVariantNumeric: 'tabular-nums' })
 const value = css({ whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' })
 const totalCell = css({ textAlign: 'end', fontVariantNumeric: 'tabular-nums' })
 const kicker = css({ fontSize: '0.625rem', textTransform: 'uppercase', letterSpacing: '0.08em' })
-const chart = css({ display: 'grid', gridTemplateColumns: 'repeat(6, minmax(0, 1fr))', gap: '0.625rem', height: '11rem' })
-const chartColumn = css({ display: 'grid', gridTemplateRows: 'minmax(0, 1fr) auto', gap: '0.375rem', textAlign: 'center' })
+const chart = css({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
+  gap: '0.625rem',
+  height: '11rem',
+})
+const chartColumn = css({
+  display: 'grid',
+  gridTemplateRows: 'minmax(0, 1fr) auto',
+  gap: '0.375rem',
+  textAlign: 'center',
+})
 const bar = css({ alignSelf: 'end', borderRadius: 'calc(var(--radius) - 2px)' })
 const chartLabel = css({ color: 'var(--muted-foreground)', fontSize: '0.75rem' })
-const pendingDot = css({ width: '0.375rem', height: '0.375rem', borderRadius: '50%', backgroundColor: 'var(--muted-foreground)' })
+const pendingDot = css({
+  width: '0.375rem',
+  height: '0.375rem',
+  borderRadius: '50%',
+  backgroundColor: 'var(--muted-foreground)',
+})
 const footerStack = css({ display: 'grid', gap: '0.5rem' })
 const formFields = css({ gap: '1rem', '& [data-slot="input"]': { minWidth: 0 } })
 
@@ -52,10 +73,13 @@ export const ContributionHistory = clientEntry(import.meta.url, function Contrib
         <div mix={chart} role="img" aria-label={`Monthly contributions: ${contributionSummary}`}>
           {contributions.map(({ month, amount, ink }) => (
             <div key={month} mix={chartColumn} aria-hidden="true">
-              <div mix={bar} style={{
-                height: `${amount / highestContribution * 100}%`,
-                backgroundColor: `color-mix(in oklab, var(--foreground) ${ink}%, var(--card))`,
-              }} />
+              <div
+                mix={bar}
+                style={{
+                  height: `${(amount / highestContribution) * 100}%`,
+                  backgroundColor: `color-mix(in oklab, var(--foreground) ${ink}%, var(--card))`,
+                }}
+              />
               <span mix={chartLabel}>{month}</span>
             </div>
           ))}
@@ -87,11 +111,17 @@ export const ContributionHistory = clientEntry(import.meta.url, function Contrib
             </DialogHeader>
             <Table>
               <TableHeader>
-                <TableRow><TableHead>Month</TableHead><TableHead mix={totalCell}>Contribution</TableHead></TableRow>
+                <TableRow>
+                  <TableHead>Month</TableHead>
+                  <TableHead mix={totalCell}>Contribution</TableHead>
+                </TableRow>
               </TableHeader>
               <TableBody>
                 {contributions.map(({ month, amount }) => (
-                  <TableRow key={month}><TableCell>{month}</TableCell><TableCell mix={totalCell}>{currency.format(amount)}</TableCell></TableRow>
+                  <TableRow key={month}>
+                    <TableCell>{month}</TableCell>
+                    <TableCell mix={totalCell}>{currency.format(amount)}</TableCell>
+                  </TableRow>
                 ))}
               </TableBody>
             </Table>
@@ -112,30 +142,47 @@ export function ClaimableBalance() {
       <CardHeader mix={showcaseCardHeader}>
         <CardDescription>Claimable Balance</CardDescription>
         <CardTitle mix={figure}>{claimable}</CardTitle>
-        <div><Badge variant="outline"><span mix={pendingDot} /> Pending setup</Badge></div>
+        <div>
+          <Badge variant="outline">
+            <span mix={pendingDot} /> Pending setup
+          </Badge>
+        </div>
       </CardHeader>
       <CardContent mix={showcaseCardContent}>
         <Item variant="muted" size="sm">
           <dl mix={[fullWidth, stack, quiet]}>
-            <div mix={spread}><dt>Net royalties</dt><dd mix={value}>{currency.format(netRoyalties)}</dd></div>
-            <div mix={spread}><dt>Processing fee</dt><dd mix={value}>{currency.format(-processingFee)}</dd></div>
+            <div mix={spread}>
+              <dt>Net royalties</dt>
+              <dd mix={value}>{currency.format(netRoyalties)}</dd>
+            </div>
+            <div mix={spread}>
+              <dt>Processing fee</dt>
+              <dd mix={value}>{currency.format(-processingFee)}</dd>
+            </div>
             <div>
               <Separator mix={css({ marginBlockEnd: '0.75rem' })} />
-              <div mix={spread}><dt>Ready to claim</dt><dd mix={value}><strong>{claimable} USD</strong></dd></div>
+              <div mix={spread}>
+                <dt>Ready to claim</dt>
+                <dd mix={value}>
+                  <strong>{claimable} USD</strong>
+                </dd>
+              </div>
             </div>
           </dl>
         </Item>
       </CardContent>
       <CardFooter mix={showcaseCardFooter}>
-        <CardDescription>Connect a bank account to receive eligible balances on the 15th of each month.</CardDescription>
+        <CardDescription>
+          Connect a bank account to receive eligible balances on the 15th of each month.
+        </CardDescription>
       </CardFooter>
     </Card>
   )
 }
 
 const holdings = [
-  { name: 'Vanguard', shares: 450, amount: 1842.10 },
-  { name: 'S&P 500 VOO', shares: 112, amount: 928.40 },
+  { name: 'Vanguard', shares: 450, amount: 1842.1 },
+  { name: 'S&P 500 VOO', shares: 112, amount: 928.4 },
   { name: 'Apple AAPL', shares: 85, amount: 340 },
 ]
 
@@ -167,20 +214,22 @@ export const NewMilestone = clientEntry(import.meta.url, function NewMilestone(h
   let summary = ''
 
   return () => (
-    <form mix={[
-      on('submit', (event) => {
-        event.preventDefault()
-        let data = new FormData(event.currentTarget)
-        let name = String(data.get('name')).trim()
-        if (!name) return
-        summary = `${name}: ${currency.format(Number(data.get('amount')))} by ${data.get('date')}.`
-        handle.update()
-      }),
-      on('reset', () => {
-        summary = ''
-        handle.update()
-      }),
-    ]}>
+    <form
+      mix={[
+        on('submit', (event) => {
+          event.preventDefault()
+          let data = new FormData(event.currentTarget)
+          let name = String(data.get('name')).trim()
+          if (!name) return
+          summary = `${name}: ${currency.format(Number(data.get('amount')))} by ${data.get('date')}.`
+          handle.update()
+        }),
+        on('reset', () => {
+          summary = ''
+          handle.update()
+        }),
+      ]}
+    >
       <Card mix={showcaseCard}>
         <CardHeader mix={showcaseCardHeader}>
           <CardTitle>Set a new milestone</CardTitle>
@@ -206,8 +255,12 @@ export const NewMilestone = clientEntry(import.meta.url, function NewMilestone(h
         </CardContent>
         <CardFooter mix={[showcaseCardFooter, footerStack]}>
           <Button type="submit">Create goal</Button>
-          <Button type="reset" variant="outline">Reset</Button>
-          <p role="status" mix={css({ fontSize: '0.875rem', '&:empty': { display: 'none' } })}>{summary}</p>
+          <Button type="reset" variant="outline">
+            Reset
+          </Button>
+          <p role="status" mix={css({ fontSize: '0.875rem', '&:empty': { display: 'none' } })}>
+            {summary}
+          </p>
         </CardFooter>
       </Card>
     </form>
@@ -215,7 +268,7 @@ export const NewMilestone = clientEntry(import.meta.url, function NewMilestone(h
 })
 
 const initialPayout = 2500
-const maximumPayout = 10000
+const maximumPayout = 10_000
 
 export const PayoutThreshold = clientEntry(import.meta.url, function PayoutThreshold(handle: Handle) {
   let amount = initialPayout
@@ -242,11 +295,14 @@ export const PayoutThreshold = clientEntry(import.meta.url, function PayoutThres
           />
         </Field>
         <Progress
-          value={amount / maximumPayout * 100}
+          value={(amount / maximumPayout) * 100}
           aria-label="Payout threshold"
           getValueLabel={() => currency.format(amount)}
         />
-        <div mix={[spread, quiet]}><span>$0</span><span>{currency.format(maximumPayout)}</span></div>
+        <div mix={[spread, quiet]}>
+          <span>$0</span>
+          <span>{currency.format(maximumPayout)}</span>
+        </div>
       </CardContent>
     </Card>
   )

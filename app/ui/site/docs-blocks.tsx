@@ -1,9 +1,9 @@
 import { clientEntry, css, on, type Handle, type RemixNode } from 'remix/component'
 
 import { buttonVariants } from '../button.tsx'
+import { PACKAGE_MANAGERS, PACKAGE_MANAGER_STORAGE_KEY, type PackageManager } from './constants.ts'
 import { CopyButton } from './copy-button.tsx'
 import { SiteTabs } from './site-tabs.tsx'
-import { PACKAGE_MANAGERS, PACKAGE_MANAGER_STORAGE_KEY, type PackageManager } from './constants.ts'
 
 // ---------------------------------------------------------------------------------------------
 // Package-manager command block (pdfcn `CodeBlockCommand`)
@@ -91,7 +91,7 @@ const underlineTabsStyles = css({
   '& > [data-tab-panel]': { position: 'relative', marginTop: '1.5rem' },
 })
 
-export function UnderlineTabs(handle: Handle<{ tabs: Array<{ value: string; label: string; content: RemixNode }> }>) {
+export function UnderlineTabs(handle: Handle<{ tabs: { value: string; label: string; content: RemixNode }[] }>) {
   return () => {
     let [first] = handle.props.tabs
     return (
@@ -157,8 +157,7 @@ const peekOverlayStyles = css({
     content: '""',
     position: 'absolute',
     inset: 0,
-    background:
-      'linear-gradient(to top, var(--code), color-mix(in oklab, var(--code) 60%, transparent), transparent)',
+    background: 'linear-gradient(to top, var(--code), color-mix(in oklab, var(--code) 60%, transparent), transparent)',
   },
 })
 
@@ -182,7 +181,7 @@ export function ComponentPreview(handle: Handle<ComponentPreviewProps>) {
         <div
           data-slot="preview"
           style={{
-            alignItems: align === 'center' ? 'center' : align === 'start' ? 'flex-start' : 'flex-end',
+            alignItems: align === 'center' ? 'center' : (align === 'start' ? 'flex-start' : 'flex-end'),
             ...(height ? { height, padding: 0, overflow: 'hidden' } : {}),
           }}
           mix={previewAreaStyles}

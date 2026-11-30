@@ -179,7 +179,7 @@ export function DialogPortal(handle: Handle<Props<'dialog'>>) {
             }
           }),
           on('pointerdown', (event) => {
-            let target = event.target
+            let {target} = event
             if (target instanceof Node && dialog.content?.contains(target)) return
             dialog.setOpen(false)
           }),
@@ -198,12 +198,7 @@ export function DialogClose(handle: Handle<Props<'button'>>) {
   return () => {
     let { mix, ...props } = handle.props
     return (
-      <button
-        type="button"
-        data-slot="dialog-close"
-        {...props}
-        mix={[on('click', () => dialog.setOpen(false)), mix]}
-      />
+      <button type="button" data-slot="dialog-close" {...props} mix={[on('click', () => dialog.setOpen(false)), mix]} />
     )
   }
 }
@@ -374,7 +369,12 @@ export function DialogFooter(handle: Handle<DialogFooterProps>) {
       <div data-slot="dialog-footer" {...props} mix={[footerStyles, mix]}>
         {children}
         {showCloseButton && (
-          <DialogClose data-slot="button" data-variant="outline" data-size="default" mix={buttonVariants({ variant: 'outline' })}>
+          <DialogClose
+            data-slot="button"
+            data-variant="outline"
+            data-size="default"
+            mix={buttonVariants({ variant: 'outline' })}
+          >
             Close
           </DialogClose>
         )}
@@ -409,8 +409,6 @@ export function DialogDescription(handle: Handle<Props<'p'>>) {
 
   return () => {
     let { mix, ...props } = handle.props
-    return (
-      <p id={dialog.descriptionId} data-slot="dialog-description" {...props} mix={[descriptionStyles, mix]} />
-    )
+    return <p id={dialog.descriptionId} data-slot="dialog-description" {...props} mix={[descriptionStyles, mix]} />
   }
 }

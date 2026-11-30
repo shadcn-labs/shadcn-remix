@@ -1,14 +1,7 @@
 import { css } from 'remix/component'
 
 import { Checkbox } from '#app/ui/checkbox.tsx'
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldSeparator,
-  FieldSet,
-} from '#app/ui/field.tsx'
+import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator, FieldSet } from '#app/ui/field.tsx'
 
 const wrapperStyles = css({ width: '100%', maxWidth: '28rem' })
 const normalLabel = css({ fontWeight: 400 })
@@ -20,8 +13,7 @@ export function FieldGroupExample() {
         <FieldSet>
           <FieldLabel>Responses</FieldLabel>
           <FieldDescription>
-            Get notified when ChatGPT responds to requests that take time, like research or image
-            generation.
+            Get notified when ChatGPT responds to requests that take time, like research or image generation.
           </FieldDescription>
           <FieldGroup data-slot="checkbox-group">
             <Field orientation="horizontal">

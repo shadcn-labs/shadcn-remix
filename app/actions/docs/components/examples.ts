@@ -1,7 +1,8 @@
 import * as fs from 'node:fs/promises'
+
 import { clientEntry, type EntryComponent } from 'remix/component'
 
-const examplesDir = new URL('./public/examples/', import.meta.url)
+const examplesDir = new URL('public/examples/', import.meta.url)
 const EXAMPLE_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const isProduction = process.env.NODE_ENV === 'production'
 
@@ -34,20 +35,20 @@ async function importExample(name: string): Promise<LoadedExample | undefined> {
   if (!EXAMPLE_NAME.test(name)) return undefined
 
   let url = new URL(`${name}.tsx`, examplesDir)
-  let source = await fs.readFile(url, 'utf8').catch((error: NodeJS.ErrnoException) => {
-    if (error.code === 'ENOENT') return undefined
+  let source = await fs.readFile(url, 'utf-8').catch((error: NodeJS.ErrnoException) => {
+    if (error.code === 'ENOENT') return
     throw error
   })
   if (source === undefined) return undefined
 
-  let exportName = name.replace(/(^|-)([a-z0-9])/g, (_, _dash, char: string) => char.toUpperCase())
+  let exportName = name.replaceAll(/(^|-)([a-z0-9])/g, (_, _dash, char: string) => char.toUpperCase())
   // Docs content selects the example module at runtime, so it cannot be a static import.
   let mod = await import(url.href)
   // Examples named after a component they render (`field-group`) export `FieldGroupExample`.
   if (typeof mod[exportName] !== 'function') exportName = `${exportName}Example`
   let Component = mod[exportName]
   if (typeof Component !== 'function') {
-    throw new Error(`Example ${url.pathname} must export a component named ${exportName}`)
+    throw new TypeError(`Example ${url.pathname} must export a component named ${exportName}`)
   }
 
   return { name, Component: clientEntry(`${url.href}#${exportName}`, Component), source }

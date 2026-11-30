@@ -1,15 +1,7 @@
 import { css } from 'remix/component'
 
 import { Button } from '#app/ui/button.tsx'
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '#app/ui/card.tsx'
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#app/ui/card.tsx'
 import { Input } from '#app/ui/input.tsx'
 import { Label } from '#app/ui/label.tsx'
 

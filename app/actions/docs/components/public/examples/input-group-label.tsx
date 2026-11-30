@@ -1,12 +1,7 @@
 import { css } from 'remix/component'
 
 import { InfoIcon } from '#app/ui/icons.tsx'
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-  inputGroupButtonVariants,
-} from '#app/ui/input-group.tsx'
+import { InputGroup, InputGroupAddon, InputGroupInput, inputGroupButtonVariants } from '#app/ui/input-group.tsx'
 import { Label } from '#app/ui/label.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '#app/ui/tooltip.tsx'
 

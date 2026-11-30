@@ -214,8 +214,6 @@ export function SheetDescription(handle: Handle<Props<'p'>>) {
 
   return () => {
     let { mix, ...props } = handle.props
-    return (
-      <p id={dialog.descriptionId} data-slot="sheet-description" {...props} mix={[descriptionStyles, mix]} />
-    )
+    return <p id={dialog.descriptionId} data-slot="sheet-description" {...props} mix={[descriptionStyles, mix]} />
   }
 }

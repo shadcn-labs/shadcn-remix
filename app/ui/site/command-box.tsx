@@ -112,21 +112,33 @@ export const CommandLine = clientEntry(import.meta.url, function CommandLine(han
         // Like motion's AnimatePresence mode="wait": the name leaves downward, then the next one
         // drops in from above. The exit holds its end state until the enter replaces it.
         let exit = animate
-          ? node.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: `0 ${FLIP_OFFSET}` }], {
-              duration: FLIP_TRANSITION_MS,
-              easing: 'ease-in',
-              fill: 'forwards',
-            })
+          ? node.animate(
+              [
+                { opacity: 1, translate: '0 0' },
+                { opacity: 0, translate: `0 ${FLIP_OFFSET}` },
+              ],
+              {
+                duration: FLIP_TRANSITION_MS,
+                easing: 'ease-in',
+                fill: 'forwards',
+              },
+            )
           : undefined
         await exit?.finished
         if (signal.aborted) return
         index = (index + 1) % handle.props.names.length
         await handle.update()
         if (animate) {
-          node.animate([{ opacity: 0, translate: `0 -${FLIP_OFFSET}` }, { opacity: 1, translate: '0 0' }], {
-            duration: FLIP_TRANSITION_MS,
-            easing: 'ease-out',
-          })
+          node.animate(
+            [
+              { opacity: 0, translate: `0 -${FLIP_OFFSET}` },
+              { opacity: 1, translate: '0 0' },
+            ],
+            {
+              duration: FLIP_TRANSITION_MS,
+              easing: 'ease-out',
+            },
+          )
         }
         exit?.cancel()
       } catch {

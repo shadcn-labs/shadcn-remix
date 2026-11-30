@@ -2,14 +2,7 @@ import { css } from 'remix/component'
 
 import { Avatar, AvatarFallback, AvatarImage } from '#app/ui/avatar.tsx'
 import { Button } from '#app/ui/button.tsx'
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '#app/ui/empty.tsx'
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#app/ui/empty.tsx'
 import { PlusIcon } from '#app/ui/icons.tsx'
 
 const groupStyles = css({

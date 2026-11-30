@@ -1,6 +1,6 @@
 name: Bug report
 description: Report a reproducible bug in shadcn-remix.
-labels: ["bug"]
+labels: ['bug']
 body:
   - type: markdown
     attributes:
@@ -18,7 +18,7 @@ body:
         A link to a **public** GitHub repository that reproduces the issue. Include **only** the changes that contribute to the bug — no unrelated tools, connections, or app code.
 
         A minimal reproduction is the single most useful thing you can give us. **Issues without a valid reproduction link may be closed as not actionable.**
-      placeholder: "https://github.com/user/my-shadcn-remix-bug-reproduction"
+      placeholder: 'https://github.com/user/my-shadcn-remix-bug-reproduction'
     validations:
       required: true
   - type: input
@@ -26,7 +26,7 @@ body:
     attributes:
       label: Affected component or page
       description: The registry item (for example `dialog`) or docs page where the bug shows up.
-      placeholder: "dialog"
+      placeholder: 'dialog'
     validations:
       required: true
   - type: textarea
@@ -46,7 +46,7 @@ body:
     attributes:
       label: Current vs. expected behavior
       description: What happens today (including exact error output), and what you expected to happen instead.
-      placeholder: "Following the steps above, I expected A, but observed B instead."
+      placeholder: 'Following the steps above, I expected A, but observed B instead.'
     validations:
       required: true
   - type: input
@@ -54,7 +54,7 @@ body:
     attributes:
       label: remix and @remix-run/ui versions
       description: The exact versions from your lockfile (`npm ls remix @remix-run/ui`), not semver ranges.
-      placeholder: "remix@3.0.0, @remix-run/ui@0.12.1"
+      placeholder: 'remix@3.0.0, @remix-run/ui@0.12.1'
     validations:
       required: true
   - type: textarea

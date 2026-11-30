@@ -31,8 +31,7 @@ const checkboxStyles = css({
   '.dark &': { backgroundColor: 'color-mix(in oklab, var(--input) 30%, transparent)' },
   '&:focus-visible': {
     borderColor: 'var(--ring)',
-    '--tw-ring-shadow':
-      '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
+    '--tw-ring-shadow': '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
   },
   '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },
   '&[aria-invalid="true"]': {
@@ -105,7 +104,7 @@ export function Checkbox(handle: Handle<CheckboxProps>) {
       ...props
     } = handle.props
     let checked = current()
-    let state = checked === 'indeterminate' ? 'indeterminate' : checked ? 'checked' : 'unchecked'
+    let state = checked === 'indeterminate' ? 'indeterminate' : (checked ? 'checked' : 'unchecked')
 
     handle.queueTask(() => {
       if (bubbleInput) bubbleInput.indeterminate = checked === 'indeterminate'

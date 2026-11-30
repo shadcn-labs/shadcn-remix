@@ -18,8 +18,11 @@ export const SITE_DESCRIPTION =
 const META_THEME_COLORS = { light: '#ffffff', dark: '#0a0a0a' }
 
 /** Absolute site origin for Open Graph tags (Vercel sets the production host). */
-const SITE_URL = process.env.SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://shadcn-remix.vercel.app')
+const SITE_URL =
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'https://shadcn-remix.vercel.app')
 
 // Runs before first paint so the stored color scheme never flashes. `localStorage.theme` is
 // 'light' | 'dark' | 'system' (missing = system), matching next-themes in the React docs sites.

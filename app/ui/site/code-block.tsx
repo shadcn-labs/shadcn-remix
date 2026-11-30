@@ -1,7 +1,7 @@
 import { css, unsafeHTML, type Handle, type MixValue } from 'remix/component'
 
-import { CopyButton } from './copy-button.tsx'
 import { TsIcon } from './brand-icons.tsx'
+import { CopyButton } from './copy-button.tsx'
 
 /** shadcn's `[data-rehype-pretty-code-figure]`. */
 export const codeFigureStyles = css({

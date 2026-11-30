@@ -31,8 +31,7 @@ const base = css({
   boxShadow: 'var(--tw-ring-shadow), var(--tw-shadow)',
   '&:focus-visible': {
     borderColor: 'var(--ring)',
-    '--tw-ring-shadow':
-      '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
+    '--tw-ring-shadow': '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
   },
   '&[aria-invalid="true"]': {
     borderColor: 'var(--destructive)',
@@ -100,13 +99,6 @@ export function Badge(handle: Handle<BadgeProps>) {
   return () => {
     let { variant = 'default', mix, ...props } = handle.props
 
-    return (
-      <span
-        data-slot="badge"
-        data-variant={variant}
-        {...props}
-        mix={[badgeVariants({ variant }), mix]}
-      />
-    )
+    return <span data-slot="badge" data-variant={variant} {...props} mix={[badgeVariants({ variant }), mix]} />
   }
 }

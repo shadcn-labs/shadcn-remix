@@ -24,11 +24,7 @@ export function InputGroupTextareaExample() {
   return () => (
     <div mix={gridStyles}>
       <InputGroup>
-        <InputGroupTextarea
-          id="textarea-code-32"
-          placeholder="console.log('Hello, world!');"
-          mix={editorStyles}
-        />
+        <InputGroupTextarea id="textarea-code-32" placeholder="console.log('Hello, world!');" mix={editorStyles} />
         <InputGroupAddon align="block-end" mix={borderTop}>
           <InputGroupText>Line 1, Column 1</InputGroupText>
           <InputGroupButton size="sm" variant="default" mix={pushRight}>

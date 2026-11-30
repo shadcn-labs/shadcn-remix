@@ -78,57 +78,54 @@ const iconSwap = css({
   '--tw-enter-scale': 0.8,
 })
 
-export const CopyButton = clientEntry(
-  import.meta.url,
-  function CopyButton(handle: Handle<CopyButtonProps>) {
-    let copied = false
-    let resetTimer: number | undefined
+export const CopyButton = clientEntry(import.meta.url, function CopyButton(handle: Handle<CopyButtonProps>) {
+  let copied = false
+  let resetTimer: number | undefined
 
-    handle.signal.addEventListener('abort', () => clearTimeout(resetTimer))
+  handle.signal.addEventListener('abort', () => clearTimeout(resetTimer))
 
-    async function copy() {
-      if (!(await copyText(handle.props.value))) return
-      copied = true
+  async function copy() {
+    if (!(await copyText(handle.props.value))) return
+    copied = true
+    handle.update()
+    clearTimeout(resetTimer)
+    resetTimer = window.setTimeout(() => {
+      copied = false
       handle.update()
-      clearTimeout(resetTimer)
-      resetTimer = window.setTimeout(() => {
-        copied = false
-        handle.update()
-      }, 1000)
-    }
+    }, 1000)
+  }
 
-    return () => {
-      let { appearance = 'code', label } = handle.props
-      let isPage = appearance === 'page'
-      let isPrompt = appearance === 'prompt'
-      return (
-        <button
-          type="button"
-          data-slot="copy-button"
-          data-sound="copy"
-          mix={[
-            buttonVariants({
-              variant: isPage ? 'secondary' : 'ghost',
-              size: isPrompt ? 'xs' : label ? 'sm' : 'icon',
-            }),
-            appearanceStyles[appearance],
-            isPage || isPrompt ? undefined : tooltip(copied ? 'Copied' : 'Copy to Clipboard'),
-            on('click', copy),
-          ]}
-        >
-          <span mix={srOnly}>Copy</span>
-          {copied ? (
-            <span key="done" mix={iconSwap}>
-              <CheckIcon strokeWidth={3} />
-            </span>
-          ) : (
-            <span key="idle" mix={iconSwap}>
-              <CopyIcon />
-            </span>
-          )}
-          {label}
-        </button>
-      )
-    }
-  },
-)
+  return () => {
+    let { appearance = 'code', label } = handle.props
+    let isPage = appearance === 'page'
+    let isPrompt = appearance === 'prompt'
+    return (
+      <button
+        type="button"
+        data-slot="copy-button"
+        data-sound="copy"
+        mix={[
+          buttonVariants({
+            variant: isPage ? 'secondary' : 'ghost',
+            size: isPrompt ? 'xs' : (label ? 'sm' : 'icon'),
+          }),
+          appearanceStyles[appearance],
+          isPage || isPrompt ? undefined : tooltip(copied ? 'Copied' : 'Copy to Clipboard'),
+          on('click', copy),
+        ]}
+      >
+        <span mix={srOnly}>Copy</span>
+        {copied ? (
+          <span key="done" mix={iconSwap}>
+            <CheckIcon strokeWidth={3} />
+          </span>
+        ) : (
+          <span key="idle" mix={iconSwap}>
+            <CopyIcon />
+          </span>
+        )}
+        {label}
+      </button>
+    )
+  }
+})

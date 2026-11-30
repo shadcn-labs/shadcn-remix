@@ -62,8 +62,7 @@ const itemStyles = css({
   outlineStyle: 'none',
   '&:focus-visible': {
     borderColor: 'var(--ring)',
-    '--tw-ring-shadow':
-      '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
+    '--tw-ring-shadow': '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
   },
   '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },
   '&[aria-invalid="true"]': {
@@ -103,7 +102,7 @@ const bubbleInputStyles = css({
   margin: 0,
 })
 
-const ARROW_KEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']
+const ARROW_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'])
 
 /**
  * A set of checkable buttons where no more than one can be checked at a time. Arrow keys move
@@ -235,7 +234,7 @@ export function RadioGroupItem(handle: Handle<RadioGroupItemProps>) {
     event.preventDefault()
     target.focus()
     // Arrow-key focus checks the item, like native radios.
-    if (ARROW_KEYS.includes(event.key)) target.click()
+    if (ARROW_KEYS.has(event.key)) target.click()
   }
 
   return () => {

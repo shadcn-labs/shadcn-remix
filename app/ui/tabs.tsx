@@ -87,8 +87,7 @@ const tabsTriggerStyles = css({
   '&:hover': { color: 'var(--foreground)' },
   '&:focus-visible': {
     borderColor: 'var(--ring)',
-    '--tw-ring-shadow':
-      '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
+    '--tw-ring-shadow': '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
     outlineStyle: 'solid',
     outlineWidth: '1px',
     outlineColor: 'var(--ring)',
@@ -156,27 +155,10 @@ export function Tabs(handle: Handle<TabsProps, TabsContextValue>) {
   })
 
   return () => {
-    let {
-      value,
-      defaultValue,
-      onValueChange,
-      orientation = 'horizontal',
-      children,
-      mix,
-      ...props
-    } = handle.props
+    let { value, defaultValue, onValueChange, orientation = 'horizontal', children, mix, ...props } = handle.props
     return (
-      <tabs.Context
-        activeTab={value}
-        defaultActiveTab={defaultValue}
-        onActiveTabChange={onValueChange}
-      >
-        <div
-          data-slot="tabs"
-          data-orientation={orientation}
-          {...props}
-          mix={[tabsStyles, tabs.root(), mix]}
-        >
+      <tabs.Context activeTab={value} defaultActiveTab={defaultValue} onActiveTabChange={onValueChange}>
+        <div data-slot="tabs" data-orientation={orientation} {...props} mix={[tabsStyles, tabs.root(), mix]}>
           {children}
         </div>
       </tabs.Context>
@@ -189,7 +171,7 @@ export function TabsList(handle: Handle<TabsListProps>) {
 
   return () => {
     let { variant = 'default', mix, ...props } = handle.props
-    let orientation = context.orientation
+    let {orientation} = context
     return (
       <div
         data-slot="tabs-list"

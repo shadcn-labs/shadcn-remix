@@ -13,11 +13,7 @@ export function readTheme(): Theme {
 }
 
 export function resolveTheme(theme: Theme): 'light' | 'dark' {
-  return theme === 'system'
-    ? matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light'
-    : theme
+  return theme === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme
 }
 
 /** Applies a theme to `<html>` without transitions flashing, persists it, and notifies listeners. */

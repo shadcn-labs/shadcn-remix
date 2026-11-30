@@ -28,8 +28,7 @@ const base = css({
   boxShadow: 'var(--tw-ring-shadow), var(--tw-shadow)',
   '&:focus-visible': {
     borderColor: 'var(--ring)',
-    '--tw-ring-shadow':
-      '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
+    '--tw-ring-shadow': '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
   },
   '&:disabled': { pointerEvents: 'none', opacity: 0.5 },
   '&[aria-invalid="true"]': {

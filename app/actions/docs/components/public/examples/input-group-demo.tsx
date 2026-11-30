@@ -1,11 +1,6 @@
 import { css } from 'remix/component'
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '#app/ui/dropdown-menu.tsx'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '#app/ui/dropdown-menu.tsx'
 import { ArrowUpIcon, CheckIcon, InfoIcon, PlusIcon, SearchIcon } from '#app/ui/icons.tsx'
 import {
   InputGroup,
@@ -83,11 +78,7 @@ export function InputGroupDemo() {
             <PlusIcon />
           </InputGroupButton>
           <DropdownMenu>
-            <DropdownMenuTrigger
-              data-slot="button"
-              data-size="xs"
-              mix={inputGroupButtonVariants({ variant: 'ghost' })}
-            >
+            <DropdownMenuTrigger data-slot="button" data-size="xs" mix={inputGroupButtonVariants({ variant: 'ghost' })}>
               Auto
             </DropdownMenuTrigger>
             <DropdownMenuContent side="top" align="start" mix={roundedMenu}>

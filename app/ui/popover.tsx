@@ -1,13 +1,4 @@
-import {
-  attrs,
-  createMixin,
-  css,
-  on,
-  ref,
-  type Handle,
-  type Props,
-  type RemixNode,
-} from 'remix/component'
+import { attrs, createMixin, css, on, ref, type Handle, type Props, type RemixNode } from 'remix/component'
 
 export type Side = 'top' | 'right' | 'bottom' | 'left'
 export type Align = 'start' | 'center' | 'end'
@@ -133,18 +124,26 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
     let viewportWidth = document.documentElement.clientWidth
     let viewportHeight = document.documentElement.clientHeight
     let offset = sideOffset + arrowHeight
-    let cross = align === 'center' ? 0 : align === 'end' ? -alignOffset : alignOffset
+    let cross = align === 'center' ? 0 : (align === 'end' ? -alignOffset : alignOffset)
 
     let coordsFor = (side: Side) => {
       if (side === 'top' || side === 'bottom') {
-        let x = align === 'start' ? rect.left : align === 'end' ? rect.right - width : rect.left + (rect.width - width) / 2
+        let x =
+          align === 'start' ? rect.left : (align === 'end' ? rect.right - width : rect.left + (rect.width - width) / 2)
         return { x: x + cross, y: side === 'bottom' ? rect.bottom + offset : rect.top - height - offset }
       }
-      let y = align === 'start' ? rect.top : align === 'end' ? rect.bottom - height : rect.top + (rect.height - height) / 2
+      let y =
+        align === 'start' ? rect.top : (align === 'end' ? rect.bottom - height : rect.top + (rect.height - height) / 2)
       return { x: side === 'right' ? rect.right + offset : rect.left - width - offset, y: y + cross }
     }
     let overflowOf = (side: Side, { x, y }: { x: number; y: number }) =>
-      side === 'bottom' ? y + height - viewportHeight : side === 'top' ? -y : side === 'right' ? x + width - viewportWidth : -x
+      side === 'bottom'
+        ? y + height - viewportHeight
+        : side === 'top'
+          ? -y
+          : side === 'right'
+            ? x + width - viewportWidth
+            : -x
 
     let side = options.side ?? 'bottom'
     let coords = coordsFor(side)
@@ -176,9 +175,10 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
     setAttribute(node, 'data-align', align)
     setStyle(node, `--radix-${name}-trigger-width`, `${rect.width}px`)
     setStyle(node, `--radix-${name}-trigger-height`, `${rect.height}px`)
-    let availableWidth = side === 'left' ? rect.left - offset : side === 'right' ? viewportWidth - rect.right - offset : viewportWidth
+    let availableWidth =
+      side === 'left' ? rect.left - offset : (side === 'right' ? viewportWidth - rect.right - offset : viewportWidth)
     let availableHeight =
-      side === 'top' ? rect.top - offset : side === 'bottom' ? viewportHeight - rect.bottom - offset : viewportHeight
+      side === 'top' ? rect.top - offset : (side === 'bottom' ? viewportHeight - rect.bottom - offset : viewportHeight)
     setStyle(node, `--radix-${name}-content-available-width`, `${Math.max(0, availableWidth)}px`)
     setStyle(node, `--radix-${name}-content-available-height`, `${Math.max(0, availableHeight)}px`)
 
@@ -186,7 +186,7 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
     let originX = alignOrigin
     let originY = alignOrigin
     if (arrow) {
-      let style = arrow.style
+      let {style} = arrow
       style.position = 'absolute'
       for (let edge of ['top', 'right', 'bottom', 'left'] as const) style[edge] = ''
       if (vertical) {
@@ -233,7 +233,7 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
 
   function listen() {
     let onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || layerStack[layerStack.length - 1] !== token) return
+      if (event.key !== 'Escape' || layerStack.at(-1) !== token) return
       if (event.defaultPrevented) return
       event.preventDefault()
       options.onDismiss?.('escape-key')
@@ -285,7 +285,7 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
     stopListening()
     options.onClose?.()
     if (!node || options.exitAnimation === false) return hide()
-    let animationName = getComputedStyle(node).animationName
+    let {animationName} = getComputedStyle(node)
     if (!animationName || animationName === 'none') return hide()
     let host = node
     let onEnd = (event: AnimationEvent) => {
@@ -305,7 +305,7 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
 
   return (nextOptions) => {
     options = nextOptions
-    let key = [options.side, options.align, options.sideOffset, options.alignOffset].join()
+    let key = [options.side, options.align, options.sideOffset, options.alignOffset].join(",")
     handle.queueTask((host) => {
       node = host
       if (options.open) {

@@ -26,7 +26,10 @@ export function llmsTxt(origin: string): string {
 
 ## Get Started
 
-${docsOrder.slice(0, docsOrder.length - siteNav.components.length).map((page) => link(page.title, page.href, SECTION_DESCRIPTIONS[page.href])).join('\n')}
+${docsOrder
+  .slice(0, docsOrder.length - siteNav.components.length)
+  .map((page) => link(page.title, page.href, SECTION_DESCRIPTIONS[page.href]))
+  .join('\n')}
 
 ## Components
 
@@ -42,11 +45,18 @@ ${componentDocs.map((doc) => link(doc.title, routes.docs.components.show.href({ 
 }
 
 export function robotsTxt(origin: string): string {
-  return ['User-agent: *', 'Allow: /', 'Content-Signal: ai-train=yes, search=yes, ai-input=yes', '', `Sitemap: ${origin}${routes.sitemap.href()}`, ''].join('\n')
+  return [
+    'User-agent: *',
+    'Allow: /',
+    'Content-Signal: ai-train=yes, search=yes, ai-input=yes',
+    '',
+    `Sitemap: ${origin}${routes.sitemap.href()}`,
+    '',
+  ].join('\n')
 }
 
 export function sitemapXml(origin: string): string {
-  let entries: Array<{ href: string; priority: number; changefreq: 'weekly' | 'monthly' }> = [
+  let entries: { href: string; priority: number; changefreq: 'weekly' | 'monthly' }[] = [
     { href: routes.home.href(), priority: 1, changefreq: 'monthly' },
     { href: routes.sponsors.href(), priority: 0.5, changefreq: 'monthly' },
     ...docsOrder.map((link) => ({

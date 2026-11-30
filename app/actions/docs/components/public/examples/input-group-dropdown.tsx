@@ -1,18 +1,8 @@
 import { css } from 'remix/component'
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '#app/ui/dropdown-menu.tsx'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '#app/ui/dropdown-menu.tsx'
 import { ChevronDownIcon, MoreHorizontalIcon } from '#app/ui/icons.tsx'
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-  inputGroupButtonVariants,
-} from '#app/ui/input-group.tsx'
+import { InputGroup, InputGroupAddon, InputGroupInput, inputGroupButtonVariants } from '#app/ui/input-group.tsx'
 
 const gridStyles = css({ display: 'grid', width: '100%', maxWidth: '24rem', gap: '1rem' })
 const roundedGroup = css({ '--radius': '1rem' })

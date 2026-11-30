@@ -1,13 +1,6 @@
 import { css } from 'remix/component'
 
-import {
-  CheckIcon,
-  CreditCardIcon,
-  InfoIcon,
-  MailIcon,
-  SearchIcon,
-  StarIcon,
-} from '#app/ui/icons.tsx'
+import { CheckIcon, CreditCardIcon, InfoIcon, MailIcon, SearchIcon, StarIcon } from '#app/ui/icons.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '#app/ui/input-group.tsx'
 
 const gridStyles = css({ display: 'grid', width: '100%', maxWidth: '24rem', gap: '1.5rem' })

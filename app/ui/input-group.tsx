@@ -45,8 +45,7 @@ const inputGroupStyles = css({
   '&:has(>[data-align="block-end"])': { height: 'auto', flexDirection: 'column' },
   '&:has([data-slot="input-group-control"]:focus-visible)': {
     borderColor: 'var(--ring)',
-    '--tw-ring-shadow':
-      '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
+    '--tw-ring-shadow': '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
   },
   '&:has([data-slot][aria-invalid="true"])': {
     borderColor: 'var(--destructive)',

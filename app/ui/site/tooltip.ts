@@ -37,57 +37,55 @@ const arrowStyle = [
  * shadcn `Tooltip` (no delay, side top) for docs chrome: shows `label` above the host on hover and
  * keyboard focus. The surface is a top-layer `[popover]` so it escapes overflow clipping.
  */
-export const tooltip = createMixin<HTMLElement, [label: string, options?: AnchorOptions]>(
-  (handle) => {
-    let label = ''
-    let options: AnchorOptions = {}
-    let surface: HTMLElement | null = null
-    let text: HTMLElement | null = null
-    let cleanup = () => {}
+export const tooltip = createMixin<HTMLElement, [label: string, options?: AnchorOptions]>((handle) => {
+  let label = ''
+  let options: AnchorOptions = {}
+  let surface: HTMLElement | null = null
+  let text: HTMLElement | null = null
+  let cleanup = () => {}
 
-    function show(target: HTMLElement) {
-      if (surface || !label) return
-      surface = document.createElement('div')
-      surface.setAttribute('popover', 'manual')
-      surface.setAttribute('role', 'tooltip')
-      surface.style.cssText = surfaceStyle
-      text = document.createElement('span')
-      text.textContent = label
-      let tip = document.createElement('span')
-      tip.style.cssText = arrowStyle
-      surface.append(text, tip)
-      document.body.append(surface)
-      surface.showPopover()
-      cleanup = anchor(surface, target, { placement: 'top', offset: 6, ...options })
-    }
+  function show(target: HTMLElement) {
+    if (surface || !label) return
+    surface = document.createElement('div')
+    surface.setAttribute('popover', 'manual')
+    surface.setAttribute('role', 'tooltip')
+    surface.style.cssText = surfaceStyle
+    text = document.createElement('span')
+    text.textContent = label
+    let tip = document.createElement('span')
+    tip.style.cssText = arrowStyle
+    surface.append(text, tip)
+    document.body.append(surface)
+    surface.showPopover()
+    cleanup = anchor(surface, target, { placement: 'top', offset: 6, ...options })
+  }
 
-    function hide() {
-      cleanup()
-      cleanup = () => {}
-      surface?.remove()
-      surface = null
-      text = null
-    }
+  function hide() {
+    cleanup()
+    cleanup = () => {}
+    surface?.remove()
+    surface = null
+    text = null
+  }
 
-    handle.signal.addEventListener('abort', hide)
+  handle.signal.addEventListener('abort', hide)
 
-    return (nextLabel, nextOptions = {}) => {
-      label = nextLabel
-      options = nextOptions
-      if (text) text.textContent = label
-      return [
-        on('pointerenter', (event) => {
-          if (event.pointerType !== 'touch') show(event.currentTarget)
-        }),
-        on('pointerleave', hide),
-        on('focus', (event) => {
-          if (event.currentTarget.matches(':focus-visible')) show(event.currentTarget)
-        }),
-        on('blur', hide),
-        on('keydown', (event) => {
-          if (event.key === 'Escape') hide()
-        }),
-      ]
-    }
-  },
-)
+  return (nextLabel, nextOptions = {}) => {
+    label = nextLabel
+    options = nextOptions
+    if (text) text.textContent = label
+    return [
+      on('pointerenter', (event) => {
+        if (event.pointerType !== 'touch') show(event.currentTarget)
+      }),
+      on('pointerleave', hide),
+      on('focus', (event) => {
+        if (event.currentTarget.matches(':focus-visible')) show(event.currentTarget)
+      }),
+      on('blur', hide),
+      on('keydown', (event) => {
+        if (event.key === 'Escape') hide()
+      }),
+    ]
+  }
+})

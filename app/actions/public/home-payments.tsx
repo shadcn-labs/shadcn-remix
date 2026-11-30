@@ -2,15 +2,7 @@ import { clientEntry, css, on, type Handle } from 'remix/component'
 
 import { Badge } from '../../ui/badge.tsx'
 import { Button, buttonVariants } from '../../ui/button.tsx'
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '../../ui/card.tsx'
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../ui/card.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -32,7 +24,12 @@ const methods = [
 ]
 
 const notifications = [
-  { id: 'transactions', label: 'Transaction alerts', description: 'Deposits, withdrawals, and transfers.', enabled: true },
+  {
+    id: 'transactions',
+    label: 'Transaction alerts',
+    description: 'Deposits, withdrawals, and transfers.',
+    enabled: true,
+  },
   { id: 'security', label: 'Security alerts', description: 'Login attempts and account changes.', enabled: true },
   { id: 'goals', label: 'Goal milestones', description: 'Progress toward your savings goals.', enabled: false },
   { id: 'market', label: 'Market updates', description: 'Portfolio summaries and price alerts.', enabled: false },
@@ -95,7 +92,11 @@ export const PaymentMethods = clientEntry(import.meta.url, function PaymentMetho
                 <ItemTitle>{brand}</ItemTitle>
                 <ItemDescription mix={rowDescription}>Ending in {lastFour}</ItemDescription>
               </ItemContent>
-              {lastFour === defaultMethod && <Badge variant="outline" mix={defaultBadge}>Default</Badge>}
+              {lastFour === defaultMethod && (
+                <Badge variant="outline" mix={defaultBadge}>
+                  Default
+                </Badge>
+              )}
             </Item>
           ))}
         </ItemGroup>
@@ -104,65 +105,66 @@ export const PaymentMethods = clientEntry(import.meta.url, function PaymentMetho
   )
 })
 
-export const NotificationSettings = clientEntry(
-  import.meta.url,
-  function NotificationSettings(handle: Handle) {
-    let saved = notifications.map(({ enabled }) => enabled)
-    let draft = saved.slice()
+export const NotificationSettings = clientEntry(import.meta.url, function NotificationSettings(handle: Handle) {
+  let saved = notifications.map(({ enabled }) => enabled)
+  let draft = [...saved]
 
-    return () => {
-      let changed = draft.some((enabled, index) => enabled !== saved[index])
-      let activeCount = saved.reduce((count, enabled) => count + Number(enabled), 0)
+  return () => {
+    let changed = draft.some((enabled, index) => enabled !== saved[index])
+    let activeCount = saved.reduce((count, enabled) => count + Number(enabled), 0)
 
-      return (
-        <Card mix={showcaseCard}>
-          <CardHeader mix={showcaseCardHeader}>
-            <CardTitle>Notifications</CardTitle>
-            <CardDescription>Choose which email and push alerts you receive.</CardDescription>
-          </CardHeader>
-          <CardContent mix={showcaseCardContent}>
-            <FieldGroup role="group" aria-label="Notification preferences" mix={notificationList}>
-              {notifications.map(({ id, label, description }, index) => {
-                let switchId = `${handle.id}-${id}`
-                let descriptionId = `${switchId}-description`
+    return (
+      <Card mix={showcaseCard}>
+        <CardHeader mix={showcaseCardHeader}>
+          <CardTitle>Notifications</CardTitle>
+          <CardDescription>Choose which email and push alerts you receive.</CardDescription>
+        </CardHeader>
+        <CardContent mix={showcaseCardContent}>
+          <FieldGroup role="group" aria-label="Notification preferences" mix={notificationList}>
+            {notifications.map(({ id, label, description }, index) => {
+              let switchId = `${handle.id}-${id}`
+              let descriptionId = `${switchId}-description`
 
-                return (
-                  <Field key={id} orientation="horizontal" mix={notificationRow}>
-                    <FieldContent mix={rowCopy}>
-                      <FieldLabel htmlFor={switchId} mix={notificationLabel}>{label}</FieldLabel>
-                      <FieldDescription id={descriptionId} mix={rowDescription}>{description}</FieldDescription>
-                    </FieldContent>
-                    <Switch
-                      id={switchId}
-                      aria-describedby={descriptionId}
-                      checked={draft[index]}
-                      onCheckedChange={(enabled) => {
-                        draft[index] = enabled
-                        handle.update()
-                      }}
-                    />
-                  </Field>
-                )
-              })}
-            </FieldGroup>
-          </CardContent>
-          <CardFooter mix={[showcaseCardFooter, notificationFooter]}>
-            <p role="status" mix={notificationStatus}>
-              {changed ? 'Unsaved changes' : `${activeCount} of ${notifications.length} alerts enabled`}
-            </p>
-            <Button
-              size="sm"
-              disabled={!changed}
-              mix={on('click', () => {
-                saved = draft.slice()
-                handle.update()
-              })}
-            >
-              Save preferences
-            </Button>
-          </CardFooter>
-        </Card>
-      )
-    }
-  },
-)
+              return (
+                <Field key={id} orientation="horizontal" mix={notificationRow}>
+                  <FieldContent mix={rowCopy}>
+                    <FieldLabel htmlFor={switchId} mix={notificationLabel}>
+                      {label}
+                    </FieldLabel>
+                    <FieldDescription id={descriptionId} mix={rowDescription}>
+                      {description}
+                    </FieldDescription>
+                  </FieldContent>
+                  <Switch
+                    id={switchId}
+                    aria-describedby={descriptionId}
+                    checked={draft[index]}
+                    onCheckedChange={(enabled) => {
+                      draft[index] = enabled
+                      handle.update()
+                    }}
+                  />
+                </Field>
+              )
+            })}
+          </FieldGroup>
+        </CardContent>
+        <CardFooter mix={[showcaseCardFooter, notificationFooter]}>
+          <p role="status" mix={notificationStatus}>
+            {changed ? 'Unsaved changes' : `${activeCount} of ${notifications.length} alerts enabled`}
+          </p>
+          <Button
+            size="sm"
+            disabled={!changed}
+            mix={on('click', () => {
+              saved = [...draft]
+              handle.update()
+            })}
+          >
+            Save preferences
+          </Button>
+        </CardFooter>
+      </Card>
+    )
+  }
+})

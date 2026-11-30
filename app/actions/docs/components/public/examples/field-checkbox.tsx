@@ -54,12 +54,10 @@ export function FieldCheckbox() {
         <Field orientation="horizontal">
           <Checkbox id="finder-pref-9k2-sync-folders-nep" defaultChecked />
           <FieldContent>
-            <FieldLabel htmlFor="finder-pref-9k2-sync-folders-nep">
-              Sync Desktop & Documents folders
-            </FieldLabel>
+            <FieldLabel htmlFor="finder-pref-9k2-sync-folders-nep">Sync Desktop & Documents folders</FieldLabel>
             <FieldDescription>
-              Your Desktop & Documents folders are being synced with iCloud Drive. You can access
-              them from other devices.
+              Your Desktop & Documents folders are being synced with iCloud Drive. You can access them from other
+              devices.
             </FieldDescription>
           </FieldContent>
         </Field>

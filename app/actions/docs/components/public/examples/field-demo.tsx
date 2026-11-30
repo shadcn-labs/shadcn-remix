@@ -12,13 +12,7 @@ import {
   FieldSet,
 } from '#app/ui/field.tsx'
 import { Input } from '#app/ui/input.tsx'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '#app/ui/select.tsx'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#app/ui/select.tsx'
 import { Textarea } from '#app/ui/textarea.tsx'
 
 const wrapperStyles = css({ width: '100%', maxWidth: '28rem' })

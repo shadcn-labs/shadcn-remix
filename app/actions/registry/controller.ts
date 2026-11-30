@@ -1,4 +1,5 @@
 import * as fs from 'node:fs/promises'
+
 import { createController } from 'remix/router'
 
 import { routes } from '../../routes.ts'
@@ -56,24 +57,19 @@ export default createController(routes.registry, {
         $schema: 'https://ui.shadcn.com/schema/registry.json',
         name: REGISTRY_NAME,
         homepage: new URL(routes.home.href(), context.url).href,
-        items: [
-          ...Object.values(SUPPORT_ITEMS),
-          ...componentDocs.map((doc) => componentItem(doc, context.url)),
-        ],
+        items: [...Object.values(SUPPORT_ITEMS), ...componentDocs.map((doc) => componentItem(doc, context.url))],
       })
     },
     async item(context) {
       let { name } = context.params
       let doc = findComponentDoc(name)
-      let item = Object.hasOwn(SUPPORT_ITEMS, name)
-        ? SUPPORT_ITEMS[name]
-        : doc && componentItem(doc, context.url)
+      let item = Object.hasOwn(SUPPORT_ITEMS, name) ? SUPPORT_ITEMS[name] : doc && componentItem(doc, context.url)
       if (!item) return Response.json({ error: `Unknown registry item: ${name}` }, { status: 404 })
 
       let files = await Promise.all(
         item.files.map(async (file) => ({
           ...file,
-          content: await fs.readFile(new URL(file.path.replace(/^app\/ui\//, ''), uiDir), 'utf8'),
+          content: await fs.readFile(new URL(file.path.replace(/^app\/ui\//, ''), uiDir), 'utf-8'),
         })),
       )
 

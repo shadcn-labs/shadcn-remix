@@ -51,7 +51,8 @@ export function ComponentPage(handle: Handle<ComponentPageProps>) {
   return () => {
     let { doc, body, toc, markdown, neighbours } = handle.props
     let primitive = doc.remixUiPrimitive
-    let primitiveDocs = primitive && `https://github.com/remix-run/remix/blob/main/packages/ui/src/${primitive}/README.md`
+    let primitiveDocs =
+      primitive && `https://github.com/remix-run/remix/blob/main/packages/ui/src/${primitive}/README.md`
 
     return (
       <Document title={doc.title} description={doc.description}>
@@ -59,10 +60,14 @@ export function ComponentPage(handle: Handle<ComponentPageProps>) {
           {...handle.props}
           title={doc.title}
           description={doc.description}
-          links={primitiveDocs ? [
-            { title: 'Docs', href: primitiveDocs },
-            { title: 'API Reference', href: `${primitiveDocs}#remix-runui${primitive}` },
-          ] : undefined}
+          links={
+            primitiveDocs
+              ? [
+                  { title: 'Docs', href: primitiveDocs },
+                  { title: 'API Reference', href: `${primitiveDocs}#remix-runui${primitive}` },
+                ]
+              : undefined
+          }
           toc={toc}
           markdown={markdown}
           sourcePath={componentPage(doc).path}
@@ -80,7 +85,9 @@ export function componentsIndexMarkdown(): string {
   return [
     '# Components',
     '',
-    ...componentDocs.map((doc) => `- [${doc.title}](${routes.docs.components.show.href({ slug: doc.slug })}): ${doc.description}`),
+    ...componentDocs.map(
+      (doc) => `- [${doc.title}](${routes.docs.components.show.href({ slug: doc.slug })}): ${doc.description}`,
+    ),
   ].join('\n')
 }
 

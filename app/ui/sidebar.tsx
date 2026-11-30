@@ -15,13 +15,7 @@ import { Input, type InputProps } from './input.tsx'
 import { Separator, type SeparatorProps } from './separator.tsx'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from './sheet.tsx'
 import { Skeleton } from './skeleton.tsx'
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-  type TooltipContentProps,
-} from './tooltip.tsx'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, type TooltipContentProps } from './tooltip.tsx'
 
 const SIDEBAR_COOKIE_NAME = 'sidebar_state'
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
@@ -310,14 +304,7 @@ export function Sidebar(handle: Handle<SidebarProps>) {
   let sidebar = getSidebar(handle)
 
   return () => {
-    let {
-      side = 'left',
-      variant = 'sidebar',
-      collapsible = 'offcanvas',
-      mix,
-      children,
-      ...props
-    } = handle.props
+    let { side = 'left', variant = 'sidebar', collapsible = 'offcanvas', mix, children, ...props } = handle.props
 
     if (collapsible === 'none') {
       return (
@@ -349,7 +336,7 @@ export function Sidebar(handle: Handle<SidebarProps>) {
       )
     }
 
-    let state = sidebar.state
+    let {state} = sidebar
     let insetLike = variant === 'floating' || variant === 'inset'
 
     return (
@@ -366,12 +353,7 @@ export function Sidebar(handle: Handle<SidebarProps>) {
         <div
           data-slot="sidebar-container"
           {...props}
-          mix={[
-            containerBase,
-            containerSides[side],
-            insetLike ? containerInset : containerPlain,
-            mix,
-          ]}
+          mix={[containerBase, containerSides[side], insetLike ? containerInset : containerPlain, mix]}
         >
           <div data-sidebar="sidebar" data-slot="sidebar-inner" mix={innerStyles}>
             {children}
@@ -498,14 +480,7 @@ const sidebarInputStyles = css({
 export function SidebarInput(handle: Handle<InputProps>) {
   return () => {
     let { mix, ...props } = handle.props
-    return (
-      <Input
-        data-slot="sidebar-input"
-        data-sidebar="input"
-        {...props}
-        mix={[sidebarInputStyles, mix]}
-      />
-    )
+    return <Input data-slot="sidebar-input" data-sidebar="input" {...props} mix={[sidebarInputStyles, mix]} />
   }
 }
 
@@ -519,28 +494,14 @@ const headerFooterStyles = css({
 export function SidebarHeader(handle: Handle<Props<'div'>>) {
   return () => {
     let { mix, ...props } = handle.props
-    return (
-      <div
-        data-slot="sidebar-header"
-        data-sidebar="header"
-        {...props}
-        mix={[headerFooterStyles, mix]}
-      />
-    )
+    return <div data-slot="sidebar-header" data-sidebar="header" {...props} mix={[headerFooterStyles, mix]} />
   }
 }
 
 export function SidebarFooter(handle: Handle<Props<'div'>>) {
   return () => {
     let { mix, ...props } = handle.props
-    return (
-      <div
-        data-slot="sidebar-footer"
-        data-sidebar="footer"
-        {...props}
-        mix={[headerFooterStyles, mix]}
-      />
-    )
+    return <div data-slot="sidebar-footer" data-sidebar="footer" {...props} mix={[headerFooterStyles, mix]} />
   }
 }
 
@@ -578,14 +539,7 @@ const contentStyles = css({
 export function SidebarContent(handle: Handle<Props<'div'>>) {
   return () => {
     let { mix, ...props } = handle.props
-    return (
-      <div
-        data-slot="sidebar-content"
-        data-sidebar="content"
-        {...props}
-        mix={[contentStyles, mix]}
-      />
-    )
+    return <div data-slot="sidebar-content" data-sidebar="content" {...props} mix={[contentStyles, mix]} />
   }
 }
 
@@ -601,9 +555,7 @@ const groupStyles = css({
 export function SidebarGroup(handle: Handle<Props<'div'>>) {
   return () => {
     let { mix, ...props } = handle.props
-    return (
-      <div data-slot="sidebar-group" data-sidebar="group" {...props} mix={[groupStyles, mix]} />
-    )
+    return <div data-slot="sidebar-group" data-sidebar="group" {...props} mix={[groupStyles, mix]} />
   }
 }
 
@@ -634,14 +586,7 @@ export function sidebarGroupLabelVariants() {
 export function SidebarGroupLabel(handle: Handle<Props<'div'>>) {
   return () => {
     let { mix, ...props } = handle.props
-    return (
-      <div
-        data-slot="sidebar-group-label"
-        data-sidebar="group-label"
-        {...props}
-        mix={[groupLabelStyles, mix]}
-      />
-    )
+    return <div data-slot="sidebar-group-label" data-sidebar="group-label" {...props} mix={[groupLabelStyles, mix]} />
   }
 }
 
@@ -685,12 +630,7 @@ export function SidebarGroupAction(handle: Handle<Props<'button'>>) {
   return () => {
     let { mix, ...props } = handle.props
     return (
-      <button
-        data-slot="sidebar-group-action"
-        data-sidebar="group-action"
-        {...props}
-        mix={[groupActionStyles, mix]}
-      />
+      <button data-slot="sidebar-group-action" data-sidebar="group-action" {...props} mix={[groupActionStyles, mix]} />
     )
   }
 }
@@ -705,12 +645,7 @@ export function SidebarGroupContent(handle: Handle<Props<'div'>>) {
   return () => {
     let { mix, ...props } = handle.props
     return (
-      <div
-        data-slot="sidebar-group-content"
-        data-sidebar="group-content"
-        {...props}
-        mix={[groupContentStyles, mix]}
-      />
+      <div data-slot="sidebar-group-content" data-sidebar="group-content" {...props} mix={[groupContentStyles, mix]} />
     )
   }
 }
@@ -735,14 +670,7 @@ const menuItemStyles = css({ position: 'relative' })
 export function SidebarMenuItem(handle: Handle<Props<'li'>>) {
   return () => {
     let { mix, ...props } = handle.props
-    return (
-      <li
-        data-slot="sidebar-menu-item"
-        data-sidebar="menu-item"
-        {...props}
-        mix={[menuItemStyles, mix]}
-      />
-    )
+    return <li data-slot="sidebar-menu-item" data-sidebar="menu-item" {...props} mix={[menuItemStyles, mix]} />
   }
 }
 
@@ -851,9 +779,7 @@ export function sidebarMenuButtonVariants({
   ]
 }
 
-export interface SidebarMenuButtonProps
-  extends Omit<Props<'button'>, 'href' | 'mix'>,
-    SidebarMenuButtonVariantOptions {
+export interface SidebarMenuButtonProps extends Omit<Props<'button'>, 'href' | 'mix'>, SidebarMenuButtonVariantOptions {
   mix?: MixValue<HTMLElement>
   /** Renders an `<a>` instead of a `<button>` (shadcn's `asChild` with a link). */
   href?: string
@@ -888,11 +814,11 @@ export function SidebarMenuButton(handle: Handle<SidebarMenuButtonProps>) {
     }
     let button = tooltip ? (
       <TooltipTrigger {...slots} href={href} target={target} rel={rel} {...props} mix={styles} />
-    ) : href !== undefined ? (
+    ) : (href !== undefined ? (
       <a {...slots} href={href} target={target} rel={rel} {...(props as Omit<Props<'a'>, 'role'>)} mix={styles} />
     ) : (
       <button {...slots} {...props} mix={styles} />
-    )
+    ))
 
     if (!tooltip) return button
 
@@ -930,17 +856,14 @@ const menuActionShowOnHover = css({
     color: 'var(--sidebar-accent-foreground)',
   },
   '@media (min-width: 48rem)': { opacity: 0 },
-  '[data-slot="sidebar-menu-item"]:focus-within &, [data-slot="sidebar-menu-item"]:hover &, &[data-state="open"]':
-    { opacity: 1 },
+  '[data-slot="sidebar-menu-item"]:focus-within &, [data-slot="sidebar-menu-item"]:hover &, &[data-state="open"]': {
+    opacity: 1,
+  },
 })
 
 /** shadcn's `<SidebarMenuAction asChild>`: put this mix on your own element. */
 export function sidebarMenuActionVariants({ showOnHover = false }: { showOnHover?: boolean } = {}) {
-  return [
-    attrs({ 'data-sidebar': 'menu-action' }),
-    menuActionStyles,
-    showOnHover ? menuActionShowOnHover : undefined,
-  ]
+  return [attrs({ 'data-sidebar': 'menu-action' }), menuActionStyles, showOnHover ? menuActionShowOnHover : undefined]
 }
 
 export function SidebarMenuAction(handle: Handle<SidebarMenuActionProps>) {
@@ -986,14 +909,7 @@ const menuBadgeStyles = css({
 export function SidebarMenuBadge(handle: Handle<Props<'div'>>) {
   return () => {
     let { mix, ...props } = handle.props
-    return (
-      <div
-        data-slot="sidebar-menu-badge"
-        data-sidebar="menu-badge"
-        {...props}
-        mix={[menuBadgeStyles, mix]}
-      />
-    )
+    return <div data-slot="sidebar-menu-badge" data-sidebar="menu-badge" {...props} mix={[menuBadgeStyles, mix]} />
   }
 }
 
@@ -1029,18 +945,9 @@ export function SidebarMenuSkeleton(handle: Handle<SidebarMenuSkeletonProps>) {
   return () => {
     let { showIcon = false, mix, ...props } = handle.props
     return (
-      <div
-        data-slot="sidebar-menu-skeleton"
-        data-sidebar="menu-skeleton"
-        {...props}
-        mix={[menuSkeletonStyles, mix]}
-      >
+      <div data-slot="sidebar-menu-skeleton" data-sidebar="menu-skeleton" {...props} mix={[menuSkeletonStyles, mix]}>
         {showIcon && <Skeleton data-sidebar="menu-skeleton-icon" mix={skeletonIconStyles} />}
-        <Skeleton
-          data-sidebar="menu-skeleton-text"
-          style={{ '--skeleton-width': width }}
-          mix={skeletonTextStyles}
-        />
+        <Skeleton data-sidebar="menu-skeleton-text" style={{ '--skeleton-width': width }} mix={skeletonTextStyles} />
       </div>
     )
   }
@@ -1063,28 +970,14 @@ const menuSubStyles = css({
 export function SidebarMenuSub(handle: Handle<Props<'ul'>>) {
   return () => {
     let { mix, ...props } = handle.props
-    return (
-      <ul
-        data-slot="sidebar-menu-sub"
-        data-sidebar="menu-sub"
-        {...props}
-        mix={[menuSubStyles, mix]}
-      />
-    )
+    return <ul data-slot="sidebar-menu-sub" data-sidebar="menu-sub" {...props} mix={[menuSubStyles, mix]} />
   }
 }
 
 export function SidebarMenuSubItem(handle: Handle<Props<'li'>>) {
   return () => {
     let { mix, ...props } = handle.props
-    return (
-      <li
-        data-slot="sidebar-menu-sub-item"
-        data-sidebar="menu-sub-item"
-        {...props}
-        mix={[menuItemStyles, mix]}
-      />
-    )
+    return <li data-slot="sidebar-menu-sub-item" data-sidebar="menu-sub-item" {...props} mix={[menuItemStyles, mix]} />
   }
 }
 

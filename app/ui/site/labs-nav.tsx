@@ -79,7 +79,11 @@ function LatestCardContent(handle: Handle<{ item: LabsNavLink; mobile?: boolean 
 
 const mobileTriggerStyles = css({
   '&:hover, &:focus-visible, &[data-state="open"], .dark &:hover': { backgroundColor: 'transparent' },
-  '& svg': { transitionProperty: 'transform', transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)', transitionDuration: '200ms' },
+  '& svg': {
+    transitionProperty: 'transform',
+    transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
+    transitionDuration: '200ms',
+  },
   '&[aria-expanded="true"] svg': { rotate: '180deg' },
 })
 

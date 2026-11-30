@@ -34,9 +34,7 @@ export function SheetSide() {
           <SheetContent side={side}>
             <SheetHeader>
               <SheetTitle>Edit profile</SheetTitle>
-              <SheetDescription>
-                Make changes to your profile here. Click save when you&apos;re done.
-              </SheetDescription>
+              <SheetDescription>Make changes to your profile here. Click save when you&apos;re done.</SheetDescription>
             </SheetHeader>
             <div mix={css({ display: 'grid', gap: '1rem', paddingBlock: '1rem' })}>
               <div mix={row}>

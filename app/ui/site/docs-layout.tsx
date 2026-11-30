@@ -336,7 +336,13 @@ export function DocsLayout(handle: Handle<DocsLayoutProps>) {
                         {links?.length ? (
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', paddingTop: '1rem' }}>
                             {links.map(({ href, title }) => (
-                              <a key={href} href={href} target="_blank" rel="noopener noreferrer" mix={badgeVariants({ variant: 'secondary' })}>
+                              <a
+                                key={href}
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                mix={badgeVariants({ variant: 'secondary' })}
+                              >
                                 {title} <ArrowUpRightIcon />
                               </a>
                             ))}
@@ -350,7 +356,10 @@ export function DocsLayout(handle: Handle<DocsLayoutProps>) {
                         <a
                           href={previous.href}
                           data-sound="click"
-                          mix={[buttonVariants({ variant: 'secondary', size: 'sm' }), css({ '--tw-shadow': '0 0 #0000' })]}
+                          mix={[
+                            buttonVariants({ variant: 'secondary', size: 'sm' }),
+                            css({ '--tw-shadow': '0 0 #0000' }),
+                          ]}
                         >
                           <ArrowLeftIcon />
                           {previous.title}
@@ -360,7 +369,10 @@ export function DocsLayout(handle: Handle<DocsLayoutProps>) {
                         <a
                           href={next.href}
                           data-sound="click"
-                          mix={[buttonVariants({ variant: 'secondary', size: 'sm' }), css({ marginLeft: 'auto', '--tw-shadow': '0 0 #0000' })]}
+                          mix={[
+                            buttonVariants({ variant: 'secondary', size: 'sm' }),
+                            css({ marginLeft: 'auto', '--tw-shadow': '0 0 #0000' }),
+                          ]}
                         >
                           {next.title}
                           <ArrowRightIcon />
@@ -371,12 +383,19 @@ export function DocsLayout(handle: Handle<DocsLayoutProps>) {
                   <div mix={tocColumnStyles}>
                     <div style={{ height: 'var(--top-spacing)', flexShrink: 0 }} />
                     {toc.length ? (
-                      <div mix={[noScrollbar, css({ overflowY: 'auto', marginInline: '2rem', borderBottomWidth: '1px' })]}>
+                      <div
+                        mix={[noScrollbar, css({ overflowY: 'auto', marginInline: '2rem', borderBottomWidth: '1px' })]}
+                      >
                         <DocsToc toc={toc} />
                       </div>
                     ) : null}
                     <div style={{ marginInline: '2rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                      <a href={`${LINK.GITHUB_EDIT}/apps/web/${sourcePath}`} target="_blank" rel="noopener noreferrer" mix={tocFooterLink}>
+                      <a
+                        href={`${LINK.GITHUB_EDIT}/apps/web/${sourcePath}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        mix={tocFooterLink}
+                      >
                         <SquarePenIcon />
                         Edit this page
                       </a>

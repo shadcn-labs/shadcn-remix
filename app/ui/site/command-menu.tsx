@@ -191,7 +191,7 @@ export const CommandMenu = clientEntry(import.meta.url, function CommandMenu(han
     document.addEventListener(
       'keydown',
       (event) => {
-        let target = event.target
+        let {target} = event
         let typing =
           target instanceof HTMLElement &&
           (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
@@ -247,9 +247,14 @@ export const CommandMenu = clientEntry(import.meta.url, function CommandMenu(han
                     event.preventDefault()
                     let step = event.key === 'ArrowDown' ? 1 : -1
                     selected = (selected + step + flat.length) % Math.max(flat.length, 1)
-                    void handle.update().then(() =>
-                      input?.closest('[role="dialog"]')?.querySelector('[data-selected="true"]')?.scrollIntoView({ block: 'nearest' }),
-                    )
+                    void handle
+                      .update()
+                      .then(() =>
+                        input
+                          ?.closest('[role="dialog"]')
+                          ?.querySelector('[data-selected="true"]')
+                          ?.scrollIntoView({ block: 'nearest' }),
+                      )
                   } else if (event.key === 'Enter' && flat[selected]) {
                     event.preventDefault()
                     go(flat[selected]!.href)

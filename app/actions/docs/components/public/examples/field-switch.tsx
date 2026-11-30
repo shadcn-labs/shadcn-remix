@@ -12,8 +12,8 @@ export function FieldSwitch() {
         <FieldContent>
           <FieldLabel htmlFor="2fa">Multi-factor authentication</FieldLabel>
           <FieldDescription>
-            Enable multi-factor authentication. If you do not have a two-factor device, you can use
-            a one-time code sent to your email.
+            Enable multi-factor authentication. If you do not have a two-factor device, you can use a one-time code sent
+            to your email.
           </FieldDescription>
         </FieldContent>
         <Switch id="2fa" />

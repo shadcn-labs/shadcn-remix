@@ -25,12 +25,6 @@ const preventDoubleClickSelection = on<HTMLLabelElement, 'mousedown'>('mousedown
 export function Label(handle: Handle<Props<'label'>>) {
   return () => {
     let { mix, ...props } = handle.props
-    return (
-      <label
-        data-slot="label"
-        {...props}
-        mix={[labelStyles, preventDoubleClickSelection, mix]}
-      />
-    )
+    return <label data-slot="label" {...props} mix={[labelStyles, preventDoubleClickSelection, mix]} />
   }
 }

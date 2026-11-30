@@ -1,12 +1,6 @@
 import { css } from 'remix/component'
 
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyTitle,
-} from '#app/ui/empty.tsx'
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from '#app/ui/empty.tsx'
 import { SearchIcon } from '#app/ui/icons.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '#app/ui/input-group.tsx'
 import { Kbd } from '#app/ui/kbd.tsx'

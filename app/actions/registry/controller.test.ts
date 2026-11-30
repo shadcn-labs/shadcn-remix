@@ -1,4 +1,5 @@
 import * as fs from 'node:fs/promises'
+
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
@@ -20,9 +21,11 @@ describe('registry controller', () => {
     assert.equal(status, 200)
     let names = body.items.map((item: { name: string }) => item.name)
     assert.deepEqual(names, ['globals', 'icons', ...componentDocs.map((doc) => doc.slug)])
-    assert.ok(body.items.every((item: { files: Array<{ content?: string }> }) =>
-      item.files.every((file) => file.content === undefined),
-    ))
+    assert.ok(
+      body.items.every((item: { files: { content?: string }[] }) =>
+        item.files.every((file) => file.content === undefined),
+      ),
+    )
   })
 
   it('serves a component with its source, target path, and absolute registry dependencies', async () => {
@@ -30,7 +33,7 @@ describe('registry controller', () => {
 
     assert.equal(status, 200)
     assert.equal(body.files[0].target, 'app/ui/button.tsx')
-    assert.equal(body.files[0].content, await fs.readFile('app/ui/button.tsx', 'utf8'))
+    assert.equal(body.files[0].content, await fs.readFile('app/ui/button.tsx', 'utf-8'))
     assert.ok(body.registryDependencies.includes(`${origin}/r/globals.json`))
   })
 

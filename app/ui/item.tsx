@@ -39,16 +39,14 @@ const itemBase = css({
   borderColor: 'transparent',
   fontSize: '0.875rem',
   lineHeight: 'calc(1.25 / 0.875)',
-  transitionProperty:
-    'color, background-color, border-color, outline-color, text-decoration-color, fill, stroke',
+  transitionProperty: 'color, background-color, border-color, outline-color, text-decoration-color, fill, stroke',
   transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
   transitionDuration: '100ms',
   outlineStyle: 'none',
   boxShadow: 'var(--tw-ring-shadow), var(--tw-shadow)',
   '&:focus-visible': {
     borderColor: 'var(--ring)',
-    '--tw-ring-shadow':
-      '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
+    '--tw-ring-shadow': '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
   },
 })
 
@@ -158,14 +156,7 @@ export function ItemGroup(handle: Handle<Props<'div'>>) {
 export function ItemSeparator(handle: Handle<SeparatorProps>) {
   return () => {
     let { mix, ...props } = handle.props
-    return (
-      <Separator
-        data-slot="item-separator"
-        orientation="horizontal"
-        {...props}
-        mix={[separatorStyles, mix]}
-      />
-    )
+    return <Separator data-slot="item-separator" orientation="horizontal" {...props} mix={[separatorStyles, mix]} />
   }
 }
 
@@ -207,14 +198,7 @@ export function itemMediaVariants({ variant = 'default' }: { variant?: ItemMedia
 export function ItemMedia(handle: Handle<ItemMediaProps>) {
   return () => {
     let { variant = 'default', mix, ...props } = handle.props
-    return (
-      <div
-        data-slot="item-media"
-        data-variant={variant}
-        {...props}
-        mix={[itemMediaVariants({ variant }), mix]}
-      />
-    )
+    return <div data-slot="item-media" data-variant={variant} {...props} mix={[itemMediaVariants({ variant }), mix]} />
   }
 }
 

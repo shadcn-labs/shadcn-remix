@@ -1,4 +1,5 @@
 import * as fs from 'node:fs/promises'
+
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
@@ -27,7 +28,7 @@ describe('docs markdown mirrors', () => {
 
   it('inline example sources, the install command, and the API tables', async () => {
     let { text } = await getText(routes.docsMarkdown.href({ path: 'components/button' }))
-    let example = await fs.readFile('app/actions/docs/components/public/examples/button-size.tsx', 'utf8')
+    let example = await fs.readFile('app/actions/docs/components/public/examples/button-size.tsx', 'utf-8')
 
     assert.ok(text.includes(`\`\`\`tsx\n${example.trimEnd()}\n\`\`\``))
     assert.ok(text.includes(`npx shadcn@latest add ${origin}/r/button.json`))

@@ -106,14 +106,7 @@ export function emptyMediaVariants({ variant = 'default' }: { variant?: EmptyMed
 export function EmptyMedia(handle: Handle<EmptyMediaProps>) {
   return () => {
     let { variant = 'default', mix, ...props } = handle.props
-    return (
-      <div
-        data-slot="empty-icon"
-        data-variant={variant}
-        {...props}
-        mix={[emptyMediaVariants({ variant }), mix]}
-      />
-    )
+    return <div data-slot="empty-icon" data-variant={variant} {...props} mix={[emptyMediaVariants({ variant }), mix]} />
   }
 }
 

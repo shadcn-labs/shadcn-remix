@@ -146,7 +146,9 @@ export const ComponentSampler = clientEntry(import.meta.url, function ComponentS
         </div>
 
         <div mix={[row, wrap]}>
-          <span role="status"><Badge>{saved === draft ? 'Saved' : 'Draft'}</Badge></span>
+          <span role="status">
+            <Badge>{saved === draft ? 'Saved' : 'Draft'}</Badge>
+          </span>
           <Badge variant="secondary">Demo</Badge>
           <div mix={[row, controls]}>
             <RadioGroup
@@ -175,9 +177,7 @@ export const ComponentSampler = clientEntry(import.meta.url, function ComponentS
 
         <div mix={[row, footerRow]}>
           <Dialog>
-            <DialogTrigger mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
-              Dialog
-            </DialogTrigger>
+            <DialogTrigger mix={buttonVariants({ variant: 'outline', size: 'sm' })}>Dialog</DialogTrigger>
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>Message preview</DialogTitle>
@@ -198,7 +198,9 @@ export const ComponentSampler = clientEntry(import.meta.url, function ComponentS
           <DropdownMenu>
             <DropdownMenuTrigger mix={[buttonVariants({ variant: 'outline', size: 'sm' }), actionButton]}>
               Quick actions
-              <span mix={actionIcon}><ChevronUpIcon /></span>
+              <span mix={actionIcon}>
+                <ChevronUpIcon />
+              </span>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" side="top">
               <DropdownMenuLabel>Draft actions</DropdownMenuLabel>
@@ -211,10 +213,7 @@ export const ComponentSampler = clientEntry(import.meta.url, function ComponentS
               >
                 Restore saved draft
               </DropdownMenuItem>
-              <DropdownMenuItem
-                disabled={!draft.message}
-                onSelect={() => setDraft({ ...draft, message: '' })}
-              >
+              <DropdownMenuItem disabled={!draft.message} onSelect={() => setDraft({ ...draft, message: '' })}>
                 Clear message
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -272,7 +271,9 @@ export function ShowcaseNavigation() {
     <Card mix={showcaseCard}>
       <CardContent mix={[showcaseCardContent, fields]}>
         <div mix={row}>
-          <Avatar aria-hidden="true"><AvatarFallback>SR</AvatarFallback></Avatar>
+          <Avatar aria-hidden="true">
+            <AvatarFallback>SR</AvatarFallback>
+          </Avatar>
           <div>
             <CardTitle>Shadcn Remix</CardTitle>
             <CardDescription>Documentation</CardDescription>
@@ -322,7 +323,9 @@ export function SavingsTargets() {
   return () => (
     <Card mix={showcaseCard}>
       <CardHeader mix={showcaseCardHeader}>
-        <CardTitle><h3>Savings Targets</h3></CardTitle>
+        <CardTitle>
+          <h3>Savings Targets</h3>
+        </CardTitle>
         <CardDescription>Track progress on your active savings goals.</CardDescription>
       </CardHeader>
       <CardContent mix={showcaseCardContent}>

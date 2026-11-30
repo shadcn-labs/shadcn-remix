@@ -62,10 +62,15 @@ const TIERS: Tier[] = [
   },
 ]
 
-const description =
-  'Support shadcn-remix — shadcn/ui for Remix 3. Sponsor tiers, stargazers, and how to contribute.'
+const description = 'Support shadcn-remix — shadcn/ui for Remix 3. Sponsor tiers, stargazers, and how to contribute.'
 
-const shell = css({ position: 'relative', display: 'flex', minHeight: '100svh', flexDirection: 'column', backgroundColor: 'var(--background)' })
+const shell = css({
+  position: 'relative',
+  display: 'flex',
+  minHeight: '100svh',
+  flexDirection: 'column',
+  backgroundColor: 'var(--background)',
+})
 const narrow = css({ maxWidth: '42rem', display: 'flex', flexDirection: 'column' })
 
 const hero = css({
@@ -91,7 +96,12 @@ const title = css({
 })
 
 const lead = css({ fontSize: '1rem', lineHeight: 1.5, color: 'var(--muted-foreground)', textWrap: 'balance' })
-const note = css({ fontSize: '0.875rem', lineHeight: 'calc(1.25 / 0.875)', color: 'var(--muted-foreground)', textWrap: 'balance' })
+const note = css({
+  fontSize: '0.875rem',
+  lineHeight: 'calc(1.25 / 0.875)',
+  color: 'var(--muted-foreground)',
+  textWrap: 'balance',
+})
 const smallIcon = css({ '& svg:last-child': { width: '0.875rem', height: '0.875rem', opacity: 0.6 } })
 
 const tierStyles = css({
@@ -121,10 +131,17 @@ const rivet = css({
   translate: '0 -50%',
   borderRadius: '9999px',
   border: '1px solid rgba(0,0,0,0.15)',
-  boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.3), inset 0 -1px 1px rgba(255,255,255,0.2), 0 1px 1px rgba(255,255,255,0.15)',
+  boxShadow:
+    'inset 0 1px 2px rgba(0,0,0,0.3), inset 0 -1px 1px rgba(255,255,255,0.2), 0 1px 1px rgba(255,255,255,0.15)',
 })
 
-const plaqueTitle = css({ fontSize: '0.75rem', lineHeight: 'calc(1 / 0.75)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.2em' })
+const plaqueTitle = css({
+  fontSize: '0.75rem',
+  lineHeight: 'calc(1 / 0.75)',
+  fontWeight: 800,
+  textTransform: 'uppercase',
+  letterSpacing: '0.2em',
+})
 
 const slotGrid = css({
   display: 'grid',
@@ -146,8 +163,18 @@ const slot = css({
   '&:hover': { scale: '1.02' },
 })
 const filledSlot = css({ padding: '1.5rem' })
-const emptySlot = css({ padding: '2rem', borderStyle: 'dashed', '& svg': { width: '1.25rem', height: '1.25rem', opacity: 0.5 } })
-const sponsorLogo = css({ height: '2rem', width: 'auto', opacity: 0.6, transition: 'opacity 150ms', '*:hover > &': { opacity: 1 } })
+const emptySlot = css({
+  padding: '2rem',
+  borderStyle: 'dashed',
+  '& svg': { width: '1.25rem', height: '1.25rem', opacity: 0.5 },
+})
+const sponsorLogo = css({
+  height: '2rem',
+  width: 'auto',
+  opacity: 0.6,
+  transition: 'opacity 150ms',
+  '*:hover > &': { opacity: 1 },
+})
 
 const stargazerCard = css({ gap: '1rem', paddingBlock: '1rem', boxShadow: 'none' })
 const stargazerHeader = css({ display: 'flex', alignItems: 'center', gap: '0.75rem', paddingInline: '1rem' })
@@ -166,8 +193,20 @@ const avatar = css({
   '*:hover > &': { scale: '1.1', boxShadow: '0 0 0 1px color-mix(in oklab, var(--foreground) 30%, transparent)' },
 })
 
-const outro = css({ alignItems: 'center', gap: '1rem', paddingBlock: '4rem', '@media (min-width: 48rem)': { paddingBlock: '5rem' }, '@media (min-width: 64rem)': { paddingBlock: '6rem' } })
-const actions = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '0.75rem' })
+const outro = css({
+  alignItems: 'center',
+  gap: '1rem',
+  paddingBlock: '4rem',
+  '@media (min-width: 48rem)': { paddingBlock: '5rem' },
+  '@media (min-width: 64rem)': { paddingBlock: '6rem' },
+})
+const actions = css({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: '0.75rem',
+})
 
 export interface SponsorsPageProps {
   pathname: string
@@ -188,13 +227,13 @@ export function SponsorsPage(handle: Handle<SponsorsPageProps>) {
               <div mix={[container, narrow, hero]}>
                 <h1 mix={title}>Support the project</h1>
                 <p mix={lead}>
-                  {SITE.NAME} is an open registry of shadcn/ui components for Remix 3. Every component is free and that’s
-                  not changing.
+                  {SITE.NAME} is an open registry of shadcn/ui components for Remix 3. Every component is free and
+                  that’s not changing.
                 </p>
                 <p mix={note}>
-                  I’m not going to paywall features or gate components behind a sponsorship tier. But if {SITE.NAME} made
-                  your project better, or you just like that this exists in the open, sponsoring is a nice way to say so.
-                  It helps me justify spending real time on it instead of treating it like a side-of-desk thing.
+                  I’m not going to paywall features or gate components behind a sponsorship tier. But if {SITE.NAME}{' '}
+                  made your project better, or you just like that this exists in the open, sponsoring is a nice way to
+                  say so. It helps me justify spending real time on it instead of treating it like a side-of-desk thing.
                 </p>
                 <p mix={note}>
                   Any amount is genuinely appreciated. And if money’s not your thing, starring the repo or sharing
@@ -227,10 +266,23 @@ export function SponsorsPage(handle: Handle<SponsorsPageProps>) {
                 <div mix={[container, narrow, css({ paddingTop: '1.5rem' })]}>
                   <Card mix={stargazerCard}>
                     <CardHeader mix={stargazerHeader}>
-                      <h3 style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.025em' }}>
+                      <h3
+                        style={{
+                          fontSize: '0.75rem',
+                          fontWeight: 700,
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.025em',
+                        }}
+                      >
                         Stargazers
                       </h3>
-                      <span style={{ fontSize: '0.75rem', fontVariantNumeric: 'tabular-nums', color: 'var(--muted-foreground)' }}>
+                      <span
+                        style={{
+                          fontSize: '0.75rem',
+                          fontVariantNumeric: 'tabular-nums',
+                          color: 'var(--muted-foreground)',
+                        }}
+                      >
                         {stargazers.length}
                       </span>
                     </CardHeader>
@@ -243,7 +295,14 @@ export function SponsorsPage(handle: Handle<SponsorsPageProps>) {
                           title={user.login}
                           mix={stargazerLink}
                         >
-                          <img src={`${user.avatar_url}&s=72`} alt={user.login} width={36} height={36} loading="lazy" mix={avatar} />
+                          <img
+                            src={`${user.avatar_url}&s=72`}
+                            alt={user.login}
+                            width={36}
+                            height={36}
+                            loading="lazy"
+                            mix={avatar}
+                          />
                         </a>
                       ))}
                     </CardContent>
@@ -254,18 +313,40 @@ export function SponsorsPage(handle: Handle<SponsorsPageProps>) {
 
             <section mix={containerWrapper}>
               <div mix={[container, css({ display: 'flex', flexDirection: 'column' }), outro]}>
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', textAlign: 'center' }}>
-                  <h2 style={{ fontSize: '1.125rem', fontWeight: 700, letterSpacing: '-0.025em' }}>Want to back the project?</h2>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    textAlign: 'center',
+                  }}
+                >
+                  <h2 style={{ fontSize: '1.125rem', fontWeight: 700, letterSpacing: '-0.025em' }}>
+                    Want to back the project?
+                  </h2>
                   <p mix={[note, css({ maxWidth: '24rem' })]}>
                     Every bit helps — whether it’s a sponsorship, a star, or sharing something you found useful.
                   </p>
                 </div>
                 <div mix={actions}>
-                  <a href={LINK.SPONSOR} target="_blank" rel="noopener noreferrer" data-sound="heart" mix={buttonVariants()}>
+                  <a
+                    href={LINK.SPONSOR}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-sound="heart"
+                    mix={buttonVariants()}
+                  >
                     <HeartIcon />
                     Become a Sponsor
                   </a>
-                  <a href={withUtm(LINK.GITHUB)} target="_blank" rel="noopener noreferrer" data-sound="star" mix={buttonVariants({ variant: 'outline' })}>
+                  <a
+                    href={withUtm(LINK.GITHUB)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-sound="star"
+                    mix={buttonVariants({ variant: 'outline' })}
+                  >
                     <StarIcon />
                     Star on GitHub
                   </a>

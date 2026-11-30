@@ -3,14 +3,7 @@ import { css } from 'remix/component'
 import { Avatar, AvatarFallback, AvatarImage } from '#app/ui/avatar.tsx'
 import { Button } from '#app/ui/button.tsx'
 import { PlusIcon } from '#app/ui/icons.tsx'
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from '#app/ui/item.tsx'
+import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '#app/ui/item.tsx'
 
 const stackStyles = css({
   display: 'flex',

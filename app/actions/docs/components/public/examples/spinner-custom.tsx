@@ -7,16 +7,7 @@ const spin = css({ animation: 'spin 1s linear infinite' })
 function Spinner(handle: Handle<IconProps>) {
   return () => {
     let { mix, ...props } = handle.props
-    return (
-      <LoaderIcon
-        role="status"
-        aria-label="Loading"
-        size={16}
-        class="size-4"
-        {...props}
-        mix={[spin, mix]}
-      />
-    )
+    return <LoaderIcon role="status" aria-label="Loading" size={16} class="size-4" {...props} mix={[spin, mix]} />
   }
 }
 

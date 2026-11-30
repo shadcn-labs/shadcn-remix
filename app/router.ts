@@ -1,12 +1,12 @@
-import { createRouter, type MiddlewareContext } from 'remix/router'
 import { render } from 'remix/middleware/render'
 import { staticFiles } from 'remix/middleware/static'
+import { createRouter, type MiddlewareContext } from 'remix/router'
 
 import controller from './actions/controller.tsx'
-import docsController from './actions/docs/controller.tsx'
 import docsComponentsController from './actions/docs/components/controller.tsx'
-import registryController from './actions/registry/controller.ts'
+import docsController from './actions/docs/controller.tsx'
 import { notFound } from './actions/not-found.tsx'
+import registryController from './actions/registry/controller.ts'
 import { assets } from './assets.ts'
 import { routes } from './routes.ts'
 

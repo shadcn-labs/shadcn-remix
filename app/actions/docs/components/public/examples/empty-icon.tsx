@@ -1,12 +1,6 @@
 import { css } from 'remix/component'
 
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '#app/ui/empty.tsx'
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#app/ui/empty.tsx'
 import { BookmarkIcon, HeartIcon, InboxIcon, StarIcon } from '#app/ui/icons.tsx'
 
 const gridStyles = css({

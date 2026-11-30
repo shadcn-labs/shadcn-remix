@@ -1,7 +1,7 @@
-import { css, on, type Handle, type Props, type RemixNode } from 'remix/component'
 import type { AnchorOptions } from '@remix-run/ui/anchor'
 import * as menu from '@remix-run/ui/menu'
 import * as popover from '@remix-run/ui/popover'
+import { css, on, type Handle, type Props, type RemixNode } from 'remix/component'
 
 import { CheckIcon, ChevronRightIcon, CircleIcon } from './icons.tsx'
 
@@ -78,7 +78,7 @@ function createOpenStateSync(handle: Handle<object>, contextMenu: MenuState) {
   let initialized = false
 
   return (props: ContextMenuSubProps) => {
-    let isOpen = contextMenu.isOpen
+    let {isOpen} = contextMenu
     if (isOpen !== reportedOpen) {
       reportedOpen = isOpen
       handle.queueTask(() => props.onOpenChange?.(isOpen))
@@ -112,7 +112,7 @@ function positionContent(
   alignOffset: number,
   extra: AnchorOptions = {},
 ) {
-  let anchor = surface.anchor
+  let {anchor} = surface
   if (!anchor) return
   let alignShift = align === 'end' ? -alignOffset : alignOffset
   let vertical = side === 'top' || side === 'bottom'
@@ -317,12 +317,20 @@ export interface ContextMenuCheckboxItemProps extends Props<'div'> {
 
 export function ContextMenuCheckboxItem(handle: Handle<ContextMenuCheckboxItemProps>) {
   return () => {
-    let { checked = false, onCheckedChange, disabled = false, textValue, onSelect, mix, children, ...props } =
-      handle.props
+    let {
+      checked = false,
+      onCheckedChange,
+      disabled = false,
+      textValue,
+      onSelect,
+      mix,
+      children,
+      ...props
+    } = handle.props
     return (
       <div
         data-slot="context-menu-checkbox-item"
-        data-state={checked === 'indeterminate' ? 'indeterminate' : checked ? 'checked' : 'unchecked'}
+        data-state={checked === 'indeterminate' ? 'indeterminate' : (checked ? 'checked' : 'unchecked')}
         data-disabled={disabled ? '' : undefined}
         {...props}
         mix={[
@@ -401,7 +409,9 @@ export function ContextMenuRadioItem(handle: Handle<ContextMenuRadioItemProps>) 
           mix,
         ]}
       >
-        <span mix={indicatorStyles}>{checked && <CircleIcon class="size-2 fill-current" mix={circleIconStyles} />}</span>
+        <span mix={indicatorStyles}>
+          {checked && <CircleIcon class="size-2 fill-current" mix={circleIconStyles} />}
+        </span>
         {children}
       </div>
     )
@@ -424,12 +434,7 @@ export function ContextMenuLabel(handle: Handle<ContextMenuLabelProps>) {
   return () => {
     let { inset, mix, ...props } = handle.props
     return (
-      <div
-        data-slot="context-menu-label"
-        data-inset={inset ? 'true' : undefined}
-        {...props}
-        mix={[labelStyles, mix]}
-      />
+      <div data-slot="context-menu-label" data-inset={inset ? 'true' : undefined} {...props} mix={[labelStyles, mix]} />
     )
   }
 }

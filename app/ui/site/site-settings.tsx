@@ -175,9 +175,7 @@ export const SiteSettings = clientEntry(import.meta.url, function SiteSettings(h
         }))
 
   return () => (
-    <Popover
-      onOpenChange={(open) => playFeedback(open ? 'dropdownOpen' : 'dropdownClose', { haptic: false })}
-    >
+    <Popover onOpenChange={(open) => playFeedback(open ? 'dropdownOpen' : 'dropdownClose', { haptic: false })}>
       <PopoverTrigger aria-label="Settings" mix={[buttonVariants({ variant: 'ghost', size: 'icon-sm' })]}>
         <SettingsIcon />
       </PopoverTrigger>

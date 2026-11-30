@@ -1,14 +1,7 @@
 import { css } from 'remix/component'
 
 import { Button } from '#app/ui/button.tsx'
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '#app/ui/empty.tsx'
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#app/ui/empty.tsx'
 import { CloudIcon } from '#app/ui/icons.tsx'
 
 const outlineStyles = css({ borderWidth: '1px', borderStyle: 'dashed' })

@@ -8,12 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '#app/ui/breadcrumb.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '#app/ui/dropdown-menu.tsx'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '#app/ui/dropdown-menu.tsx'
 import { ChevronDownIcon, SlashIcon } from '#app/ui/icons.tsx'
 
 const triggerStyles = css({

@@ -64,15 +64,7 @@ const alertDescriptionStyles = css({
 export function Alert(handle: Handle<AlertProps>) {
   return () => {
     let { variant = 'default', mix, ...props } = handle.props
-    return (
-      <div
-        data-slot="alert"
-        data-variant={variant}
-        role="alert"
-        {...props}
-        mix={[base, variants[variant], mix]}
-      />
-    )
+    return <div data-slot="alert" data-variant={variant} role="alert" {...props} mix={[base, variants[variant], mix]} />
   }
 }
 

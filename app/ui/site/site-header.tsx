@@ -125,7 +125,9 @@ export const GithubStars = clientEntry(import.meta.url, function GithubStars(han
           <span mix={srOnly}>GitHub</span>
         ) : (
           <span mix={starsCountStyles}>
-            {new Intl.NumberFormat('en-US', { notation: 'compact', compactDisplay: 'short' }).format(stars).toLowerCase()}
+            {new Intl.NumberFormat('en-US', { notation: 'compact', compactDisplay: 'short' })
+              .format(stars)
+              .toLowerCase()}
           </span>
         )}
       </>
@@ -181,7 +183,12 @@ const footerTextStyles = css({
 export function SiteFooter() {
   return () => (
     <footer>
-      <div mix={[containerWrapper, css({ paddingInline: '1rem', '@media (min-width: 80rem)': { paddingInline: '1.5rem' } })]}>
+      <div
+        mix={[
+          containerWrapper,
+          css({ paddingInline: '1rem', '@media (min-width: 80rem)': { paddingInline: '1.5rem' } }),
+        ]}
+      >
         <div mix={footerInnerStyles}>
           <div mix={footerTextStyles}>
             Built by{' '}

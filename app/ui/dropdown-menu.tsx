@@ -1,7 +1,7 @@
-import { css, on, type Handle, type Props, type RemixNode } from 'remix/component'
 import type { AnchorOptions } from '@remix-run/ui/anchor'
 import * as menu from '@remix-run/ui/menu'
 import * as popover from '@remix-run/ui/popover'
+import { css, on, type Handle, type Props, type RemixNode } from 'remix/component'
 
 import { CheckIcon, ChevronRightIcon, CircleIcon } from './icons.tsx'
 
@@ -67,7 +67,7 @@ function createOpenStateSync(handle: Handle<object>, dropdown: MenuState) {
   let initialized = false
 
   return (props: DropdownMenuProps) => {
-    let isOpen = dropdown.isOpen
+    let {isOpen} = dropdown
     if (isOpen !== reportedOpen) {
       reportedOpen = isOpen
       handle.queueTask(() => props.onOpenChange?.(isOpen))
@@ -101,7 +101,7 @@ function positionContent(
   alignOffset: number,
   extra: AnchorOptions = {},
 ) {
-  let anchor = surface.anchor
+  let {anchor} = surface
   if (!anchor) return
   let alignShift = align === 'end' ? -alignOffset : alignOffset
   let vertical = side === 'top' || side === 'bottom'
@@ -180,8 +180,7 @@ export function DropdownMenuContent(handle: Handle<DropdownMenuContentProps>) {
   let syncOpenState = createOpenStateSync(handle, dropdown)
 
   return () => {
-    let { side = 'bottom', align = 'center', sideOffset = 4, alignOffset = 0, mix, children, ...props } =
-      handle.props
+    let { side = 'bottom', align = 'center', sideOffset = 4, alignOffset = 0, mix, children, ...props } = handle.props
     syncOpenState(owner.props)
     return (
       <div
@@ -312,12 +311,20 @@ export interface DropdownMenuCheckboxItemProps extends Props<'div'> {
 
 export function DropdownMenuCheckboxItem(handle: Handle<DropdownMenuCheckboxItemProps>) {
   return () => {
-    let { checked = false, onCheckedChange, disabled = false, textValue, onSelect, mix, children, ...props } =
-      handle.props
+    let {
+      checked = false,
+      onCheckedChange,
+      disabled = false,
+      textValue,
+      onSelect,
+      mix,
+      children,
+      ...props
+    } = handle.props
     return (
       <div
         data-slot="dropdown-menu-checkbox-item"
-        data-state={checked === 'indeterminate' ? 'indeterminate' : checked ? 'checked' : 'unchecked'}
+        data-state={checked === 'indeterminate' ? 'indeterminate' : (checked ? 'checked' : 'unchecked')}
         data-disabled={disabled ? '' : undefined}
         {...props}
         mix={[
@@ -396,7 +403,9 @@ export function DropdownMenuRadioItem(handle: Handle<DropdownMenuRadioItemProps>
           mix,
         ]}
       >
-        <span mix={indicatorStyles}>{checked && <CircleIcon class="size-2 fill-current" mix={circleIconStyles} />}</span>
+        <span mix={indicatorStyles}>
+          {checked && <CircleIcon class="size-2 fill-current" mix={circleIconStyles} />}
+        </span>
         {children}
       </div>
     )

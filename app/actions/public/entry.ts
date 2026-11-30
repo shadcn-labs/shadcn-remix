@@ -1,9 +1,5 @@
-import {
-  detectMultipleImportMapSupport,
-  importModule,
-  preloadShim,
-} from 'remix/multiple-import-maps-polyfill'
 import { run } from 'remix/component'
+import { detectMultipleImportMapSupport, importModule, preloadShim } from 'remix/multiple-import-maps-polyfill'
 
 import { installFeedback } from '../../ui/site/feedback.ts'
 
@@ -14,7 +10,7 @@ const app = run({
     let mod = await importModule(moduleUrl)
     let Component = mod[exportName]
     if (typeof Component !== 'function') {
-      throw new Error(`Unknown component: ${moduleUrl}#${exportName}`)
+      throw new TypeError(`Unknown component: ${moduleUrl}#${exportName}`)
     }
     return Component
   },

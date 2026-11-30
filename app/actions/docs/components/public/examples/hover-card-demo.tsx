@@ -7,11 +7,7 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from '#app/ui/hover-car
 export function HoverCardDemo() {
   return () => (
     <HoverCard>
-      <HoverCardTrigger
-        href="https://nextjs.org"
-        data-slot="button"
-        mix={buttonVariants({ variant: 'link' })}
-      >
+      <HoverCardTrigger href="https://nextjs.org" data-slot="button" mix={buttonVariants({ variant: 'link' })}>
         @nextjs
       </HoverCardTrigger>
       <HoverCardContent mix={css({ width: '20rem' })}>
@@ -21,9 +17,7 @@ export function HoverCardDemo() {
             <AvatarFallback>VC</AvatarFallback>
           </Avatar>
           <div mix={css({ '& > :not(:last-child)': { marginBlockEnd: '0.25rem' } })}>
-            <h4 mix={css({ fontSize: '0.875rem', lineHeight: 'calc(1.25 / 0.875)', fontWeight: 600 })}>
-              @nextjs
-            </h4>
+            <h4 mix={css({ fontSize: '0.875rem', lineHeight: 'calc(1.25 / 0.875)', fontWeight: 600 })}>@nextjs</h4>
             <p mix={css({ fontSize: '0.875rem', lineHeight: 'calc(1.25 / 0.875)' })}>
               The React Framework – created and maintained by @vercel.
             </p>

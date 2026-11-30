@@ -22,9 +22,7 @@ const files = (await fs.readdir(contentDir)).filter((name) => name.endsWith('.md
 
 /** Every documented component (`content/<slug>.md`), alphabetical: the order of the docs sidebar. */
 export const componentDocs: ComponentDoc[] = (
-  await Promise.all(
-    files.map(async (name) => toComponentDoc(await readDocFile(new URL(name, contentDir)))),
-  )
+  await Promise.all(files.map(async (name) => toComponentDoc(await readDocFile(new URL(name, contentDir)))))
 ).sort((a, b) => a.title.localeCompare(b.title, 'en'))
 
 export function findComponentDoc(slug: string): ComponentDoc | undefined {

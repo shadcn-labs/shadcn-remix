@@ -7,13 +7,7 @@ import {
   ComboboxList,
 } from '#app/ui/combobox.tsx'
 
-const frameworks = [
-  'Next.js',
-  'SvelteKit',
-  'Nuxt.js',
-  'Remix',
-  'Astro',
-] as const
+const frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro'] as const
 
 export function ComboboxInvalid() {
   return () => (

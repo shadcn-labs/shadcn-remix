@@ -58,8 +58,7 @@ const accordionTriggerStyles = css({
   '&:hover': { textDecorationLine: 'underline' },
   '&:focus-visible': {
     borderColor: 'var(--ring)',
-    '--tw-ring-shadow':
-      '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
+    '--tw-ring-shadow': '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
   },
   '&:disabled': { pointerEvents: 'none', opacity: 0.5 },
   '&[data-state="open"] > svg': { rotate: '180deg' },
@@ -100,7 +99,7 @@ const accordionContentInnerStyles = css({ paddingTop: 0, paddingBottom: '1rem' }
 
 export function Accordion(handle: Handle<AccordionProps>) {
   return () => {
-    let props = handle.props
+    let {props} = handle
     let content = (
       <div
         data-slot="accordion"
@@ -217,9 +216,7 @@ export function AccordionContent(handle: Handle<Props<'div'>>) {
         style={animate || typeof style === 'string' ? style : { ...style, animationName: 'none' }}
         mix={[accordionContentStyles, accordion.content(), ref((el: HTMLDivElement) => (node = el))]}
       >
-        <div mix={[accordionContentInnerStyles, mix]}>
-          {children}
-        </div>
+        <div mix={[accordionContentInnerStyles, mix]}>{children}</div>
       </div>
     )
   }

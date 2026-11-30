@@ -69,9 +69,7 @@ export function DropdownMenuDialog(handle: Handle) {
         <DialogContent mix={dialogWidth}>
           <DialogHeader>
             <DialogTitle>Create New File</DialogTitle>
-            <DialogDescription>
-              Provide a name for your new file. Click create when you&apos;re done.
-            </DialogDescription>
+            <DialogDescription>Provide a name for your new file. Click create when you&apos;re done.</DialogDescription>
           </DialogHeader>
           <FieldGroup mix={css({ paddingBottom: '0.75rem' })}>
             <Field>

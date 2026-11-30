@@ -27,8 +27,7 @@ const switchStyles = css({
   outlineStyle: 'none',
   '&:focus-visible': {
     borderColor: 'var(--ring)',
-    '--tw-ring-shadow':
-      '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
+    '--tw-ring-shadow': '0 0 0 3px var(--tw-ring-color, color-mix(in oklab, var(--ring) 50%, transparent))',
   },
   '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },
   '&[data-size="default"]': { height: '1.15rem', width: '2rem' },

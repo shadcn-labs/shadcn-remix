@@ -1,12 +1,7 @@
 import { css } from 'remix/component'
 
 import { LoaderIcon } from '#app/ui/icons.tsx'
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-  InputGroupText,
-} from '#app/ui/input-group.tsx'
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '#app/ui/input-group.tsx'
 import { Spinner } from '#app/ui/spinner.tsx'
 
 const gridStyles = css({ display: 'grid', width: '100%', maxWidth: '24rem', gap: '1rem' })

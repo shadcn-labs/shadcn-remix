@@ -28,7 +28,7 @@ export interface FieldDescriptionProps extends Props<'p'> {}
 export interface FieldSeparatorProps extends Props<'div'> {}
 
 export interface FieldErrorProps extends Props<'div'> {
-  errors?: Array<{ message?: string } | undefined>
+  errors?: ({ message?: string } | undefined)[]
 }
 
 const fieldSetStyles = css({
@@ -56,14 +56,7 @@ const fieldLegendStyles = css({
 export function FieldLegend(handle: Handle<FieldLegendProps>) {
   return () => {
     let { variant = 'legend', mix, ...props } = handle.props
-    return (
-      <legend
-        data-slot="field-legend"
-        data-variant={variant}
-        {...props}
-        mix={[fieldLegendStyles, mix]}
-      />
-    )
+    return <legend data-slot="field-legend" data-variant={variant} {...props} mix={[fieldLegendStyles, mix]} />
   }
 }
 
@@ -263,12 +256,7 @@ export function FieldSeparator(handle: Handle<FieldSeparatorProps>) {
     let { children, mix, ...props } = handle.props
     let hasContent = children != null && children !== false && children !== ''
     return (
-      <div
-        data-slot="field-separator"
-        data-content={hasContent}
-        {...props}
-        mix={[fieldSeparatorStyles, mix]}
-      >
+      <div data-slot="field-separator" data-content={hasContent} {...props} mix={[fieldSeparatorStyles, mix]}>
         <Separator mix={fieldSeparatorLineStyles} />
         {hasContent && (
           <span data-slot="field-separator-content" mix={fieldSeparatorContentStyles}>

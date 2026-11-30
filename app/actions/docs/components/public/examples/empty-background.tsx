@@ -1,14 +1,7 @@
 import { css } from 'remix/component'
 
 import { Button } from '#app/ui/button.tsx'
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '#app/ui/empty.tsx'
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#app/ui/empty.tsx'
 import { BellIcon, RefreshCcwIcon } from '#app/ui/icons.tsx'
 
 const backgroundStyles = css({
@@ -25,9 +18,7 @@ export function EmptyBackground() {
           <BellIcon />
         </EmptyMedia>
         <EmptyTitle>No Notifications</EmptyTitle>
-        <EmptyDescription>
-          You&apos;re all caught up. New notifications will appear here.
-        </EmptyDescription>
+        <EmptyDescription>You&apos;re all caught up. New notifications will appear here.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button variant="outline" size="sm">

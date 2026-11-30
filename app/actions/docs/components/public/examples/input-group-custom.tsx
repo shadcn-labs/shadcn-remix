@@ -28,11 +28,7 @@ export function InputGroupCustom() {
   return () => (
     <div mix={gridStyles}>
       <InputGroup>
-        <textarea
-          data-slot="input-group-control"
-          placeholder="Autoresize textarea..."
-          mix={autosizeStyles}
-        />
+        <textarea data-slot="input-group-control" placeholder="Autoresize textarea..." mix={autosizeStyles} />
         <InputGroupAddon align="block-end">
           <InputGroupButton size="sm" variant="default" mix={pushRight}>
             Submit

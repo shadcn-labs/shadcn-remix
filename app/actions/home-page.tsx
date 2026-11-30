@@ -9,12 +9,18 @@ import { CopyButton } from '../ui/site/copy-button.tsx'
 import { SiteFooter, SiteHeader } from '../ui/site/site-header.tsx'
 import { container, containerWrapper } from '../ui/site/styles.ts'
 import { componentDocs } from './docs/components/content/index.ts'
-import { ClaimableBalance, ContributionHistory, DividendIncome, NewMilestone, PayoutThreshold } from './public/home-finance.tsx'
+import { Document } from './document.tsx'
+import { MessageScrollerDemo } from './public/home-chat.tsx'
+import {
+  ClaimableBalance,
+  ContributionHistory,
+  DividendIncome,
+  NewMilestone,
+  PayoutThreshold,
+} from './public/home-finance.tsx'
 import { NotificationSettings, PaymentMethods } from './public/home-payments.tsx'
 import { ComponentSampler, SavingsTargets, ShowcaseNavigation } from './public/home-sampler.tsx'
-import { MessageScrollerDemo } from './public/home-chat.tsx'
 import { AccountAccess, AnalyticsCard, EmptyDistributeTrack, PowerUsage, QrConnect } from './public/home-studio.tsx'
-import { Document } from './document.tsx'
 
 interface HomePageProps {
   pathname: string
@@ -187,7 +193,11 @@ export function HomePage(handle: Handle<HomePageProps>) {
                     Get Started
                     <ArrowRightIcon />
                   </a>
-                  <a href={routes.docs.components.index.href()} data-sound="click" mix={[buttonVariants({ variant: 'outline' }), ctaIcon]}>
+                  <a
+                    href={routes.docs.components.index.href()}
+                    data-sound="click"
+                    mix={[buttonVariants({ variant: 'outline' }), ctaIcon]}
+                  >
                     <LayoutGridIcon />
                     Browse Components
                   </a>

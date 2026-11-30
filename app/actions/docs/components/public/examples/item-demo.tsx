@@ -2,14 +2,7 @@ import { css } from 'remix/component'
 
 import { Button } from '#app/ui/button.tsx'
 import { BadgeCheckIcon, ChevronRightIcon } from '#app/ui/icons.tsx'
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from '#app/ui/item.tsx'
+import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '#app/ui/item.tsx'
 
 const stackStyles = css({
   display: 'flex',

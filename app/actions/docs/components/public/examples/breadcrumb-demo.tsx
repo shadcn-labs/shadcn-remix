@@ -9,12 +9,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '#app/ui/breadcrumb.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '#app/ui/dropdown-menu.tsx'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '#app/ui/dropdown-menu.tsx'
 
 const triggerStyles = css({ display: 'flex', alignItems: 'center', gap: '0.25rem' })
 const ellipsisStyles = css({ width: '1rem', height: '1rem' })

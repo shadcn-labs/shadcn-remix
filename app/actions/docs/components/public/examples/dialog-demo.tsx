@@ -25,9 +25,7 @@ export function DialogDemo() {
         <DialogContent mix={css({ '@media (min-width: 40rem)': { maxWidth: '425px' } })}>
           <DialogHeader>
             <DialogTitle>Edit profile</DialogTitle>
-            <DialogDescription>
-              Make changes to your profile here. Click save when you&apos;re done.
-            </DialogDescription>
+            <DialogDescription>Make changes to your profile here. Click save when you&apos;re done.</DialogDescription>
           </DialogHeader>
           <div mix={grid4}>
             <div mix={grid3}>

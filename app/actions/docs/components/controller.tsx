@@ -10,7 +10,12 @@ export default createController(routes.docs.components, {
   actions: {
     index(context) {
       return context.render(
-        <ComponentsIndexPage pathname={context.url.pathname} nav={siteNav} stars={githubStars()} url={context.url.href} />,
+        <ComponentsIndexPage
+          pathname={context.url.pathname}
+          nav={siteNav}
+          stars={githubStars()}
+          url={context.url.href}
+        />,
       )
     },
     async show(context) {

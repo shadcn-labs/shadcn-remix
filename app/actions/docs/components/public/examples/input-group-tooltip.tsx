@@ -1,12 +1,7 @@
 import { css } from 'remix/component'
 
 import { HelpCircleIcon, InfoIcon } from '#app/ui/icons.tsx'
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-  inputGroupButtonVariants,
-} from '#app/ui/input-group.tsx'
+import { InputGroup, InputGroupAddon, InputGroupInput, inputGroupButtonVariants } from '#app/ui/input-group.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '#app/ui/tooltip.tsx'
 
 const gridStyles = css({ display: 'grid', width: '100%', maxWidth: '24rem', gap: '1rem' })

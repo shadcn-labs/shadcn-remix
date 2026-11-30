@@ -101,8 +101,7 @@ export function ToggleGroup(handle: Handle<ToggleGroupProps, ToggleGroupContext>
   // Before the first commit, items render while later siblings are still unregistered.
   let mounted = false
 
-  let selectedValues = () =>
-    handle.props.value === undefined ? uncontrolledValue : toArray(handle.props.value)
+  let selectedValues = () => (handle.props.value === undefined ? uncontrolledValue : toArray(handle.props.value))
   let updateItems = () => {
     for (let item of items) item.update()
   }
@@ -128,12 +127,12 @@ export function ToggleGroup(handle: Handle<ToggleGroupProps, ToggleGroupContext>
       let current = selectedValues()
       let next =
         handle.props.type === 'single'
-          ? pressed
+          ? (pressed
             ? [value]
-            : []
-          : pressed
+            : [])
+          : (pressed
             ? [...current, value]
-            : current.filter((v) => v !== value)
+            : current.filter((v) => v !== value))
       if (handle.props.value === undefined) {
         uncontrolledValue = next
         updateItems()
@@ -167,7 +166,7 @@ export function ToggleGroup(handle: Handle<ToggleGroupProps, ToggleGroupContext>
     navigate(event) {
       let { orientation, loop = true, dir } = handle.props
       if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
-      let key = event.key
+      let {key} = event
       if (dir === 'rtl' && key === 'ArrowLeft') key = 'ArrowRight'
       else if (dir === 'rtl' && key === 'ArrowRight') key = 'ArrowLeft'
       if (orientation === 'vertical' && (key === 'ArrowLeft' || key === 'ArrowRight')) return
@@ -176,7 +175,7 @@ export function ToggleGroup(handle: Handle<ToggleGroupProps, ToggleGroupContext>
       let current = event.currentTarget as HTMLButtonElement
       let group = current.closest('[data-slot="toggle-group"]')
       if (!group) return
-      let candidates = Array.from(group.querySelectorAll<HTMLButtonElement>(ITEM_SELECTOR)).filter(
+      let candidates = [...group.querySelectorAll<HTMLButtonElement>(ITEM_SELECTOR)].filter(
         (item) => !item.disabled && item.closest('[data-slot="toggle-group"]') === group,
       )
       let index = candidates.indexOf(current)
@@ -184,10 +183,9 @@ export function ToggleGroup(handle: Handle<ToggleGroupProps, ToggleGroupContext>
       if (key === 'Home' || key === 'PageUp') target = candidates[0]
       else if (key === 'End' || key === 'PageDown') target = candidates.at(-1)
       else if (key === 'ArrowLeft' || key === 'ArrowUp') {
-        target = index > 0 ? candidates[index - 1] : loop ? candidates.at(-1) : undefined
+        target = index > 0 ? candidates[index - 1] : (loop ? candidates.at(-1) : undefined)
       } else if (key === 'ArrowRight' || key === 'ArrowDown') {
-        target =
-          index < candidates.length - 1 ? candidates[index + 1] : loop ? candidates[0] : undefined
+        target = index < candidates.length - 1 ? candidates[index + 1] : (loop ? candidates[0] : undefined)
       } else return
 
       event.preventDefault()

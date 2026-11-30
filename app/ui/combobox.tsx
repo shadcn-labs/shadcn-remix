@@ -93,7 +93,7 @@ const isGroup = (item: unknown): item is ComboboxItemGroup =>
   typeof item === 'object' && item !== null && 'items' in item && Array.isArray(item.items)
 
 const toArray = (value: unknown): unknown[] =>
-  value === undefined || value === null ? [] : Array.isArray(value) ? value : [value]
+  value === undefined || value === null ? [] : (Array.isArray(value) ? value : [value])
 
 export function Combobox(handle: Handle<ComboboxProps, ComboboxContext>) {
   let uncontrolledValue = toArray(handle.props.defaultValue)
@@ -222,10 +222,12 @@ export function Combobox(handle: Handle<ComboboxProps, ComboboxContext>) {
     },
     move(delta) {
       let entries = [...context.elements.entries()]
-        .filter(([element]) => element.isConnected && !element.hasAttribute('data-disabled'))
+        .filter(([element]) => element.isConnected && !Object.hasOwn(element.dataset, "disabled"))
         .sort(([a], [b]) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
       if (entries.length === 0) return context.highlight(undefined)
-      let index = entries.findIndex(([, value]) => context.highlighted !== undefined && equal(value, context.highlighted))
+      let index = entries.findIndex(
+        ([, value]) => context.highlighted !== undefined && equal(value, context.highlighted),
+      )
       let next =
         delta === 'first'
           ? 0
@@ -249,16 +251,16 @@ export function Combobox(handle: Handle<ComboboxProps, ComboboxContext>) {
     return (
       <>
         {children}
-        {name !== undefined
-          ? context.selected.map((item, index) => (
+        {name === undefined
+          ? null
+          : context.selected.map((item, index) => (
               <input
                 key={index}
                 type="hidden"
                 name={name}
                 value={itemToStringValue ? callWith(itemToStringValue, item) : label(item)}
               />
-            ))
-          : null}
+            ))}
       </>
     )
   }
@@ -301,7 +303,7 @@ function inputBehavior(context: ComboboxContext) {
       } else if (event.key === 'Tab' && context.open && !context.inputInsidePopup) {
         context.setOpen(false)
       } else if (event.key === 'Backspace' && context.multiple && event.currentTarget.value === '') {
-        let last = context.selected[context.selected.length - 1]
+        let last = context.selected.at(-1)
         if (last !== undefined) context.remove(last)
       }
     }),
@@ -366,7 +368,12 @@ export interface ComboboxTriggerProps extends Props<'button'> {
 }
 
 const triggerStyles = css({ '& svg:not([class*="size-"])': { width: '1rem', height: '1rem' } })
-const triggerIconStyles = css({ pointerEvents: 'none', width: '1rem', height: '1rem', color: 'var(--muted-foreground)' })
+const triggerIconStyles = css({
+  pointerEvents: 'none',
+  width: '1rem',
+  height: '1rem',
+  color: 'var(--muted-foreground)',
+})
 
 /**
  * Toggles the popup. Without `ComboboxInput` it is the anchor too, e.g. a button-styled trigger:
@@ -548,8 +555,11 @@ export function ComboboxContent(handle: Handle<ComboboxContentProps>) {
             sideOffset,
             alignOffset,
             inside: (target) =>
-              !!(context.anchor?.contains(target) || context.trigger?.contains(target) ||
-                (target instanceof Element && target.closest('[data-slot="input-group"]')?.contains(context.input))),
+              !!(
+                context.anchor?.contains(target) ||
+                context.trigger?.contains(target) ||
+                (target instanceof Element && target.closest('[data-slot="input-group"]')?.contains(context.input))
+              ),
             onDismiss: () => context.setOpen(false),
             onClose: () => {
               if (context.inputInsidePopup) context.trigger?.focus()
@@ -666,9 +676,8 @@ export function ComboboxItem(handle: Handle<ComboboxItemProps>) {
   return () => {
     let { value, disabled, children, mix, ...props } = handle.props
     let selected = context.isSelected(value)
-    let highlighted =
-      context.highlighted !== undefined && context.label(context.highlighted) === context.label(value)
-    let id = `${context.listId}-${context.label(value).replace(/\s+/g, '-')}`
+    let highlighted = context.highlighted !== undefined && context.label(context.highlighted) === context.label(value)
+    let id = `${context.listId}-${context.label(value).replaceAll(/\s+/g, '-')}`
     if (highlighted && context.input) context.input.setAttribute('aria-activedescendant', id)
     return (
       <div
@@ -881,8 +890,7 @@ export function ComboboxChip(handle: Handle<ComboboxChipProps>) {
   let context = handle.context.get(Combobox)
   return () => {
     let { value, showRemove = true, children, mix, ...props } = handle.props
-    let item =
-      value ?? context.selected.find((selected) => context.label(selected) === String(children ?? ''))
+    let item = value ?? context.selected.find((selected) => context.label(selected) === String(children ?? ''))
     return (
       <div data-slot="combobox-chip" {...props} mix={[chipStyles, mix]}>
         {children}
@@ -894,9 +902,12 @@ export function ComboboxChip(handle: Handle<ComboboxChipProps>) {
             tabIndex={-1}
             aria-label={`Remove ${context.label(item)}`}
             disabled={context.disabled}
-            mix={[chipRemoveStyles, on('click', () => {
-              if (item !== undefined) context.remove(item)
-            })]}
+            mix={[
+              chipRemoveStyles,
+              on('click', () => {
+                if (item !== undefined) context.remove(item)
+              }),
+            ]}
           >
             <XIcon mix={css({ pointerEvents: 'none' })} />
           </Button>
