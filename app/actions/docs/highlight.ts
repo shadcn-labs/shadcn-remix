@@ -31,26 +31,29 @@ export function highlight(
   let cached = cache.get(key)
   if (cached) return cached
 
-  let html = highlighter.then((instance) =>
-    instance.codeToHtml(code.trimEnd(), {
-      lang,
-      themes: { light: 'github-light', dark: 'github-dark' },
-      defaultColor: false,
-      transformers: [
-        {
-          pre(node) {
-            delete node.properties.tabindex
-          },
-          code(node) {
-            if (lineNumbers) node.properties['data-line-numbers'] = ''
-          },
-          line(node) {
-            node.properties['data-line'] = ''
-          },
-        },
-      ],
-    }),
-  )
+  let html = renderHtml(code, lang, lineNumbers)
   if (isProduction) cache.set(key, html)
   return html
+}
+
+async function renderHtml(code: string, lang: CodeLanguage, lineNumbers: boolean): Promise<string> {
+  let instance = await highlighter
+  return instance.codeToHtml(code.trimEnd(), {
+    lang,
+    themes: { light: 'github-light', dark: 'github-dark' },
+    defaultColor: false,
+    transformers: [
+      {
+        pre(node) {
+          delete node.properties.tabindex
+        },
+        code(node) {
+          if (lineNumbers) node.properties['data-line-numbers'] = ''
+        },
+        line(node) {
+          node.properties['data-line'] = ''
+        },
+      },
+    ],
+  })
 }

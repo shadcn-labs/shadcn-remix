@@ -285,10 +285,10 @@ export function ShowcaseNavigation() {
             <div key={label} mix={navGroup}>
               <div mix={[navLabel, mutedText]}>{label}</div>
               <ul role="list">
-                {links.map(({ label, href, Icon }) => (
+                {links.map(({ label: linkLabel, href, Icon }) => (
                   <li key={href}>
                     <a href={href} mix={[buttonVariants({ variant: 'ghost', size: 'sm' }), navLink]}>
-                      <Icon /> {label}
+                      <Icon /> {linkLabel}
                     </a>
                   </li>
                 ))}

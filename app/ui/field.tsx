@@ -254,7 +254,7 @@ const fieldSeparatorContentStyles = css({
 export function FieldSeparator(handle: Handle<FieldSeparatorProps>) {
   return () => {
     let { children, mix, ...props } = handle.props
-    let hasContent = children != null && children !== false && children !== ''
+    let hasContent = children !== null && children !== undefined && children !== false && children !== ''
     return (
       <div data-slot="field-separator" data-content={hasContent} {...props} mix={[fieldSeparatorStyles, mix]}>
         <Separator mix={fieldSeparatorLineStyles} />

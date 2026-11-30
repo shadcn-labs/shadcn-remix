@@ -194,6 +194,24 @@ export function RadioGroup(handle: Handle<RadioGroupProps, RadioGroupContext>) {
   }
 }
 
+type MoveIntent = 'prev' | 'next' | 'first' | 'last'
+
+/** What `key` does in a radio group with this orientation and direction, if anything. */
+function moveIntent(
+  key: string,
+  orientation: 'horizontal' | 'vertical' | undefined,
+  rtl: boolean,
+): MoveIntent | undefined {
+  let horizontal = orientation !== 'vertical'
+  let vertical = orientation !== 'horizontal'
+  if (horizontal && key === 'ArrowLeft') return rtl ? 'next' : 'prev'
+  if (horizontal && key === 'ArrowRight') return rtl ? 'prev' : 'next'
+  if (vertical && key === 'ArrowUp') return 'prev'
+  if (vertical && key === 'ArrowDown') return 'next'
+  if (key === 'Home' || key === 'PageUp') return 'first'
+  if (key === 'End' || key === 'PageDown') return 'last'
+}
+
 export function RadioGroupItem(handle: Handle<RadioGroupItemProps>) {
   let group = handle.context.get(RadioGroup)
   let isFormControl = true
@@ -205,26 +223,18 @@ export function RadioGroupItem(handle: Handle<RadioGroupItemProps>) {
 
   function move(event: KeyboardEvent, button: HTMLButtonElement) {
     let rtl = (group.dir ?? getComputedStyle(button).direction) === 'rtl'
-    let horizontal = group.orientation !== 'vertical'
-    let vertical = group.orientation !== 'horizontal'
-    let intent: 'prev' | 'next' | 'first' | 'last' | undefined
-    if (horizontal && event.key === 'ArrowLeft') intent = rtl ? 'next' : 'prev'
-    else if (horizontal && event.key === 'ArrowRight') intent = rtl ? 'prev' : 'next'
-    else if (vertical && event.key === 'ArrowUp') intent = 'prev'
-    else if (vertical && event.key === 'ArrowDown') intent = 'next'
-    else if (event.key === 'Home' || event.key === 'PageUp') intent = 'first'
-    else if (event.key === 'End' || event.key === 'PageDown') intent = 'last'
+    let intent = moveIntent(event.key, group.orientation, rtl)
     if (!intent) return
 
     let root = button.closest('[role="radiogroup"]')
     if (!root) return
-    let candidates = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="radio"]')).filter(
+    let candidates = [...root.querySelectorAll<HTMLButtonElement>('[role="radio"]')].filter(
       (item) => !item.disabled && item.closest('[role="radiogroup"]') === root,
     )
     let index = candidates.indexOf(button)
     let target: HTMLButtonElement | undefined
-    if (intent === 'first') target = candidates[0]
-    else if (intent === 'last') target = candidates[candidates.length - 1]
+    if (intent === 'first') target = candidates.at(0)
+    else if (intent === 'last') target = candidates.at(-1)
     else {
       let next = index + (intent === 'next' ? 1 : -1)
       if (group.loop) next = (next + candidates.length) % candidates.length

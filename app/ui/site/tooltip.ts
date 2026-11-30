@@ -1,6 +1,8 @@
 import { anchor, type AnchorOptions } from '@remix-run/ui/anchor'
 import { createMixin, on } from 'remix/component'
 
+const noop: () => void = () => null
+
 // The surface is created imperatively, so its styles are inline declarations rather than css().
 const surfaceStyle = [
   'margin: 0',
@@ -42,7 +44,7 @@ export const tooltip = createMixin<HTMLElement, [label: string, options?: Anchor
   let options: AnchorOptions = {}
   let surface: HTMLElement | null = null
   let text: HTMLElement | null = null
-  let cleanup = () => {}
+  let cleanup = noop
 
   function show(target: HTMLElement) {
     if (surface || !label) return
@@ -62,7 +64,7 @@ export const tooltip = createMixin<HTMLElement, [label: string, options?: Anchor
 
   function hide() {
     cleanup()
-    cleanup = () => {}
+    cleanup = noop
     surface?.remove()
     surface = null
     text = null

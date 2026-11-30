@@ -196,7 +196,7 @@ function SidebarGroup(handle: Handle<{ label: string; links: NavLink[]; isActive
 export function DocsSidebar(handle: Handle<{ pathname: string; nav: SiteNav }>) {
   return () => {
     let { pathname, nav } = handle.props
-    let docsHome = nav.sections[0]
+    let [docsHome] = nav.sections
     return (
       <aside mix={sidebarStyles}>
         <div style={{ height: '2.25rem' }} />
@@ -335,7 +335,7 @@ export function DocsLayout(handle: Handle<DocsLayoutProps>) {
                         {description ? <p mix={descriptionStyles}>{description}</p> : null}
                         {links?.length ? (
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', paddingTop: '1rem' }}>
-                            {links.map(({ href, title }) => (
+                            {links.map(({ href, title: linkTitle }) => (
                               <a
                                 key={href}
                                 href={href}
@@ -343,7 +343,7 @@ export function DocsLayout(handle: Handle<DocsLayoutProps>) {
                                 rel="noopener noreferrer"
                                 mix={badgeVariants({ variant: 'secondary' })}
                               >
-                                {title} <ArrowUpRightIcon />
+                                {linkTitle} <ArrowUpRightIcon />
                               </a>
                             ))}
                           </div>

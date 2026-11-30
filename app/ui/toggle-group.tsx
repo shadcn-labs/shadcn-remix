@@ -94,6 +94,40 @@ const itemStyles = css({
 
 const ITEM_SELECTOR = '[data-slot="toggle-group-item"]'
 
+/** The pressed values after pressing or releasing `value`. */
+function nextPressed(type: 'single' | 'multiple', current: string[], value: string, pressed: boolean): string[] {
+  if (type === 'single') return pressed ? [value] : []
+  return pressed ? [...current, value] : current.filter((v) => v !== value)
+}
+
+/** `key` with the horizontal arrows swapped in right-to-left layouts. */
+function logicalKey(key: string, dir: 'ltr' | 'rtl' | undefined): string {
+  if (dir !== 'rtl') return key
+  if (key === 'ArrowLeft') return 'ArrowRight'
+  if (key === 'ArrowRight') return 'ArrowLeft'
+  return key
+}
+
+/** The item `key` moves focus to (`undefined`: none), or `null` when `key` does not navigate. */
+function navigationTarget(
+  key: string,
+  candidates: HTMLButtonElement[],
+  index: number,
+  loop: boolean,
+): HTMLButtonElement | undefined | null {
+  if (key === 'Home' || key === 'PageUp') return candidates.at(0)
+  if (key === 'End' || key === 'PageDown') return candidates.at(-1)
+  if (key === 'ArrowLeft' || key === 'ArrowUp') {
+    if (index > 0) return candidates[index - 1]
+    return loop ? candidates.at(-1) : undefined
+  }
+  if (key === 'ArrowRight' || key === 'ArrowDown') {
+    if (index < candidates.length - 1) return candidates[index + 1]
+    return loop ? candidates.at(0) : undefined
+  }
+  return null
+}
+
 export function ToggleGroup(handle: Handle<ToggleGroupProps, ToggleGroupContext>) {
   let uncontrolledValue: string[] = toArray(handle.props.defaultValue)
   let items: RegisteredItem[] = []
@@ -125,14 +159,7 @@ export function ToggleGroup(handle: Handle<ToggleGroupProps, ToggleGroupContext>
     isPressed: (value) => selectedValues().includes(value),
     setPressed(value, pressed) {
       let current = selectedValues()
-      let next =
-        handle.props.type === 'single'
-          ? (pressed
-            ? [value]
-            : [])
-          : (pressed
-            ? [...current, value]
-            : current.filter((v) => v !== value))
+      let next = nextPressed(handle.props.type, current, value, pressed)
       if (handle.props.value === undefined) {
         uncontrolledValue = next
         updateItems()
@@ -166,9 +193,7 @@ export function ToggleGroup(handle: Handle<ToggleGroupProps, ToggleGroupContext>
     navigate(event) {
       let { orientation, loop = true, dir } = handle.props
       if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
-      let {key} = event
-      if (dir === 'rtl' && key === 'ArrowLeft') key = 'ArrowRight'
-      else if (dir === 'rtl' && key === 'ArrowRight') key = 'ArrowLeft'
+      let key = logicalKey(event.key, dir)
       if (orientation === 'vertical' && (key === 'ArrowLeft' || key === 'ArrowRight')) return
       if (orientation === 'horizontal' && (key === 'ArrowUp' || key === 'ArrowDown')) return
 
@@ -178,15 +203,8 @@ export function ToggleGroup(handle: Handle<ToggleGroupProps, ToggleGroupContext>
       let candidates = [...group.querySelectorAll<HTMLButtonElement>(ITEM_SELECTOR)].filter(
         (item) => !item.disabled && item.closest('[data-slot="toggle-group"]') === group,
       )
-      let index = candidates.indexOf(current)
-      let target: HTMLButtonElement | undefined
-      if (key === 'Home' || key === 'PageUp') target = candidates[0]
-      else if (key === 'End' || key === 'PageDown') target = candidates.at(-1)
-      else if (key === 'ArrowLeft' || key === 'ArrowUp') {
-        target = index > 0 ? candidates[index - 1] : (loop ? candidates.at(-1) : undefined)
-      } else if (key === 'ArrowRight' || key === 'ArrowDown') {
-        target = index < candidates.length - 1 ? candidates[index + 1] : (loop ? candidates[0] : undefined)
-      } else return
+      let target = navigationTarget(key, candidates, candidates.indexOf(current), loop)
+      if (target === null) return
 
       event.preventDefault()
       target?.focus()
@@ -256,6 +274,8 @@ export function ToggleGroupItem(handle: Handle<ToggleGroupItemProps>) {
     let pressed = group.isPressed(value)
     let isDisabled = group.disabled || (disabled ?? false)
     let single = group.type === 'single'
+    let tabIndex: number | undefined
+    if (group.rovingFocus) tabIndex = group.isTabStop(value) ? 0 : -1
 
     return (
       <button
@@ -270,7 +290,7 @@ export function ToggleGroupItem(handle: Handle<ToggleGroupItemProps>) {
         role={single ? 'radio' : undefined}
         aria-checked={single ? pressed : undefined}
         aria-pressed={single ? undefined : pressed}
-        tabIndex={group.rovingFocus ? (group.isTabStop(value) ? 0 : -1) : undefined}
+        tabIndex={tabIndex}
         disabled={isDisabled}
         value={value}
         {...props}

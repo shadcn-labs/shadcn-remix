@@ -78,7 +78,7 @@ function createOpenStateSync(handle: Handle<object>, contextMenu: MenuState) {
   let initialized = false
 
   return (props: ContextMenuSubProps) => {
-    let {isOpen} = contextMenu
+    let { isOpen } = contextMenu
     if (isOpen !== reportedOpen) {
       reportedOpen = isOpen
       handle.queueTask(() => props.onOpenChange?.(isOpen))
@@ -112,7 +112,7 @@ function positionContent(
   alignOffset: number,
   extra: AnchorOptions = {},
 ) {
-  let {anchor} = surface
+  let { anchor } = surface
   if (!anchor) return
   let alignShift = align === 'end' ? -alignOffset : alignOffset
   let vertical = side === 'top' || side === 'bottom'
@@ -307,6 +307,11 @@ const indicatorStyles = css({
 const checkIconStyles = css({ width: '1rem', height: '1rem' })
 const circleIconStyles = css({ width: '0.5rem', height: '0.5rem', fill: 'currentColor' })
 
+function checkedState(checked: boolean | 'indeterminate'): 'checked' | 'unchecked' | 'indeterminate' {
+  if (checked === 'indeterminate') return 'indeterminate'
+  return checked ? 'checked' : 'unchecked'
+}
+
 export interface ContextMenuCheckboxItemProps extends Props<'div'> {
   checked?: boolean | 'indeterminate'
   onCheckedChange?: (checked: boolean) => void
@@ -330,7 +335,7 @@ export function ContextMenuCheckboxItem(handle: Handle<ContextMenuCheckboxItemPr
     return (
       <div
         data-slot="context-menu-checkbox-item"
-        data-state={checked === 'indeterminate' ? 'indeterminate' : (checked ? 'checked' : 'unchecked')}
+        data-state={checkedState(checked)}
         data-disabled={disabled ? '' : undefined}
         {...props}
         mix={[
@@ -374,7 +379,7 @@ export function ContextMenuRadioGroup(handle: Handle<ContextMenuRadioGroupProps,
   })
 
   return () => {
-    let { value, onValueChange, ...props } = handle.props
+    let { value: _value, onValueChange: _onValueChange, ...props } = handle.props
     return <div role="group" data-slot="context-menu-radio-group" {...props} />
   }
 }

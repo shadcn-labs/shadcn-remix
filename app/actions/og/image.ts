@@ -13,13 +13,18 @@ const HEIGHT = 630
 const STONE_700 = '#44403c'
 const STONE_400 = '#a8a29e'
 
-const fonts = Promise.all([
-  fs.readFile(new URL('./Geist-Medium.ttf', import.meta.url)),
-  fs.readFile(new URL('./Geist-SemiBold.ttf', import.meta.url)),
-]).then(([medium, semibold]) => [
-  { name: 'Geist', data: medium, weight: 500 as const, style: 'normal' as const },
-  { name: 'Geist', data: semibold, weight: 600 as const, style: 'normal' as const },
-])
+const fonts = loadFonts()
+
+async function loadFonts() {
+  let [medium, semibold] = await Promise.all([
+    fs.readFile(new URL('Geist-Medium.ttf', import.meta.url)),
+    fs.readFile(new URL('Geist-SemiBold.ttf', import.meta.url)),
+  ])
+  return [
+    { name: 'Geist', data: medium, weight: 500 as const, style: 'normal' as const },
+    { name: 'Geist', data: semibold, weight: 600 as const, style: 'normal' as const },
+  ]
+}
 
 const stops = REMIX_COLORS.map(
   (color, index) => `<stop offset="${index / (REMIX_COLORS.length - 1)}" stop-color="${color}"/>`,
@@ -112,14 +117,18 @@ export function renderOgImage(title: string, description: string): Promise<Uint8
   let cached = cache.get(key)
   if (cached) return cached
 
-  let png = fonts.then(async (loaded) => {
-    // Satori's types expect React elements; the plain `{ type, props }` shape is what it reads.
-    let svg = await satori(card(title, description) as never, { width: WIDTH, height: HEIGHT, fonts: loaded })
-    return new Uint8Array(new Resvg(svg, { fitTo: { mode: 'width', value: WIDTH } }).render().asPng())
-  })
+  let png = renderPng(title, description)
   if (isProduction) {
-    if (cache.size >= CACHE_LIMIT) cache.delete(cache.keys().next().value!)
+    let oldest = cache.size >= CACHE_LIMIT ? cache.keys().next() : undefined
+    if (oldest && !oldest.done) cache.delete(oldest.value)
     cache.set(key, png)
   }
   return png
+}
+
+async function renderPng(title: string, description: string): Promise<Uint8Array<ArrayBuffer>> {
+  let loaded = await fonts
+  // Satori's types expect React elements; the plain `{ type, props }` shape is what it reads.
+  let svg = await satori(card(title, description) as never, { width: WIDTH, height: HEIGHT, fonts: loaded })
+  return new Uint8Array(new Resvg(svg, { fitTo: { mode: 'width', value: WIDTH } }).render().asPng())
 }

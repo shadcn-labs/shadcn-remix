@@ -35,11 +35,11 @@ export const LABS_LATEST: LabsNavLink = {
   name: 'transition-kit',
 }
 
-export const LABS_NAV_SECTIONS: Array<{
+export const LABS_NAV_SECTIONS: {
   id: 'registries' | 'templates' | 'ports' | 'skills'
   title: string
   items: LabsNavLink[]
-}> = [
+}[] = [
   {
     id: 'registries',
     title: 'Registries',

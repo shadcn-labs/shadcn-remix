@@ -70,9 +70,11 @@ const subscribers = new WeakMap<SidebarContext, Set<() => void>>()
  */
 export function getSidebar(handle: Handle<object, unknown>): SidebarContext {
   let sidebar = handle.context.get(SidebarProvider) as SidebarContext | undefined
-  if (!sidebar) throw new Error('getSidebar must be used within a SidebarProvider.')
-  let update = () => void handle.update()
-  let set = subscribers.get(sidebar)!
+  let set = sidebar && subscribers.get(sidebar)
+  if (!sidebar || !set) throw new Error('getSidebar must be used within a SidebarProvider.')
+  let update = () => {
+    void handle.update()
+  }
   set.add(update)
   handle.signal.addEventListener('abort', () => set.delete(update))
   return sidebar
@@ -107,6 +109,7 @@ export function SidebarProvider(handle: Handle<SidebarProviderProps, SidebarCont
     if (handle.props.open === undefined) uncontrolledOpen = open
     handle.props.onOpenChange?.(open)
     // This sets the cookie to keep the sidebar state.
+    // oxlint-disable-next-line unicorn/no-document-cookie -- mirrors shadcn's sidebar state cookie
     document.cookie = `${SIDEBAR_COOKIE_NAME}=${open}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
     notify()
   }
@@ -162,7 +165,15 @@ export function SidebarProvider(handle: Handle<SidebarProviderProps, SidebarCont
   })
 
   return () => {
-    let { defaultOpen, open, onOpenChange, style, mix, children, ...props } = handle.props
+    let {
+      defaultOpen: _defaultOpen,
+      open: _open,
+      onOpenChange: _onOpenChange,
+      style,
+      mix,
+      children,
+      ...props
+    } = handle.props
 
     // A controlled `open` prop changed: let consumers re-render with it.
     if (renderedOpen !== undefined && renderedOpen !== currentOpen()) handle.queueTask(notify)
@@ -336,7 +347,7 @@ export function Sidebar(handle: Handle<SidebarProps>) {
       )
     }
 
-    let {state} = sidebar
+    let { state } = sidebar
     let insetLike = variant === 'floating' || variant === 'inset'
 
     return (
@@ -812,13 +823,16 @@ export function SidebarMenuButton(handle: Handle<SidebarMenuButtonProps>) {
       'data-size': size,
       'data-active': String(isActive),
     }
-    let button = tooltip ? (
-      <TooltipTrigger {...slots} href={href} target={target} rel={rel} {...props} mix={styles} />
-    ) : (href !== undefined ? (
-      <a {...slots} href={href} target={target} rel={rel} {...(props as Omit<Props<'a'>, 'role'>)} mix={styles} />
-    ) : (
-      <button {...slots} {...props} mix={styles} />
-    ))
+    let button: RemixNode
+    if (tooltip) {
+      button = <TooltipTrigger {...slots} href={href} target={target} rel={rel} {...props} mix={styles} />
+    } else if (href === undefined) {
+      button = <button {...slots} {...props} mix={styles} />
+    } else {
+      button = (
+        <a {...slots} href={href} target={target} rel={rel} {...(props as Omit<Props<'a'>, 'role'>)} mix={styles} />
+      )
+    }
 
     if (!tooltip) return button
 

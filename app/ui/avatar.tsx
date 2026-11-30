@@ -152,8 +152,8 @@ export function AvatarImage(handle: Handle<AvatarImageProps>) {
     }
     report('loading')
     let img = new window.Image()
-    img.onload = () => report('loaded')
-    img.onerror = () => report('error')
+    img.addEventListener('load', () => report('loaded'))
+    img.addEventListener('error', () => report('error'))
     if (referrerPolicy) img.referrerPolicy = referrerPolicy
     if (crossOrigin) img.crossOrigin = crossOrigin
     img.src = src

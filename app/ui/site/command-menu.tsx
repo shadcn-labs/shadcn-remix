@@ -170,10 +170,11 @@ export const CommandMenu = clientEntry(import.meta.url, function CommandMenu(han
 
   let groups = (): Group[] => {
     let { nav } = handle.props
+    let needle = query.trim().toLowerCase()
     let pages = [...nav.main, ...nav.sections].filter(
       (link, index, all) => all.findIndex((other) => other.href === link.href) === index,
     )
-    let match = (link: NavLink) => link.title.toLowerCase().includes(query.trim().toLowerCase())
+    let match = (link: NavLink) => link.title.toLowerCase().includes(needle)
     return [
       { heading: 'Pages', icon: 'page' as const, items: pages.filter(match) },
       { heading: 'Components', icon: 'component' as const, items: nav.components.filter(match) },
@@ -185,13 +186,18 @@ export const CommandMenu = clientEntry(import.meta.url, function CommandMenu(han
     void navigate(href)
   }
 
+  let scrollSelectedIntoView = async () => {
+    await handle.update()
+    input?.closest('[role="dialog"]')?.querySelector('[data-selected="true"]')?.scrollIntoView({ block: 'nearest' })
+  }
+
   handle.queueTask(() => {
     isMac = /Mac|iPhone|iPad/.test(navigator.platform)
     void handle.update()
     document.addEventListener(
       'keydown',
       (event) => {
-        let {target} = event
+        let { target } = event
         let typing =
           target instanceof HTMLElement &&
           (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
@@ -247,17 +253,12 @@ export const CommandMenu = clientEntry(import.meta.url, function CommandMenu(han
                     event.preventDefault()
                     let step = event.key === 'ArrowDown' ? 1 : -1
                     selected = (selected + step + flat.length) % Math.max(flat.length, 1)
-                    void handle
-                      .update()
-                      .then(() =>
-                        input
-                          ?.closest('[role="dialog"]')
-                          ?.querySelector('[data-selected="true"]')
-                          ?.scrollIntoView({ block: 'nearest' }),
-                      )
-                  } else if (event.key === 'Enter' && flat[selected]) {
+                    void scrollSelectedIntoView()
+                  } else if (event.key === 'Enter') {
+                    let item = flat[selected]
+                    if (!item) return
                     event.preventDefault()
-                    go(flat[selected]!.href)
+                    go(item.href)
                   }
                 }),
               ]}
@@ -269,7 +270,7 @@ export const CommandMenu = clientEntry(import.meta.url, function CommandMenu(han
               <div role="group" aria-label={group.heading}>
                 <div mix={headingStyles}>{group.heading}</div>
                 {group.items.map((item) => {
-                  index++
+                  index += 1
                   let itemIndex = index
                   return (
                     <a

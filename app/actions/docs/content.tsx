@@ -170,6 +170,9 @@ async function renderBlock(node: RootContent, context: Context): Promise<RemixNo
     case 'leafDirective': {
       return directive(node, context).render(node, context)
     }
+    default: {
+      break
+    }
   }
   throw unsupported(node, context)
 }
@@ -209,6 +212,9 @@ function renderInline(nodes: PhrasingContent[], context: Context): RemixNode[] {
             {renderInline(node.children, context)}
           </a>
         )
+      }
+      default: {
+        break
       }
     }
     throw unsupported(node, context)
@@ -250,10 +256,12 @@ async function markdownOf(
 ): Promise<string> {
   let parts = await Promise.all(nodes.map(map))
   let text = ''
-  nodes.forEach((node, index) => {
-    if (index > 0) text += context.source.slice(nodes[index - 1]!.position!.end.offset, node.position!.start.offset)
+  let previous: RootContent | undefined
+  for (let [index, node] of nodes.entries()) {
+    if (previous) text += context.source.slice(positionOf(previous).end.offset, positionOf(node).start.offset)
     text += parts[index]
-  })
+    previous = node
+  }
   return text
 }
 
@@ -261,11 +269,22 @@ function markdownOfNode(node: RootContent, context: Context): string | Promise<s
   if (node.type === 'containerDirective' || node.type === 'leafDirective') {
     return directive(node, context).markdown(node, context)
   }
-  return context.source.slice(node.position!.start.offset, node.position!.end.offset)
+  let position = positionOf(node)
+  return context.source.slice(position.start.offset, position.end.offset)
+}
+
+/** Parsed markdown always carries source positions; the clean-markdown export slices by them. */
+function positionOf(node: RootContent): NonNullable<RootContent['position']> {
+  if (!node.position) throw new Error(`markdown ${node.type} node has no source position`)
+  return node.position
 }
 
 function fence(code: string, lang: string): string {
   return `\`\`\`${lang}\n${code.trimEnd()}\n\`\`\``
+}
+
+function tableCell(text: string): string {
+  return `\`${text.replaceAll('|', '\\|')}\``
 }
 
 // --- Directives ------------------------------------------------------------------------------------
@@ -353,11 +372,11 @@ const DIRECTIVES: Record<string, DirectiveHandler> = {
     },
     markdown(node, context) {
       let step = 0
-      return markdownOf(contentOf(node), context, (child) =>
-        child.type === 'heading' && child.depth === 3
-          ? `### ${++step}. ${toString(child)}`
-          : markdownOfNode(child, context),
-      )
+      return markdownOf(contentOf(node), context, (child) => {
+        if (child.type !== 'heading' || child.depth !== 3) return markdownOfNode(child, context)
+        step += 1
+        return `### ${step}. ${toString(child)}`
+      })
     },
   },
   tabs: {
@@ -429,7 +448,10 @@ const DIRECTIVES: Record<string, DirectiveHandler> = {
         />
       )
     },
-    markdown: async (node, context) => fence((await example(node, context)).source, 'tsx'),
+    markdown: async (node, context) => {
+      let { source } = await example(node, context)
+      return fence(source, 'tsx')
+    },
   },
   'component-install': {
     async render(node, context) {
@@ -490,7 +512,6 @@ const DIRECTIVES: Record<string, DirectiveHandler> = {
       ))
     },
     markdown(node, context) {
-      let cell = (text: string) => `\`${text.replaceAll('|', '\\|')}\``
       return (component(node, context).api ?? [])
         .map((api) => {
           let lines = [`### ${api.name}`, '']
@@ -498,7 +519,9 @@ const DIRECTIVES: Record<string, DirectiveHandler> = {
           if (api.props.length) {
             lines.push('| Prop | Type | Default |', '| --- | --- | --- |')
             for (let prop of api.props) {
-              lines.push(`| ${cell(prop.name)} | ${cell(prop.type)} | ${prop.default ? cell(prop.default) : '-'} |`)
+              lines.push(
+                `| ${tableCell(prop.name)} | ${tableCell(prop.type)} | ${prop.default ? tableCell(prop.default) : '-'} |`,
+              )
             }
           }
           return lines.join('\n').trimEnd()

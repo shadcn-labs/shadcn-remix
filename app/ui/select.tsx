@@ -141,7 +141,7 @@ export function SelectValue(handle: Handle<SelectValueProps>) {
   let context = handle.context.get(Select)
   return () => {
     let { placeholder, children, ...props } = handle.props
-    let {value} = context
+    let { value } = context
     let content = children ?? (value === undefined ? undefined : context.items.get(value))
     return (
       <span data-slot="select-value" style={{ pointerEvents: 'none' }} {...props}>
@@ -357,31 +357,29 @@ export function SelectContent(handle: Handle<SelectContentProps>) {
   let keydown = on<HTMLDivElement, 'keydown'>('keydown', (event) => {
     let items = itemElements(context.content)
     let index = items.indexOf(document.activeElement as HTMLElement)
-    let focus = (item: HTMLElement | undefined) => {
-      if (!item) return
-      item.focus({ preventScroll: true })
-      item.scrollIntoView({ block: 'nearest' })
-    }
     if (event.key === 'Tab') return event.preventDefault()
     if (event.key.length === 1 && !event.ctrlKey && !event.altKey && !event.metaKey) {
       if (event.key === ' ' && search.active()) return event.preventDefault()
-      if (event.key !== ' ') return focus(search.next(event.key, items, items[index]))
+      if (event.key !== ' ') return focusItem(search.next(event.key, items, items[index]))
     }
     if (event.key === 'ArrowDown') {
       event.preventDefault()
-      focus(items[Math.min(index + 1, items.length - 1)])
+      focusItem(items[Math.min(index + 1, items.length - 1)])
     } else if (event.key === 'ArrowUp') {
       event.preventDefault()
-      focus(items[index === -1 ? items.length - 1 : Math.max(index - 1, 0)])
+      focusItem(items[index === -1 ? items.length - 1 : Math.max(index - 1, 0)])
     } else if (event.key === 'Home' || event.key === 'PageUp') {
       event.preventDefault()
-      focus(items[0])
+      focusItem(items[0])
     } else if (event.key === 'End' || event.key === 'PageDown') {
       event.preventDefault()
-      focus(items.at(-1))
-    } else if ((event.key === 'Enter' || event.key === ' ') && index !== -1) {
+      focusItem(items.at(-1))
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      // `index` is -1 (no item) when focus is not on an item.
+      let item = items[index]
+      if (!item) return
       event.preventDefault()
-      let {value} = items[index]!.dataset
+      let { value } = item.dataset
       if (value !== undefined) context.select(value)
     }
   })
@@ -473,7 +471,7 @@ function alignToSelectedItem(
   getViewport: () => HTMLElement | null,
 ): () => void {
   let place = () => {
-    let {trigger} = context
+    let { trigger } = context
     let viewport = getViewport()
     if (!trigger || !viewport) return
     let item = currentItem(context) ?? itemElements(node)[0]
@@ -497,7 +495,7 @@ function alignToSelectedItem(
     node.style.left = `${Math.min(Math.max(left, CONTENT_MARGIN), maxLeft)}px`
 
     // Vertical: centre the selected item on the trigger.
-    let {height} = node.getBoundingClientRect()
+    let { height } = node.getBoundingClientRect()
     let itemMiddle = item
       ? node.clientTop + viewport.offsetTop + item.offsetTop - viewport.scrollTop + item.offsetHeight / 2
       : height / 2
@@ -737,8 +735,20 @@ function itemElements(content: HTMLElement | null): HTMLElement[] {
   return [...content.querySelectorAll<HTMLElement>('[role="option"]:not([data-disabled])')]
 }
 
+function focusItem(item: HTMLElement | undefined) {
+  if (!item) return
+  item.focus({ preventScroll: true })
+  item.scrollIntoView({ block: 'nearest' })
+}
+
+function textOf(item: HTMLElement) {
+  return (item.dataset.textValue ?? item.querySelector('[data-slot="select-item-text"]')?.textContent ?? '')
+    .trim()
+    .toLowerCase()
+}
+
 function currentItem(context: SelectContext): HTMLElement | undefined {
-  let {value} = context
+  let { value } = context
   if (value === undefined) return undefined
   return itemElements(context.content).find((item) => item.dataset.value === value)
 }
@@ -761,14 +771,10 @@ function createTypeahead() {
       clearTimeout(timer)
       timer = window.setTimeout(() => (buffer = ''), TYPEAHEAD_RESET_MS)
       let isRepeated = buffer.length > 1 && [...buffer].every((char) => char === buffer[0])
-      let search = isRepeated ? buffer[0]! : buffer
+      let search = isRepeated ? buffer.charAt(0) : buffer
       let start = current ? items.indexOf(current) : -1
       let ordered = [...items.slice(start + 1), ...items.slice(0, start + 1)]
       if (!isRepeated && current) ordered = [current, ...ordered.filter((item) => item !== current)]
-      let textOf = (item: HTMLElement) =>
-        (item.dataset.textValue ?? item.querySelector('[data-slot="select-item-text"]')?.textContent ?? '')
-          .trim()
-          .toLowerCase()
       return ordered.find((item) => textOf(item).startsWith(search))
     },
   }

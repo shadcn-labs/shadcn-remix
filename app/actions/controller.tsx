@@ -41,7 +41,8 @@ export default createController(routes, {
       return text(llmsTxt(context.url.origin))
     },
     async llmsFull(context) {
-      return text((await allDocsMarkdown(context.url.origin)).join('\n\n'))
+      let docs = await allDocsMarkdown(context.url.origin)
+      return text(docs.join('\n\n'))
     },
     robots(context) {
       return text(robotsTxt(context.url.origin))

@@ -120,6 +120,33 @@ function SettingsRow(handle: Handle<{ label: string; shortcut: string; children:
   )
 }
 
+function switchTheme(value: Theme) {
+  playFeedback(value === 'dark' ? 'toggleOff' : 'toggleOn')
+  setTheme(value)
+}
+
+function toggleOptions(
+  name: string,
+  current: boolean | undefined,
+  set: (value: boolean) => void,
+  icons: { on: RemixNode; off: RemixNode },
+): SwitcherOption[] | undefined {
+  return current === undefined
+    ? undefined
+    : SWITCH_OPTIONS.map(({ value, label }) => ({
+        key: label,
+        label: `Switch ${name} ${label}`,
+        active: current === value,
+        icon: value ? icons.on : icons.off,
+        select: () => {
+          if (value === current) return
+          // Feedback reflects the setting before the change, as in the sibling.
+          playFeedback(value ? 'toggleOn' : 'toggleOff')
+          set(value)
+        },
+      }))
+}
+
 /**
  * shadcn-cssinjs's settings popover: theme, sound, and haptics switchers. `D`, `S`, and `H` toggle
  * them from anywhere, so the shortcuts live outside the popover content.
@@ -137,11 +164,6 @@ export const SiteSettings = clientEntry(import.meta.url, function SiteSettings(h
     void handle.update()
   }
 
-  let switchTheme = (value: Theme) => {
-    playFeedback(value === 'dark' ? 'toggleOff' : 'toggleOn')
-    setTheme(value)
-  }
-
   handle.queueTask(() => {
     sync()
     followSystemTheme(handle.signal)
@@ -152,27 +174,6 @@ export const SiteSettings = clientEntry(import.meta.url, function SiteSettings(h
     onHotkey('s', toggleSound, handle.signal)
     onHotkey('h', toggleHaptics, handle.signal)
   })
-
-  let toggleOptions = (
-    name: string,
-    current: boolean | undefined,
-    set: (value: boolean) => void,
-    icons: { on: RemixNode; off: RemixNode },
-  ): SwitcherOption[] | undefined =>
-    current === undefined
-      ? undefined
-      : SWITCH_OPTIONS.map(({ value, label }) => ({
-          key: label,
-          label: `Switch ${name} ${label}`,
-          active: current === value,
-          icon: value ? icons.on : icons.off,
-          select: () => {
-            if (value === current) return
-            // Feedback reflects the setting before the change, as in the sibling.
-            playFeedback(value ? 'toggleOn' : 'toggleOff')
-            set(value)
-          },
-        }))
 
   return () => (
     <Popover onOpenChange={(open) => playFeedback(open ? 'dropdownOpen' : 'dropdownClose', { haptic: false })}>

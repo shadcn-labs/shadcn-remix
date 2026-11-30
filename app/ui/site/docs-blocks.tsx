@@ -98,7 +98,7 @@ export function UnderlineTabs(handle: Handle<{ tabs: { value: string; label: str
       <div data-slot="site-tabs" mix={underlineTabsStyles}>
         <SiteTabs
           variant="underline"
-          defaultValue={first!.value}
+          defaultValue={first.value}
           tabs={handle.props.tabs.map(({ value, label }) => ({ value, label }))}
         />
         {handle.props.tabs.map((tab) => (
@@ -173,6 +173,8 @@ export interface ComponentPreviewProps {
   height?: string
 }
 
+const previewAlignItems = { center: 'center', start: 'flex-start', end: 'flex-end' }
+
 export function ComponentPreview(handle: Handle<ComponentPreviewProps>) {
   return () => {
     let { preview, code, codePeek, align = 'center', height } = handle.props
@@ -181,7 +183,7 @@ export function ComponentPreview(handle: Handle<ComponentPreviewProps>) {
         <div
           data-slot="preview"
           style={{
-            alignItems: align === 'center' ? 'center' : (align === 'start' ? 'flex-start' : 'flex-end'),
+            alignItems: previewAlignItems[align],
             ...(height ? { height, padding: 0, overflow: 'hidden' } : {}),
           }}
           mix={previewAreaStyles}
@@ -220,7 +222,8 @@ export const ViewCodeButton = clientEntry(import.meta.url, function ViewCodeButt
         buttonVariants({ variant: 'outline', size: 'sm' }),
         viewCodeStyles,
         on('click', (event) => {
-          event.currentTarget.closest('[data-slot="component-preview"]')?.setAttribute('data-code-visible', '')
+          let preview = event.currentTarget.closest<HTMLElement>('[data-slot="component-preview"]')
+          if (preview) preview.dataset.codeVisible = ''
         }),
       ]}
     >

@@ -13,7 +13,8 @@ export function readTheme(): Theme {
 }
 
 export function resolveTheme(theme: Theme): 'light' | 'dark' {
-  return theme === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme
+  if (theme !== 'system') return theme
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
 /** Applies a theme to `<html>` without transitions flashing, persists it, and notifies listeners. */
@@ -35,7 +36,8 @@ export function applyTheme(theme: Theme) {
   document
     .querySelector('meta[name="theme-color"]')
     ?.setAttribute('content', dark ? META_THEME_COLORS.dark : META_THEME_COLORS.light)
-  getComputedStyle(document.body).opacity
+  // Reading a computed style forces a restyle, so the colors apply while transitions are off.
+  void getComputedStyle(document.body).opacity
   requestAnimationFrame(() => style.remove())
 }
 

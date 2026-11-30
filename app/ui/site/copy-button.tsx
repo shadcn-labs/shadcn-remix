@@ -1,6 +1,6 @@
 import { clientEntry, css, on, type Handle } from 'remix/component'
 
-import { buttonVariants } from '../button.tsx'
+import { buttonVariants, type ButtonSize } from '../button.tsx'
 import { CheckIcon, CopyIcon } from '../icons.tsx'
 import { srOnly } from './styles.ts'
 import { tooltip } from './tooltip.ts'
@@ -21,7 +21,9 @@ export async function copyText(value: string): Promise<boolean> {
     let copied = false
     try {
       copied = document.execCommand('copy')
-    } catch {}
+    } catch {
+      // Unsupported or blocked: report that nothing was copied.
+    }
     textArea.remove()
     return copied
   }
@@ -99,6 +101,9 @@ export const CopyButton = clientEntry(import.meta.url, function CopyButton(handl
     let { appearance = 'code', label } = handle.props
     let isPage = appearance === 'page'
     let isPrompt = appearance === 'prompt'
+    let size: ButtonSize = 'icon'
+    if (isPrompt) size = 'xs'
+    else if (label) size = 'sm'
     return (
       <button
         type="button"
@@ -107,7 +112,7 @@ export const CopyButton = clientEntry(import.meta.url, function CopyButton(handl
         mix={[
           buttonVariants({
             variant: isPage ? 'secondary' : 'ghost',
-            size: isPrompt ? 'xs' : (label ? 'sm' : 'icon'),
+            size,
           }),
           appearanceStyles[appearance],
           isPage || isPrompt ? undefined : tooltip(copied ? 'Copied' : 'Copy to Clipboard'),

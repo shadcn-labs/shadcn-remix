@@ -298,7 +298,7 @@ const bigCard = css({
 
 function TeamSwitcher(handle: Handle<{ teams: typeof data.teams }>) {
   let sidebar = getSidebar(handle)
-  let activeTeam = handle.props.teams[0]
+  let [activeTeam] = handle.props.teams
 
   return () => {
     if (!activeTeam) return null
@@ -367,7 +367,7 @@ interface NavMainEntry {
   url: string
   icon?: Icon
   isActive?: boolean
-  items?: Array<{ title: string; url: string }>
+  items?: { title: string; url: string }[]
 }
 
 // shadcn wraps each item in a Radix `Collapsible`; this keeps the same open state and

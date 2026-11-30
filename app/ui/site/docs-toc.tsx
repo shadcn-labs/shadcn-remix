@@ -55,7 +55,7 @@ export const DocsToc = clientEntry(import.meta.url, function DocsToc(handle: Han
       { rootMargin: '0% 0% -80% 0%' },
     )
     for (let { id } of handle.props.toc) {
-      let heading = document.getElementById(id)
+      let heading = document.querySelector(`#${CSS.escape(id)}`)
       if (heading) observer.observe(heading)
     }
     handle.signal.addEventListener('abort', () => observer.disconnect())

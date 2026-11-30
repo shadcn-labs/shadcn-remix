@@ -18,12 +18,12 @@ function docUrl(slug: string): URL {
   return new URL(`${slug}.md`, contentDir)
 }
 
-const files = (await fs.readdir(contentDir)).filter((name) => name.endsWith('.md'))
+const entries = await fs.readdir(contentDir)
+const files = entries.filter((name) => name.endsWith('.md'))
+const docs = await Promise.all(files.map(async (name) => toComponentDoc(await readDocFile(new URL(name, contentDir)))))
 
 /** Every documented component (`content/<slug>.md`), alphabetical: the order of the docs sidebar. */
-export const componentDocs: ComponentDoc[] = (
-  await Promise.all(files.map(async (name) => toComponentDoc(await readDocFile(new URL(name, contentDir)))))
-).sort((a, b) => a.title.localeCompare(b.title, 'en'))
+export const componentDocs: ComponentDoc[] = docs.toSorted((a, b) => a.title.localeCompare(b.title, 'en'))
 
 export function findComponentDoc(slug: string): ComponentDoc | undefined {
   return componentDocs.find((doc) => doc.slug === slug)

@@ -23,7 +23,10 @@ export const assets = createAssetServer({
   hmr: isHmr
     ? {
         // Only loadable inside the `remix/node-hmr` child process, so it cannot be static.
-        channel: async () => (await import('remix/node-hmr/runtime')).createBrowserHmrChannel(),
+        channel: async () => {
+          let runtime = await import('remix/node-hmr/runtime')
+          return runtime.createBrowserHmrChannel()
+        },
         moduleImporter: 'remix/multiple-import-maps-polyfill',
       }
     : undefined,

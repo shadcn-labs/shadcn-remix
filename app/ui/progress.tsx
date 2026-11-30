@@ -31,14 +31,13 @@ const indicatorStyles = css({
 export function Progress(handle: Handle<ProgressProps>) {
   return () => {
     let { value, max = 100, getValueLabel, mix, ...props } = handle.props
-    let current = value == null ? null : Math.min(Math.max(value, 0), max)
-    let state = current == null ? 'indeterminate' : current === max ? 'complete' : 'loading'
-    let valueText =
-      current == null
-        ? undefined
-        : getValueLabel
-          ? getValueLabel(current, max)
-          : `${Math.round((current / max) * 100)}%`
+    let current = value === undefined || value === null ? null : Math.min(Math.max(value, 0), max)
+    let state: 'indeterminate' | 'complete' | 'loading' = 'indeterminate'
+    let valueText: string | undefined
+    if (current !== null) {
+      state = current === max ? 'complete' : 'loading'
+      valueText = getValueLabel ? getValueLabel(current, max) : `${Math.round((current / max) * 100)}%`
+    }
 
     return (
       <div

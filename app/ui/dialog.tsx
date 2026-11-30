@@ -145,7 +145,9 @@ export function DialogPortal(handle: Handle<Props<'dialog'>>) {
     if (!present) return null
 
     let { mix, children, ...props } = handle.props
-    handle.queueTask((signal) => void sync(signal))
+    handle.queueTask((signal) => {
+      void sync(signal)
+    })
 
     return (
       <dialog
@@ -179,7 +181,7 @@ export function DialogPortal(handle: Handle<Props<'dialog'>>) {
             }
           }),
           on('pointerdown', (event) => {
-            let {target} = event
+            let { target } = event
             if (target instanceof Node && dialog.content?.contains(target)) return
             dialog.setOpen(false)
           }),

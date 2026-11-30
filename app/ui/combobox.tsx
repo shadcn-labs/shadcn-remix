@@ -43,8 +43,9 @@ interface ComboboxContext {
   toggle(item: unknown): void
   remove(item: unknown): void
   clear(): void
-  highlight(item: unknown): void
-  move(delta: 1 | -1 | 'first' | 'last'): void
+  /** Highlights `item`; called without one, clears the highlight. */
+  highlight(item?: unknown): void
+  move(delta: MoveDelta): void
 }
 
 /**
@@ -92,8 +93,20 @@ export interface ComboboxProps {
 const isGroup = (item: unknown): item is ComboboxItemGroup =>
   typeof item === 'object' && item !== null && 'items' in item && Array.isArray(item.items)
 
-const toArray = (value: unknown): unknown[] =>
-  value === undefined || value === null ? [] : (Array.isArray(value) ? value : [value])
+type MoveDelta = 1 | -1 | 'first' | 'last'
+
+const toArray = (value: unknown): unknown[] => {
+  if (value === undefined || value === null) return []
+  return Array.isArray(value) ? value : [value]
+}
+
+/** Index of the entry `delta` moves to from `index` (`-1`: none highlighted), wrapping around. */
+function moveIndex(delta: MoveDelta, index: number, length: number): number {
+  if (delta === 'first') return 0
+  if (delta === 'last') return length - 1
+  if (index === -1) return delta === 1 ? 0 : length - 1
+  return (index + delta + length) % length
+}
 
 export function Combobox(handle: Handle<ComboboxProps, ComboboxContext>) {
   let uncontrolledValue = toArray(handle.props.defaultValue)
@@ -222,23 +235,16 @@ export function Combobox(handle: Handle<ComboboxProps, ComboboxContext>) {
     },
     move(delta) {
       let entries = [...context.elements.entries()]
-        .filter(([element]) => element.isConnected && !Object.hasOwn(element.dataset, "disabled"))
-        .sort(([a], [b]) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
-      if (entries.length === 0) return context.highlight(undefined)
+        .filter(([element]) => element.isConnected && !Object.hasOwn(element.dataset, 'disabled'))
+        // oxlint-disable-next-line no-bitwise -- compareDocumentPosition returns a bitmask
+        .toSorted(([a], [b]) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+      if (entries.length === 0) return context.highlight()
       let index = entries.findIndex(
         ([, value]) => context.highlighted !== undefined && equal(value, context.highlighted),
       )
-      let next =
-        delta === 'first'
-          ? 0
-          : delta === 'last'
-            ? entries.length - 1
-            : index === -1
-              ? delta === 1
-                ? 0
-                : entries.length - 1
-              : (index + delta + entries.length) % entries.length
-      let [element, value] = entries[next]!
+      let entry = entries[moveIndex(delta, index, entries.length)]
+      if (!entry) return
+      let [element, value] = entry
       context.highlight(value)
       element.scrollIntoView({ block: 'nearest' })
     },

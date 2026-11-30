@@ -36,7 +36,13 @@ let shuttingDown = false
 function shutdown() {
   if (shuttingDown) return
   shuttingDown = true
-  server.close(() => hmrRunner.close().finally(() => process.exit(0)))
+  server.close(async () => {
+    try {
+      await hmrRunner.close()
+    } finally {
+      process.exit(0)
+    }
+  })
   server.closeAllConnections()
 }
 

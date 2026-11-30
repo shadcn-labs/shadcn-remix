@@ -24,7 +24,11 @@ export const router = createRouter<AppContext>({
   defaultHandler: notFound,
 })
 
+// oxlint-disable-next-line unicorn/no-array-method-this-argument -- Router#map, not Array#map
 router.map(routes, controller)
+// oxlint-disable-next-line unicorn/no-array-method-this-argument -- Router#map, not Array#map
 router.map(routes.docs, docsController)
+// oxlint-disable-next-line unicorn/no-array-method-this-argument -- Router#map, not Array#map
 router.map(routes.docs.components, docsComponentsController)
+// oxlint-disable-next-line unicorn/no-array-method-this-argument -- Router#map, not Array#map
 router.map(routes.registry, registryController)

@@ -99,7 +99,7 @@ const accordionContentInnerStyles = css({ paddingTop: 0, paddingBottom: '1rem' }
 
 export function Accordion(handle: Handle<AccordionProps>) {
   return () => {
-    let {props} = handle
+    let { props } = handle
     let content = (
       <div
         data-slot="accordion"
@@ -140,8 +140,16 @@ export function Accordion(handle: Handle<AccordionProps>) {
 }
 
 function omitAccordionProps(props: AccordionProps): Props<'div'> {
-  let { type, value, defaultValue, onValueChange, disabled, mix, ...rest } = props as AccordionSingleProps
-  let { collapsible, ...domProps } = rest
+  let {
+    type: _type,
+    value: _value,
+    defaultValue: _defaultValue,
+    onValueChange: _onValueChange,
+    disabled: _disabled,
+    mix: _mix,
+    ...rest
+  } = props as AccordionSingleProps
+  let { collapsible: _collapsible, ...domProps } = rest
   return domProps
 }
 

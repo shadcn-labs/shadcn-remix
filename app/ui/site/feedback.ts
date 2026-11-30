@@ -103,7 +103,7 @@ export function onHotkey(key: string, action: () => void, signal: AbortSignal) {
   document.addEventListener(
     'keydown',
     (event) => {
-      let target = event.target
+      let { target } = event
       let typing =
         target instanceof HTMLElement &&
         (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
@@ -121,8 +121,8 @@ export function installFeedback() {
   document.addEventListener(
     'click',
     (event) => {
-      let target = event.target instanceof Element ? event.target.closest('[data-sound]') : null
-      let sound = target?.getAttribute('data-sound')
+      let target = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-sound]') : null
+      let sound = target?.dataset.sound
       if (isSoundName(sound)) playFeedback(sound)
     },
     { capture: true },

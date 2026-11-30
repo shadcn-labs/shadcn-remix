@@ -8,9 +8,9 @@ import { inlineCode, proseLink } from './styles.ts'
 export function slugify(text: string): string {
   return text
     .toLowerCase()
-    .replace(/[`'?]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
+    .replaceAll(/[`'?]/g, '')
+    .replaceAll(/[^a-z0-9]+/g, '-')
+    .replaceAll(/^-|-$/g, '')
 }
 
 const h2Styles = css({
@@ -73,18 +73,18 @@ export function InlineText(handle: Handle<{ text: string }>) {
     let parts: RemixNode[] = []
     let pattern = /`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)/g
     let last = 0
-    let text = handle.props.text
+    let { text } = handle.props
     for (let match of text.matchAll(pattern)) {
       if (match.index > last) parts.push(text.slice(last, match.index))
-      if (match[1] !== undefined) {
-        parts.push(<code mix={inlineCode}>{match[1]}</code>)
-      } else {
-        let external = /^https?:/.test(match[3]!)
+      if (match[1] === undefined) {
+        let external = /^https?:/.test(match[3])
         parts.push(
           <a href={match[3]} mix={proseLink} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
             {match[2]}
           </a>,
         )
+      } else {
+        parts.push(<code mix={inlineCode}>{match[1]}</code>)
       }
       last = match.index + match[0].length
     }

@@ -46,15 +46,16 @@ export const DocsNavLink = clientEntry(
   },
 )
 
+function go(href: string | undefined) {
+  if (!href) return
+  playFeedback('click')
+  void navigate(href)
+}
+
 /** `←` / `→` go to the previous / next docs page (shadcn-cssinjs `DocsKeyboardShortcuts`). */
 export const DocsKeyboardShortcuts = clientEntry(
   import.meta.url,
   function DocsKeyboardShortcuts(handle: Handle<{ previous?: string; next?: string }>) {
-    let go = (href: string | undefined) => {
-      if (!href) return
-      playFeedback('click')
-      void navigate(href)
-    }
     handle.queueTask(() => {
       onHotkey('ArrowLeft', () => go(handle.props.previous), handle.signal)
       onHotkey('ArrowRight', () => go(handle.props.next), handle.signal)

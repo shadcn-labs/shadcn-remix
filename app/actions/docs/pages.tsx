@@ -17,7 +17,7 @@ export interface DocsPageContext {
 /** Docs pages outside the component catalog, in sidebar order: `content/<section>.md`. */
 export type DocsSection = 'introduction' | 'installation' | 'theming' | 'registry' | 'mcp' | 'changelog'
 
-const contentDir = new URL('./content/', import.meta.url)
+const contentDir = new URL('content/', import.meta.url)
 
 async function loadSection(section: DocsSection): Promise<DocPage> {
   let { path, attributes, body } = await readDocFile(new URL(`${section}.md`, contentDir))

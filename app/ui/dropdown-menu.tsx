@@ -67,7 +67,7 @@ function createOpenStateSync(handle: Handle<object>, dropdown: MenuState) {
   let initialized = false
 
   return (props: DropdownMenuProps) => {
-    let {isOpen} = dropdown
+    let { isOpen } = dropdown
     if (isOpen !== reportedOpen) {
       reportedOpen = isOpen
       handle.queueTask(() => props.onOpenChange?.(isOpen))
@@ -101,7 +101,7 @@ function positionContent(
   alignOffset: number,
   extra: AnchorOptions = {},
 ) {
-  let {anchor} = surface
+  let { anchor } = surface
   if (!anchor) return
   let alignShift = align === 'end' ? -alignOffset : alignOffset
   let vertical = side === 'top' || side === 'bottom'
@@ -301,6 +301,11 @@ const indicatorStyles = css({
 const checkIconStyles = css({ width: '1rem', height: '1rem' })
 const circleIconStyles = css({ width: '0.5rem', height: '0.5rem', fill: 'currentColor' })
 
+function checkedState(checked: boolean | 'indeterminate'): 'checked' | 'unchecked' | 'indeterminate' {
+  if (checked === 'indeterminate') return 'indeterminate'
+  return checked ? 'checked' : 'unchecked'
+}
+
 export interface DropdownMenuCheckboxItemProps extends Props<'div'> {
   checked?: boolean | 'indeterminate'
   onCheckedChange?: (checked: boolean) => void
@@ -324,7 +329,7 @@ export function DropdownMenuCheckboxItem(handle: Handle<DropdownMenuCheckboxItem
     return (
       <div
         data-slot="dropdown-menu-checkbox-item"
-        data-state={checked === 'indeterminate' ? 'indeterminate' : (checked ? 'checked' : 'unchecked')}
+        data-state={checkedState(checked)}
         data-disabled={disabled ? '' : undefined}
         {...props}
         mix={[
@@ -368,7 +373,7 @@ export function DropdownMenuRadioGroup(handle: Handle<DropdownMenuRadioGroupProp
   })
 
   return () => {
-    let { value, onValueChange, ...props } = handle.props
+    let { value: _value, onValueChange: _onValueChange, ...props } = handle.props
     return <div role="group" data-slot="dropdown-menu-radio-group" {...props} />
   }
 }

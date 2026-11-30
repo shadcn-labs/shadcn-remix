@@ -11,12 +11,16 @@ const isHmr = process.env.REMIX_NODE_HMR === '1'
 const server = http.createServer(createRequestListener(router.fetch, { trustProxy: isHmr }))
 
 server.listen(port, () => {
-  if (isHmr) {
-    import('remix/node-hmr/runtime').then((nodeHmr) => nodeHmr.emitServerReady())
-  }
+  if (isHmr) void emitHmrServerReady()
 
   console.log(`Server listening on http://localhost:${hmrProxyPort ?? port}`)
 })
+
+async function emitHmrServerReady() {
+  // Only loadable inside the `remix/node-hmr` child process, so it cannot be static.
+  let nodeHmr = await import('remix/node-hmr/runtime')
+  nodeHmr.emitServerReady()
+}
 
 let shuttingDown = false
 

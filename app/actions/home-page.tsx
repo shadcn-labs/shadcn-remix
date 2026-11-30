@@ -86,7 +86,7 @@ const ctasStyles = css({
 const ctaIcon = css({ '@media (width < 40rem)': { '& svg': { display: 'none' } } })
 
 /** Every installable component, alphabetical, for the command box to cycle through. */
-const REGISTRY_ITEM_NAMES = componentDocs.map((doc) => doc.slug).sort((a, b) => a.localeCompare(b, 'en'))
+const REGISTRY_ITEM_NAMES = componentDocs.map((doc) => doc.slug).toSorted((a, b) => a.localeCompare(b, 'en'))
 
 /** shadcn-cssinjs `CardsDemo`: a muted band, cards cut off under a fade at the bottom. */
 const showcaseCanvas = css({

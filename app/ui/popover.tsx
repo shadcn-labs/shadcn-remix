@@ -10,6 +10,8 @@ export type DismissReason = 'escape-key' | 'outside-click' | 'focus-outside'
 // layer (`popover="manual"`), so `overflow: hidden` ancestors never clip it.
 // ---------------------------------------------------------------------------------------------
 
+const noop: () => void = () => null
+
 export interface FloatingLayerOptions {
   /** Whether the layer is shown. While `false` the host plays its exit animation, then hides. */
   open: boolean
@@ -28,7 +30,7 @@ export interface FloatingLayerOptions {
   /** Arrow element inside the layer; it is centred on the anchor like Radix's `<Arrow>`. */
   arrow?: () => HTMLElement | null | undefined
   /** Positions the host itself instead of anchoring it (select's item-aligned mode). */
-  position?: (node: HTMLElement) => (() => void) | void
+  position?: (node: HTMLElement) => (() => void) | undefined
   /** Targets that do not count as "outside" (e.g. the trigger). */
   inside?: (target: Node) => boolean
   /** Called on Escape (topmost layer only), outside pointerdown and, if enabled, outside focus. */
@@ -100,9 +102,9 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
   let token = {}
   let shown = false
   let closing = false
-  let stopPositioning = () => {}
-  let stopListening = () => {}
-  let stopExit = () => {}
+  let stopPositioning = noop
+  let stopListening = noop
+  let stopExit = noop
   let placementKey = ''
 
   /**
@@ -124,26 +126,18 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
     let viewportWidth = document.documentElement.clientWidth
     let viewportHeight = document.documentElement.clientHeight
     let offset = sideOffset + arrowHeight
-    let cross = align === 'center' ? 0 : (align === 'end' ? -alignOffset : alignOffset)
+    let cross = { start: alignOffset, center: 0, end: -alignOffset }[align]
 
     let coordsFor = (side: Side) => {
       if (side === 'top' || side === 'bottom') {
-        let x =
-          align === 'start' ? rect.left : (align === 'end' ? rect.right - width : rect.left + (rect.width - width) / 2)
+        let x = { start: rect.left, center: rect.left + (rect.width - width) / 2, end: rect.right - width }[align]
         return { x: x + cross, y: side === 'bottom' ? rect.bottom + offset : rect.top - height - offset }
       }
-      let y =
-        align === 'start' ? rect.top : (align === 'end' ? rect.bottom - height : rect.top + (rect.height - height) / 2)
+      let y = { start: rect.top, center: rect.top + (rect.height - height) / 2, end: rect.bottom - height }[align]
       return { x: side === 'right' ? rect.right + offset : rect.left - width - offset, y: y + cross }
     }
     let overflowOf = (side: Side, { x, y }: { x: number; y: number }) =>
-      side === 'bottom'
-        ? y + height - viewportHeight
-        : side === 'top'
-          ? -y
-          : side === 'right'
-            ? x + width - viewportWidth
-            : -x
+      ({ top: -y, right: x + width - viewportWidth, bottom: y + height - viewportHeight, left: -x })[side]
 
     let side = options.side ?? 'bottom'
     let coords = coordsFor(side)
@@ -175,10 +169,18 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
     setAttribute(node, 'data-align', align)
     setStyle(node, `--radix-${name}-trigger-width`, `${rect.width}px`)
     setStyle(node, `--radix-${name}-trigger-height`, `${rect.height}px`)
-    let availableWidth =
-      side === 'left' ? rect.left - offset : (side === 'right' ? viewportWidth - rect.right - offset : viewportWidth)
-    let availableHeight =
-      side === 'top' ? rect.top - offset : (side === 'bottom' ? viewportHeight - rect.bottom - offset : viewportHeight)
+    let availableWidth = {
+      top: viewportWidth,
+      right: viewportWidth - rect.right - offset,
+      bottom: viewportWidth,
+      left: rect.left - offset,
+    }[side]
+    let availableHeight = {
+      top: rect.top - offset,
+      right: viewportHeight,
+      bottom: viewportHeight - rect.bottom - offset,
+      left: viewportHeight,
+    }[side]
     setStyle(node, `--radix-${name}-content-available-width`, `${Math.max(0, availableWidth)}px`)
     setStyle(node, `--radix-${name}-content-available-height`, `${Math.max(0, availableHeight)}px`)
 
@@ -186,7 +188,7 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
     let originX = alignOrigin
     let originY = alignOrigin
     if (arrow) {
-      let {style} = arrow
+      let { style } = arrow
       style.position = 'absolute'
       for (let edge of ['top', 'right', 'bottom', 'left'] as const) style[edge] = ''
       if (vertical) {
@@ -202,23 +204,21 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
       style.transformOrigin = arrowTransformOrigin[side]
       style.transform = arrowTransform[side]
     }
-    let origin =
-      side === 'bottom'
-        ? `${originX} ${-arrowHeight}px`
-        : side === 'top'
-          ? `${originX} ${height + arrowHeight}px`
-          : side === 'right'
-            ? `${-arrowHeight}px ${originY}`
-            : `${width + arrowHeight}px ${originY}`
+    let origin = {
+      top: `${originX} ${height + arrowHeight}px`,
+      right: `${-arrowHeight}px ${originY}`,
+      bottom: `${originX} ${-arrowHeight}px`,
+      left: `${width + arrowHeight}px ${originY}`,
+    }[side]
     setStyle(node, `--radix-${name}-content-transform-origin`, origin)
   }
 
   function position() {
     stopPositioning()
-    stopPositioning = () => {}
+    stopPositioning = noop
     if (!node) return
     if (options.position) {
-      stopPositioning = options.position(node) ?? (() => {})
+      stopPositioning = options.position(node) ?? noop
       return
     }
     // Like Radix's `autoUpdate`, follow the anchor while shown (scroll, resize, layout shifts).
@@ -232,6 +232,7 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
   }
 
   function listen() {
+    let { inside } = options
     let onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || layerStack.at(-1) !== token) return
       if (event.defaultPrevented) return
@@ -239,7 +240,7 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
       options.onDismiss?.('escape-key')
     }
     let onOutside = (reason: DismissReason, target: EventTarget | null) => {
-      if (!(target instanceof Node) || !node || node.contains(target) || options.inside?.(target)) return
+      if (!(target instanceof Node) || !node || node.contains(target) || inside?.(target)) return
       if (reason === 'focus-outside' && !options.dismissOnFocusOutside) return
       options.onDismiss?.(reason)
     }
@@ -257,7 +258,7 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
       document.removeEventListener('keydown', onKeyDown)
       document.removeEventListener('focusin', onFocusIn)
       document.removeEventListener('pointerdown', onPointerDown, true)
-      stopListening = () => {}
+      stopListening = noop
     }
   }
 
@@ -274,7 +275,7 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
     stopExit()
     stopListening()
     stopPositioning()
-    stopPositioning = () => {}
+    stopPositioning = noop
     shown = false
     closing = false
     if (node?.isConnected && node.matches(':popover-open')) node.hidePopover()
@@ -285,7 +286,7 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
     stopListening()
     options.onClose?.()
     if (!node || options.exitAnimation === false) return hide()
-    let {animationName} = getComputedStyle(node)
+    let { animationName } = getComputedStyle(node)
     if (!animationName || animationName === 'none') return hide()
     let host = node
     let onEnd = (event: AnimationEvent) => {
@@ -297,7 +298,7 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
     stopExit = () => {
       host.removeEventListener('animationend', onEnd)
       host.removeEventListener('animationcancel', onEnd)
-      stopExit = () => {}
+      stopExit = noop
     }
   }
 
@@ -305,7 +306,7 @@ export const floatingLayer = createMixin<HTMLElement, [FloatingLayerOptions]>((h
 
   return (nextOptions) => {
     options = nextOptions
-    let key = [options.side, options.align, options.sideOffset, options.alignOffset].join(",")
+    let key = [options.side, options.align, options.sideOffset, options.alignOffset].join(',')
     handle.queueTask((host) => {
       node = host
       if (options.open) {

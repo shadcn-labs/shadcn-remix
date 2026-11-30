@@ -68,6 +68,11 @@ const bubbleInputStyles = css({
   margin: 0,
 })
 
+function checkedState(checked: CheckedState): 'checked' | 'unchecked' | 'indeterminate' {
+  if (checked === 'indeterminate') return 'indeterminate'
+  return checked ? 'checked' : 'unchecked'
+}
+
 /**
  * A control that allows the user to toggle between checked and not checked. Renders a
  * `<button role="checkbox">`; when it belongs to a form, a hidden native checkbox mirrors its
@@ -104,7 +109,7 @@ export function Checkbox(handle: Handle<CheckboxProps>) {
       ...props
     } = handle.props
     let checked = current()
-    let state = checked === 'indeterminate' ? 'indeterminate' : (checked ? 'checked' : 'unchecked')
+    let state = checkedState(checked)
 
     handle.queueTask(() => {
       if (bubbleInput) bubbleInput.indeterminate = checked === 'indeterminate'

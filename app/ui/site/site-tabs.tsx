@@ -8,7 +8,7 @@ export const SITE_TABS_SYNC_EVENT = 'site:tabs'
 
 export interface SiteTabsProps {
   /** Tab values and labels, in order. */
-  tabs: Array<{ value: string; label: string }>
+  tabs: { value: string; label: string }[]
   defaultValue: string
   /**
    * Shared preference key: every `SiteTabs` with the same key follows the same choice, and it is
@@ -124,20 +124,18 @@ export const SiteTabs = clientEntry(import.meta.url, function SiteTabs(handle: H
         ]}
       >
         {isPm && pmIcons[value] ? <PmIcon name={value} /> : null}
-        {tabs.map((tab) => {
-          return (
-            <button
-              key={tab.value}
-              type="button"
-              role="tab"
-              data-sound={isPm ? 'tabSwitch' : undefined}
-              aria-selected={tab.value === value ? 'true' : 'false'}
-              mix={[isPm ? pmTrigger : underlineTrigger, on('click', () => select(tab.value))]}
-            >
-              {tab.label}
-            </button>
-          )
-        })}
+        {tabs.map((tab) => (
+          <button
+            key={tab.value}
+            type="button"
+            role="tab"
+            data-sound={isPm ? 'tabSwitch' : undefined}
+            aria-selected={tab.value === value ? 'true' : 'false'}
+            mix={[isPm ? pmTrigger : underlineTrigger, on('click', () => select(tab.value))]}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
     )
   }
@@ -152,7 +150,7 @@ const pmIconStyles = css({
 
 function PmIcon(handle: Handle<{ name: string }>) {
   return () => {
-    let Icon = pmIcons[handle.props.name]!
+    let Icon = pmIcons[handle.props.name]
     return <Icon mix={pmIconStyles} />
   }
 }

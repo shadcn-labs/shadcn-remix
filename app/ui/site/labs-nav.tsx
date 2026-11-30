@@ -6,6 +6,8 @@ import { Popover, PopoverContent, PopoverTrigger } from '../popover.tsx'
 import { LABS_LATEST, LABS_NAV_SECTIONS, withUtm, type LabsNavLink } from './constants.ts'
 import { containerWrapper, noScrollbar, transitionColors } from './styles.ts'
 
+const noop: () => void = () => null
+
 /** `lg:hidden` */
 const mobileOnly = css({ '@media (min-width: 64rem)': { display: 'none' } })
 
@@ -322,24 +324,25 @@ function LabsNavDesktop(handle: Handle) {
   let wasClickClose = false
   let wasEscapeClose = false
   let pointerMoveOpened = false
-  let stopListening = () => {}
+  let stopListening = noop
 
   let isInside = (target: EventTarget | null) =>
     target instanceof Node && (!!trigger?.contains(target) || !!panel?.contains(target))
 
+  let onKeyDown = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape' || event.defaultPrevented) return
+    wasEscapeClose = true
+    setOpen(false)
+    trigger?.focus()
+  }
+  let onPointerDown = (event: PointerEvent) => {
+    if (!isInside(event.target)) setOpen(false)
+  }
+  let onFocusIn = (event: FocusEvent) => {
+    if (!isInside(event.target)) setOpen(false)
+  }
+
   let listen = () => {
-    let onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || event.defaultPrevented) return
-      wasEscapeClose = true
-      setOpen(false)
-      trigger?.focus()
-    }
-    let onPointerDown = (event: PointerEvent) => {
-      if (!isInside(event.target)) setOpen(false)
-    }
-    let onFocusIn = (event: FocusEvent) => {
-      if (!isInside(event.target)) setOpen(false)
-    }
     document.addEventListener('keydown', onKeyDown)
     document.addEventListener('focusin', onFocusIn)
     let timer = window.setTimeout(() => document.addEventListener('pointerdown', onPointerDown, true))
@@ -348,7 +351,7 @@ function LabsNavDesktop(handle: Handle) {
       document.removeEventListener('keydown', onKeyDown)
       document.removeEventListener('focusin', onFocusIn)
       document.removeEventListener('pointerdown', onPointerDown, true)
-      stopListening = () => {}
+      stopListening = noop
     }
   }
 

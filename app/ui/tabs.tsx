@@ -171,7 +171,7 @@ export function TabsList(handle: Handle<TabsListProps>) {
 
   return () => {
     let { variant = 'default', mix, ...props } = handle.props
-    let {orientation} = context
+    let { orientation } = context
     return (
       <div
         data-slot="tabs-list"

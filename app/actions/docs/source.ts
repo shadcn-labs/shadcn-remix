@@ -32,9 +32,14 @@ export function readDocFile(url: URL): Promise<DocFile> {
   let cached = cache.get(url.href)
   if (cached) return cached
 
-  let file = fs.readFile(url, 'utf8').then((text) => parseDocFile(text, url.href.slice(appDir.href.length)))
+  let file = loadDocFile(url)
   if (isProduction) cache.set(url.href, file)
   return file
+}
+
+async function loadDocFile(url: URL): Promise<DocFile> {
+  let text = await fs.readFile(url, 'utf-8')
+  return parseDocFile(text, url.href.slice(appDir.href.length))
 }
 
 function parseDocFile(text: string, path: string): DocFile {
@@ -47,7 +52,7 @@ function parseDocFile(text: string, path: string): DocFile {
  * source too: the clean-markdown export slices it by node position.
  */
 export function parseMarkdown(body: string, origin: string): { root: Root; source: string } {
-  let source = body.replaceAll(ORIGIN_PLACEHOLDER, origin).replace(/\r\n?/g, '\n')
+  let source = body.replaceAll(ORIGIN_PLACEHOLDER, origin).replaceAll(/\r\n?/g, '\n')
   let root = parser.runSync(parser.parse(source)) as Root
 
   // Only block directives are components; keep accidental `:name` text (as in `a:b`) literal.
@@ -81,7 +86,7 @@ export function readOptionalStringArray(value: unknown, where: string): string[]
 }
 
 export function readArray(value: unknown, where: string): unknown[] {
-  if (!Array.isArray(value)) throw new Error(`${where} must be a list`)
+  if (!Array.isArray(value)) throw new TypeError(`${where} must be a list`)
   return value
 }
 
