@@ -1,0 +1,222 @@
+---
+title: Dropdown Menu
+description: Displays a menu to the user — such as a set of actions or functions — triggered by a button.
+dependencies:
+  - '@remix-run/ui'
+registryDependencies:
+  - icons
+remixUiPrimitive: menu
+api:
+  - name: DropdownMenu
+    props:
+      - name: open
+        type: boolean
+        description: Controlled open state.
+      - name: defaultOpen
+        type: boolean
+        description: Open on first render when uncontrolled.
+      - name: onOpenChange
+        type: '((open: boolean) => void)'
+        description: Called when the menu opens or closes.
+  - name: DropdownMenuPortal
+    description: Renders menu content in the browser’s top layer using a native popover.
+    props: []
+  - name: DropdownMenuTrigger
+    props:
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DropdownMenuContent
+    props:
+      - name: side
+        type: Side
+        default: '"bottom"'
+      - name: align
+        type: Align
+        default: '"center"'
+      - name: sideOffset
+        type: number
+        default: '4'
+      - name: alignOffset
+        type: number
+        default: '0'
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DropdownMenuGroup
+    props:
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DropdownMenuItem
+    props:
+      - name: inset
+        type: boolean
+      - name: variant
+        type: '"default" | "destructive"'
+        default: '"default"'
+      - name: disabled
+        type: boolean
+        default: 'false'
+      - name: textValue
+        type: string
+        description: Text used for typeahead; defaults to the item's text content.
+      - name: onSelect
+        type: '((event: MenuSelectEvent) => void)'
+        description: 'Called when the item is selected (click, Enter or Space). The menu then closes.'
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DropdownMenuCheckboxItem
+    props:
+      - name: checked
+        type: boolean | "indeterminate"
+        default: 'false'
+      - name: onCheckedChange
+        type: '((checked: boolean) => void)'
+      - name: disabled
+        type: boolean
+        default: 'false'
+      - name: textValue
+        type: string
+      - name: onSelect
+        type: '((event: MenuSelectEvent) => void)'
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DropdownMenuRadioGroup
+    props:
+      - name: value
+        type: string
+      - name: onValueChange
+        type: '((value: string) => void)'
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DropdownMenuRadioItem
+    props:
+      - name: value
+        type: string
+      - name: disabled
+        type: boolean
+        default: 'false'
+      - name: textValue
+        type: string
+      - name: onSelect
+        type: '((event: MenuSelectEvent) => void)'
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DropdownMenuLabel
+    props:
+      - name: inset
+        type: boolean
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DropdownMenuSeparator
+    props:
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DropdownMenuShortcut
+    props:
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DropdownMenuSub
+    props:
+      - name: open
+        type: boolean
+        description: Controlled open state.
+      - name: defaultOpen
+        type: boolean
+        description: Open on first render when uncontrolled.
+      - name: onOpenChange
+        type: '((open: boolean) => void)'
+        description: Called when the menu opens or closes.
+  - name: DropdownMenuSubTrigger
+    props:
+      - name: inset
+        type: boolean
+      - name: disabled
+        type: boolean
+        default: 'false'
+      - name: textValue
+        type: string
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DropdownMenuSubContent
+    props:
+      - name: sideOffset
+        type: number
+        default: '0'
+      - name: alignOffset
+        type: number
+        default: '0'
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+---
+
+::example{name="dropdown-menu-demo"}
+
+## Installation
+
+::component-install
+
+## Usage
+
+```tsx
+import { buttonVariants } from '#app/ui/button.tsx'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '#app/ui/dropdown-menu.tsx'
+```
+
+```tsx
+<DropdownMenu>
+  <DropdownMenuTrigger mix={buttonVariants({ variant: 'outline' })}>Open</DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>My Account</DropdownMenuLabel>
+      <DropdownMenuItem>Profile</DropdownMenuItem>
+      <DropdownMenuItem>Billing</DropdownMenuItem>
+    </DropdownMenuGroup>
+    <DropdownMenuSeparator />
+    <DropdownMenuGroup>
+      <DropdownMenuItem>Team</DropdownMenuItem>
+      <DropdownMenuItem>Subscription</DropdownMenuItem>
+    </DropdownMenuGroup>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+## Examples
+
+### Checkboxes
+
+Use `DropdownMenuCheckboxItem` for toggles.
+
+::example{name="dropdown-menu-checkboxes"}
+
+### Radio Group
+
+Use `DropdownMenuRadioGroup` for exclusive choices.
+
+::example{name="dropdown-menu-radio-group"}
+
+### Dialog
+
+::example{name="dropdown-menu-dialog"}
+
+## API Reference
+
+::api-reference

@@ -63,6 +63,15 @@ export const kbd = css({
     backgroundColor: 'rgb(255 255 255 / 0.1)',
     boxShadow: 'inset 0 -1px 2px rgb(255 255 255 / 0.1)',
   },
+  '[data-slot="tooltip-content"] &': {
+    backgroundColor: 'rgb(255 255 255 / 0.2)',
+    color: 'var(--background)',
+    boxShadow: 'inset 0 -1px 2px rgb(255 255 255 / 0.2)',
+  },
+  '.dark [data-slot="tooltip-content"] &': {
+    backgroundColor: 'rgb(0 0 0 / 0.1)',
+    boxShadow: 'inset 0 -1px 2px rgb(0 0 0 / 0.1)',
+  },
   '& svg:not([class*="size-"])': { width: '0.75rem', height: '0.75rem' },
 })
 

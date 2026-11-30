@@ -50,13 +50,13 @@ export function Document(handle: Handle<DocumentProps>) {
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <meta name="theme-color" content={META_THEME_COLORS.light} />
           <script innerHTML={unsafeHTML(themeScript)} />
-          <title>{title ? `${title} - ${SITE_NAME}` : `${SITE_NAME} - ${SITE_DESCRIPTION.split('.')[0]}`}</title>
+          <title>{title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | ${SITE_DESCRIPTION.split('.')[0]}`}</title>
           <meta name="description" content={description} />
           <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
           <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
           <meta property="og:type" content="website" />
           <meta property="og:site_name" content={SITE_NAME} />
-          <meta property="og:title" content={title ? `${title} - ${SITE_NAME}` : SITE_NAME} />
+          <meta property="og:title" content={title ? `${title} | ${SITE_NAME}` : SITE_NAME} />
           <meta property="og:description" content={description} />
           <meta property="og:image" content={`${SITE_URL}/opengraph-image.png`} />
           <meta name="twitter:card" content="summary_large_image" />

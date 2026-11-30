@@ -23,6 +23,7 @@ import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel } from '.
 import { CreditCardIcon, EllipsisIcon } from '../../ui/icons.tsx'
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '../../ui/item.tsx'
 import { Switch } from '../../ui/switch.tsx'
+import { showcaseCard, showcaseCardContent, showcaseCardFooter, showcaseCardHeader } from './showcase-card.ts'
 
 const methods = [
   { brand: 'Visa', lastFour: '4242' },
@@ -37,8 +38,6 @@ const notifications = [
   { id: 'market', label: 'Market updates', description: 'Portfolio summaries and price alerts.', enabled: false },
 ]
 
-const compactCard = css({ gap: '1rem', paddingBlock: '1.25rem' })
-const cardInset = css({ paddingInline: '1.25rem' })
 const menuButton = buttonVariants({ variant: 'ghost', size: 'icon-sm' })
 const paymentList = css({ gap: '0.375rem' })
 const paymentRow = css({ flexWrap: 'nowrap', gap: '0.5rem', padding: '0.625rem' })
@@ -56,8 +55,8 @@ export const PaymentMethods = clientEntry(import.meta.url, function PaymentMetho
   let defaultMethod = methods[0].lastFour
 
   return () => (
-    <Card mix={compactCard}>
-      <CardHeader mix={cardInset}>
+    <Card mix={showcaseCard}>
+      <CardHeader mix={showcaseCardHeader}>
         <CardTitle>Payment methods</CardTitle>
         <CardDescription>Manage your saved cards.</CardDescription>
         <CardAction>
@@ -85,7 +84,7 @@ export const PaymentMethods = clientEntry(import.meta.url, function PaymentMetho
           </DropdownMenu>
         </CardAction>
       </CardHeader>
-      <CardContent mix={cardInset}>
+      <CardContent mix={showcaseCardContent}>
         <ItemGroup aria-label="Saved cards" mix={paymentList}>
           {methods.map(({ brand, lastFour }) => (
             <Item key={lastFour} role="listitem" variant="muted" size="sm" mix={paymentRow}>
@@ -116,12 +115,12 @@ export const NotificationSettings = clientEntry(
       let activeCount = saved.reduce((count, enabled) => count + Number(enabled), 0)
 
       return (
-        <Card mix={compactCard}>
-          <CardHeader mix={cardInset}>
+        <Card mix={showcaseCard}>
+          <CardHeader mix={showcaseCardHeader}>
             <CardTitle>Notifications</CardTitle>
             <CardDescription>Choose which email and push alerts you receive.</CardDescription>
           </CardHeader>
-          <CardContent mix={cardInset}>
+          <CardContent mix={showcaseCardContent}>
             <FieldGroup role="group" aria-label="Notification preferences" mix={notificationList}>
               {notifications.map(({ id, label, description }, index) => {
                 let switchId = `${handle.id}-${id}`
@@ -147,7 +146,7 @@ export const NotificationSettings = clientEntry(
               })}
             </FieldGroup>
           </CardContent>
-          <CardFooter mix={[cardInset, notificationFooter]}>
+          <CardFooter mix={[showcaseCardFooter, notificationFooter]}>
             <p role="status" mix={notificationStatus}>
               {changed ? 'Unsaved changes' : `${activeCount} of ${notifications.length} alerts enabled`}
             </p>

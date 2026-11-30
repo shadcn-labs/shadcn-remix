@@ -42,9 +42,8 @@ import { RadioGroup, RadioGroupItem } from '../../ui/radio-group.tsx'
 import { Separator } from '../../ui/separator.tsx'
 import { Switch } from '../../ui/switch.tsx'
 import { Textarea } from '../../ui/textarea.tsx'
+import { showcaseCard, showcaseCardContent, showcaseCardFooter, showcaseCardHeader } from './showcase-card.ts'
 
-const compactCard = css({ paddingBlock: '1rem', gap: '1rem' })
-const inset = css({ minWidth: 0, paddingInline: '1rem' })
 const stack = css({ display: 'grid', gap: '1rem' })
 const fields = css({ display: 'grid', gap: '0.75rem' })
 const row = css({ display: 'flex', alignItems: 'center', gap: '0.5rem' })
@@ -92,8 +91,8 @@ export const ComponentSampler = clientEntry(import.meta.url, function ComponentS
   }
 
   return () => (
-    <Card role="region" aria-label="Component sampler" mix={compactCard}>
-      <CardContent mix={[inset, stack]}>
+    <Card role="region" aria-label="Component sampler" mix={showcaseCard}>
+      <CardContent mix={[showcaseCardContent, stack]}>
         <div mix={[row, wrap]}>
           <Button
             size="sm"
@@ -270,8 +269,8 @@ const navLink = css({
 
 export function ShowcaseNavigation() {
   return () => (
-    <Card mix={compactCard}>
-      <CardContent mix={[inset, fields]}>
+    <Card mix={showcaseCard}>
+      <CardContent mix={[showcaseCardContent, fields]}>
         <div mix={row}>
           <Avatar aria-hidden="true"><AvatarFallback>SR</AvatarFallback></Avatar>
           <div>
@@ -321,12 +320,12 @@ const goalFooter = css({ justifyContent: 'center', textAlign: 'center' })
 
 export function SavingsTargets() {
   return () => (
-    <Card mix={compactCard}>
-      <CardHeader mix={inset}>
+    <Card mix={showcaseCard}>
+      <CardHeader mix={showcaseCardHeader}>
         <CardTitle><h3>Savings Targets</h3></CardTitle>
         <CardDescription>Track progress on your active savings goals.</CardDescription>
       </CardHeader>
-      <CardContent mix={inset}>
+      <CardContent mix={showcaseCardContent}>
         <ItemGroup mix={goalList}>
           {savingsGoals.map(({ label, target, saved, percent }) => (
             <Item key={label} role="listitem" variant="muted" size="sm" mix={goalItem}>
@@ -343,7 +342,7 @@ export function SavingsTargets() {
           ))}
         </ItemGroup>
       </CardContent>
-      <CardFooter mix={[inset, goalFooter]}>
+      <CardFooter mix={[showcaseCardFooter, goalFooter]}>
         <CardDescription>You have not met your targets for this year.</CardDescription>
       </CardFooter>
     </Card>

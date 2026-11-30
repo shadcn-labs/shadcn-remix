@@ -6,6 +6,7 @@ import { CheckIcon, ChevronDownIcon, CopyIcon } from '../icons.tsx'
 import { ChatGptIcon, ClaudeIcon, CursorIcon, GeminiIcon, GrokIcon, PerplexityIcon, V0Icon } from './brand-icons.tsx'
 import { copyText } from './copy-button.tsx'
 import { SITE } from './constants.ts'
+import { playFeedback } from './feedback.ts'
 
 const groupStyles = css({
   position: 'relative',
@@ -70,6 +71,7 @@ export const CopyPage = clientEntry(
         <button
           type="button"
           data-slot="button"
+          data-sound="copy"
           mix={[
             buttonVariants({ variant: 'secondary', size: 'sm' }),
             copyStyles,
@@ -88,13 +90,18 @@ export const CopyPage = clientEntry(
           {copied ? <CheckIcon /> : <CopyIcon />}
           Copy Page
         </button>
-        <DropdownMenu>
+        <DropdownMenu onOpenChange={(open) => playFeedback(open ? 'dropdownOpen' : 'dropdownClose', { haptic: false })}>
           <DropdownMenuTrigger aria-label="More page actions" mix={[buttonVariants({ variant: 'secondary', size: 'sm' }), menuTriggerStyles]}>
             <ChevronDownIcon />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" mix={menuStyles}>
             {TARGETS.map(({ label, Icon, href }) => (
-              <DropdownMenuItem onSelect={() => window.open(href(handle.props.url), '_blank', 'noopener')}>
+              <DropdownMenuItem
+                onSelect={() => {
+                  playFeedback('click')
+                  window.open(href(handle.props.url), '_blank', 'noopener')
+                }}
+              >
                 <Icon />
                 {label}
               </DropdownMenuItem>

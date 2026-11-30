@@ -4,6 +4,7 @@ import { buttonVariants } from '../button.tsx'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '../dialog.tsx'
 import { ArrowRightIcon, CircleDashedIcon, CornerDownLeftIcon, SearchIcon } from '../icons.tsx'
 import type { NavLink, SiteNav } from './constants.ts'
+import { playFeedback } from './feedback.ts'
 import { kbd, noScrollbar, srOnly } from './styles.ts'
 
 const triggerStyles = css({
@@ -160,6 +161,7 @@ export const CommandMenu = clientEntry(import.meta.url, function CommandMenu(han
   let isMac = true
 
   let setOpen = (next: boolean) => {
+    if (next !== open) playFeedback(next ? 'modalOpen' : 'modalClose', { haptic: false })
     open = next
     query = ''
     selected = 0

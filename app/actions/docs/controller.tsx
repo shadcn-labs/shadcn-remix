@@ -26,5 +26,14 @@ export default createController(routes.docs, {
     async theming(context) {
       return context.render(await docsPage('theming', pageContext(context.url)))
     },
+    async registry(context) {
+      return context.render(await docsPage('registry', pageContext(context.url)))
+    },
+    async mcp(context) {
+      return context.render(await docsPage('mcp', pageContext(context.url)))
+    },
+    async changelog(context) {
+      return context.render(await docsPage('changelog', pageContext(context.url)))
+    },
   },
 })

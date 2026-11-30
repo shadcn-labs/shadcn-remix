@@ -71,7 +71,11 @@ export function SiteHeader(handle: Handle<SiteHeaderProps>) {
           <div mix={innerStyles}>
             <MobileNav nav={nav} />
             <div style={{ display: 'flex', alignItems: 'center' }}>
-              <a href={routes.home.href()} mix={[buttonVariants({ variant: 'ghost', size: 'icon-sm' }), logoStyles]}>
+              <a
+                href={routes.home.href()}
+                data-sound="click"
+                mix={[buttonVariants({ variant: 'ghost', size: 'icon-sm' }), logoStyles]}
+              >
                 <LogoMark />
                 <span mix={srOnly}>{SITE.NAME}</span>
               </a>
@@ -81,6 +85,7 @@ export function SiteHeader(handle: Handle<SiteHeaderProps>) {
               {nav.main.map((item) => (
                 <a
                   href={item.href}
+                  data-sound="click"
                   mix={[
                     buttonVariants({ variant: 'ghost', size: 'sm' }),
                     pathname === item.href ? activeNavStyles : null,
@@ -89,9 +94,6 @@ export function SiteHeader(handle: Handle<SiteHeaderProps>) {
                   {item.title}
                 </a>
               ))}
-              <a href={LINK.SPONSOR} target="_blank" rel="noopener noreferrer" mix={buttonVariants({ variant: 'ghost', size: 'sm' })}>
-                Sponsors
-              </a>
             </nav>
             <div mix={rightStyles}>
               <div mix={searchSlotStyles}>
@@ -132,14 +134,26 @@ export const GithubStars = clientEntry(import.meta.url, function GithubStars(han
     )
     if (stars === undefined) {
       return (
-        <a href={withUtm(LINK.GITHUB)} target="_blank" rel="noopener" mix={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+        <a
+          href={withUtm(LINK.GITHUB)}
+          target="_blank"
+          rel="noopener"
+          data-sound="success"
+          mix={buttonVariants({ variant: 'ghost', size: 'sm' })}
+        >
           {link}
         </a>
       )
     }
     return (
       <Tooltip>
-        <TooltipTrigger href={withUtm(LINK.GITHUB)} target="_blank" rel="noopener" mix={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+        <TooltipTrigger
+          href={withUtm(LINK.GITHUB)}
+          target="_blank"
+          rel="noopener"
+          data-sound="success"
+          mix={buttonVariants({ variant: 'ghost', size: 'sm' })}
+        >
           {link}
         </TooltipTrigger>
         <TooltipContent>{new Intl.NumberFormat('en-US').format(stars)} stars</TooltipContent>

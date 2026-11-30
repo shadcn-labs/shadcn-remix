@@ -1,6 +1,7 @@
 import { createHighlighter, type BundledLanguage } from 'shiki'
 
-export type CodeLanguage = Extract<BundledLanguage, 'tsx' | 'ts' | 'bash' | 'css' | 'json'>
+/** `text` is shiki's built-in plain language: no grammar, no token colors. */
+export type CodeLanguage = Extract<BundledLanguage, 'tsx' | 'ts' | 'bash' | 'css' | 'json'> | 'text'
 
 export interface HighlightOptions {
   /** Render a line-number gutter (component and example sources). */

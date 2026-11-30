@@ -43,7 +43,7 @@ app/
 │   └── site/                    # Docs site chrome (header, sidebar, TOC, code blocks, …)
 ├── actions/
 │   ├── docs/components/
-│   │   ├── content/<slug>.ts    # Component page content
+│   │   ├── content/<slug>.md    # Component pages (Markdown + frontmatter)
 │   │   └── public/examples/     # One example per file, hydrated as its own client entry
 │   └── registry/                # shadcn registry endpoints
 ├── routes.ts                    # Route contract
@@ -53,6 +53,21 @@ api/index.mjs                    # Vercel Function entry
 
 `/view/<example>` renders one example alone, for comparison with
 `https://ui.shadcn.com/view/new-york-v4/<example>`.
+
+## Docs content
+
+Docs pages are Markdown with YAML frontmatter, parsed with remark (GFM and directives):
+
+- `app/actions/docs/content/<page>.md` — the guides (introduction, installation, …).
+- `app/actions/docs/components/content/<slug>.md` — one page per component. The frontmatter holds
+  the registry metadata (`title`, `description`, `dependencies`, `registryDependencies`,
+  `remixUiPrimitive`) and the `api` prop tables.
+
+Block directives render site components: `::example{name="button-demo"}`, `::component-install`,
+`::api-reference`, `::command{args="…"}`, `::install{packages="…"}`, `:::steps`, `::::tabs` with
+`:::tab[Label]`, `:::callout`, and `::features`. `{{origin}}` stands for the site origin. The `.md`
+mirrors, `/llms-full.txt`, and Copy Page serve the same files with every directive resolved to plain
+Markdown. See `app/actions/docs/content.tsx` for the full list.
 
 ## Scripts
 

@@ -1,0 +1,119 @@
+---
+title: Dialog
+description: 'A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.'
+registryDependencies:
+  - button
+  - icons
+api:
+  - name: Dialog
+    props:
+      - name: open
+        type: boolean
+        description: Controlled open state.
+      - name: defaultOpen
+        type: boolean
+        description: Initial open state when uncontrolled.
+      - name: onOpenChange
+        type: '((open: boolean) => void)'
+        description: Called whenever the dialog requests to open or close.
+  - name: DialogTrigger
+    props:
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DialogPortal
+    description: 'Renders the overlay and content in a native modal `<dialog>`. The browser places it in the top layer, traps focus, makes the rest of the page inert, and supports Escape to dismiss. The dialog stays open until both exit animations finish.'
+    props:
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DialogClose
+    props:
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DialogOverlay
+    props:
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DialogContent
+    props:
+      - name: showCloseButton
+        type: boolean
+        default: 'true'
+        description: Render the close (X) button in the top-right corner.
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DialogHeader
+    props:
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DialogFooter
+    props:
+      - name: showCloseButton
+        type: boolean
+        default: 'false'
+        description: Append an outline "Close" button.
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DialogTitle
+    props:
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+  - name: DialogDescription
+    props:
+      - name: mix
+        type: MixValue
+        description: 'Extra mixins, e.g. `css(...)`; applied last.'
+---
+
+::example{name="dialog-demo"}
+
+## Installation
+
+::component-install
+
+## Usage
+
+```tsx
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '#app/ui/dialog.tsx'
+```
+
+```tsx
+<Dialog>
+  <DialogTrigger>Open</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Are you absolutely sure?</DialogTitle>
+      <DialogDescription>
+        This action cannot be undone. This will permanently delete your account
+        and remove your data from our servers.
+      </DialogDescription>
+    </DialogHeader>
+  </DialogContent>
+</Dialog>
+```
+
+## Examples
+
+### Custom Close Button
+
+Replace the default close control with your own button.
+
+::example{name="dialog-close-button"}
+
+## API Reference
+
+::api-reference

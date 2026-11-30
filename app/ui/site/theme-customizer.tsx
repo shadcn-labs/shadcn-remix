@@ -4,6 +4,7 @@ import { buttonVariants } from '../button.tsx'
 import { CheckIcon, ShuffleIcon, Undo2Icon, WandSparklesIcon } from '../icons.tsx'
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from '../sheet.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../tooltip.tsx'
+import { onHotkey, playFeedback } from './feedback.ts'
 import { kbd } from './styles.ts'
 
 /** Palettes defined in `site/themes.css`; `swatch` is the dot shown in the picker. */
@@ -108,7 +109,9 @@ export const ThemeCustomizer = clientEntry(import.meta.url, function ThemeCustom
     void handle.update()
   }
   let setOpen = (value: boolean) => {
+    if (value === open) return
     open = value
+    playFeedback(open ? 'drawerOpen' : 'drawerClose', { haptic: false })
     void handle.update()
   }
 
@@ -116,19 +119,7 @@ export const ThemeCustomizer = clientEntry(import.meta.url, function ThemeCustom
     color = localStorage.getItem(THEME_COLOR_STORAGE_KEY) ?? DEFAULT_THEME_COLOR
     radius = localStorage.getItem(THEME_RADIUS_STORAGE_KEY) ?? DEFAULT_THEME_RADIUS
     void handle.update()
-    document.addEventListener(
-      'keydown',
-      (event) => {
-        let target = event.target
-        let typing =
-          target instanceof HTMLElement &&
-          (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
-        if (typing || event.metaKey || event.ctrlKey || event.altKey || event.key.toLowerCase() !== 'c') return
-        event.preventDefault()
-        setOpen(!open)
-      },
-      { signal: handle.signal },
-    )
+    onHotkey('c', () => setOpen(!open), handle.signal)
   })
 
   return () => (

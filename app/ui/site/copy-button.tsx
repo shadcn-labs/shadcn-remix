@@ -51,7 +51,7 @@ const appearanceStyles = {
   }),
   command: css({
     position: 'absolute',
-    top: '0.5rem',
+    top: '0.25rem',
     right: '0.5rem',
     zIndex: 10,
     width: '1.75rem',
@@ -105,6 +105,7 @@ export const CopyButton = clientEntry(
         <button
           type="button"
           data-slot="copy-button"
+          data-sound="copy"
           mix={[
             buttonVariants({
               variant: isPage ? 'secondary' : 'ghost',

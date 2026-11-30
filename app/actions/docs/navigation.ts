@@ -1,5 +1,5 @@
 import { routes } from '../../routes.ts'
-import type { NavLink, SiteNav } from '../../ui/site/constants.ts'
+import { GITHUB, type NavLink, type SiteNav } from '../../ui/site/constants.ts'
 import { componentDocs } from './components/content/index.ts'
 
 /** Navigation shared by the header, mobile nav, command menu and docs sidebar. */
@@ -7,12 +7,18 @@ export const siteNav: SiteNav = {
   main: [
     { title: 'Docs', href: routes.docs.index.href() },
     { title: 'Components', href: routes.docs.components.index.href() },
+    { title: 'Sponsors', href: routes.sponsors.href() },
   ],
+  /** The sidebar's "Sections", in shadcn-cssinjs order. */
   sections: [
     { title: 'Introduction', href: routes.docs.index.href() },
+    { title: 'Components', href: routes.docs.components.index.href() },
     { title: 'Installation', href: routes.docs.installation.href() },
     { title: 'Theming', href: routes.docs.theming.href() },
-    { title: 'Components', href: routes.docs.components.index.href() },
+    { title: 'Registry', href: routes.docs.registry.href() },
+    { title: 'MCP', href: routes.docs.mcp.href() },
+    { title: 'Changelog', href: routes.docs.changelog.href() },
+    { title: 'llms.txt', href: routes.llms.href() },
   ],
   components: componentDocs.map((doc) => ({
     title: doc.title,
@@ -20,8 +26,17 @@ export const siteNav: SiteNav = {
   })),
 }
 
-/** Every docs page in reading order (prev/next buttons follow it). */
-const docsOrder: NavLink[] = [...siteNav.sections, ...siteNav.components]
+const componentsHref = routes.docs.components.index.href()
+
+/**
+ * Every docs page in reading order (prev/next buttons, sitemap, llms-full.txt): the guides, then
+ * the components index and each component. `llms.txt` is a sidebar link, not a docs page.
+ */
+export const docsOrder: NavLink[] = [
+  ...siteNav.sections.filter((link) => link.href.startsWith('/docs') && link.href !== componentsHref),
+  siteNav.sections.find((link) => link.href === componentsHref)!,
+  ...siteNav.components,
+]
 
 export interface DocsNeighbours {
   previous?: NavLink
@@ -34,8 +49,12 @@ export function docsNeighbours(href: string): DocsNeighbours {
   return { previous: docsOrder[index - 1], next: docsOrder[index + 1] }
 }
 
-const GITHUB_REPO_API = 'https://api.github.com/repos/shadcn-labs/shadcn-remix'
+const GITHUB_REPO_API = `https://api.github.com/repos/${GITHUB.org}/${GITHUB.repo}`
+const GITHUB_HEADERS = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
 const STARS_TTL_MS = 60 * 60 * 1000
+const STARGAZERS_TTL_MS = 24 * 60 * 60 * 1000
+/** GitHub pages of 100 stargazers fetched at most, like the shadcn-cssinjs sponsors page. */
+const STARGAZER_PAGES = 5
 
 let stars: number | undefined
 let starsCheckedAt = 0
@@ -47,10 +66,7 @@ let starsCheckedAt = 0
 export function githubStars(): number | undefined {
   if (Date.now() - starsCheckedAt > STARS_TTL_MS) {
     starsCheckedAt = Date.now()
-    fetch(GITHUB_REPO_API, {
-      headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
-      signal: AbortSignal.timeout(5000),
-    })
+    fetch(GITHUB_REPO_API, { headers: GITHUB_HEADERS, signal: AbortSignal.timeout(5000) })
       .then((response) => (response.ok ? response.json() : undefined))
       .then((json: { stargazers_count?: number } | undefined) => {
         if (typeof json?.stargazers_count === 'number') stars = json.stargazers_count
@@ -58,4 +74,48 @@ export function githubStars(): number | undefined {
       .catch(() => {})
   }
   return stars
+}
+
+export interface Stargazer {
+  login: string
+  avatar_url: string
+}
+
+let stargazers: Promise<Stargazer[]> | undefined
+let stargazersCheckedAt = 0
+
+/**
+ * The repository's stargazers (without the author) for the sponsors page, cached for a day.
+ * The first request waits for GitHub; later ones get the cached list while a stale one refreshes.
+ */
+export function githubStargazers(): Promise<Stargazer[]> {
+  if (Date.now() - stargazersCheckedAt > STARGAZERS_TTL_MS) {
+    stargazersCheckedAt = Date.now()
+    let previous = stargazers
+    let next = fetchStargazers().then((list) => {
+      // GitHub failed or rate-limited us: try again in an hour instead of a day.
+      if (!list.length) stargazersCheckedAt = Date.now() - STARGAZERS_TTL_MS + STARS_TTL_MS
+      return list
+    })
+    stargazers = previous ? next.then((list) => (list.length ? list : previous)) : next
+    if (previous) return previous
+  }
+  return stargazers!
+}
+
+async function fetchStargazers(): Promise<Stargazer[]> {
+  let list: Stargazer[] = []
+  try {
+    for (let page = 1; page <= STARGAZER_PAGES; page++) {
+      let response = await fetch(`${GITHUB_REPO_API}/stargazers?per_page=100&page=${page}`, {
+        headers: GITHUB_HEADERS,
+        signal: AbortSignal.timeout(5000),
+      })
+      if (!response.ok) break
+      let data = (await response.json()) as Stargazer[]
+      list.push(...data)
+      if (data.length < 100) break
+    }
+  } catch {}
+  return list.filter((user) => user.login !== GITHUB.user)
 }

@@ -5,6 +5,10 @@ import {
 } from 'remix/multiple-import-maps-polyfill'
 import { run } from 'remix/component'
 
+import { installFeedback } from '../../ui/site/feedback.ts'
+
+installFeedback()
+
 const app = run({
   async loadModule(moduleUrl, exportName) {
     let mod = await importModule(moduleUrl)

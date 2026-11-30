@@ -10,6 +10,7 @@ import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '../../
 import { Progress } from '../../ui/progress.tsx'
 import { Separator } from '../../ui/separator.tsx'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../ui/table.tsx'
+import { showcaseCard, showcaseCardContent, showcaseCardFooter, showcaseCardHeader } from './showcase-card.ts'
 
 const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
 const contributions = [
@@ -42,12 +43,12 @@ const formFields = css({ gap: '1rem', '& [data-slot="input"]': { minWidth: 0 } }
 
 export const ContributionHistory = clientEntry(import.meta.url, function ContributionHistory() {
   return () => (
-    <Card>
-      <CardHeader>
+    <Card mix={showcaseCard}>
+      <CardHeader mix={showcaseCardHeader}>
         <CardTitle>Contribution History</CardTitle>
         <CardDescription>Last 6 months of activity</CardDescription>
       </CardHeader>
-      <CardContent mix={stack}>
+      <CardContent mix={[showcaseCardContent, stack]}>
         <div mix={chart} role="img" aria-label={`Monthly contributions: ${contributionSummary}`}>
           {contributions.map(({ month, amount, ink }) => (
             <div key={month} mix={chartColumn} aria-hidden="true">
@@ -76,7 +77,7 @@ export const ContributionHistory = clientEntry(import.meta.url, function Contrib
           </Item>
         </div>
       </CardContent>
-      <CardFooter>
+      <CardFooter mix={showcaseCardFooter}>
         <Dialog>
           <DialogTrigger mix={[buttonVariants(), fullWidth]}>View full report</DialogTrigger>
           <DialogContent>
@@ -107,13 +108,13 @@ const claimable = currency.format(netRoyalties - processingFee)
 
 export function ClaimableBalance() {
   return () => (
-    <Card>
-      <CardHeader>
+    <Card mix={showcaseCard}>
+      <CardHeader mix={showcaseCardHeader}>
         <CardDescription>Claimable Balance</CardDescription>
         <CardTitle mix={figure}>{claimable}</CardTitle>
         <div><Badge variant="outline"><span mix={pendingDot} /> Pending setup</Badge></div>
       </CardHeader>
-      <CardContent>
+      <CardContent mix={showcaseCardContent}>
         <Item variant="muted" size="sm">
           <dl mix={[fullWidth, stack, quiet]}>
             <div mix={spread}><dt>Net royalties</dt><dd mix={value}>{currency.format(netRoyalties)}</dd></div>
@@ -125,7 +126,7 @@ export function ClaimableBalance() {
           </dl>
         </Item>
       </CardContent>
-      <CardFooter>
+      <CardFooter mix={showcaseCardFooter}>
         <CardDescription>Connect a bank account to receive eligible balances on the 15th of each month.</CardDescription>
       </CardFooter>
     </Card>
@@ -140,12 +141,12 @@ const holdings = [
 
 export function DividendIncome() {
   return () => (
-    <Card>
-      <CardHeader>
+    <Card mix={showcaseCard}>
+      <CardHeader mix={showcaseCardHeader}>
         <CardTitle>Q2 Dividend Income</CardTitle>
         <CardDescription>Quarterly payouts across your portfolio.</CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent mix={showcaseCardContent}>
         <ItemGroup role="list" mix={stack}>
           {holdings.map(({ name, shares, amount }) => (
             <Item key={name} role="listitem" variant="muted" size="sm">
@@ -180,12 +181,12 @@ export const NewMilestone = clientEntry(import.meta.url, function NewMilestone(h
         handle.update()
       }),
     ]}>
-      <Card>
-        <CardHeader>
+      <Card mix={showcaseCard}>
+        <CardHeader mix={showcaseCardHeader}>
           <CardTitle>Set a new milestone</CardTitle>
           <CardDescription>Set a target to keep your savings on track.</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent mix={showcaseCardContent}>
           <FieldGroup mix={formFields}>
             <Field>
               <FieldLabel htmlFor="home-goal-name">Goal name</FieldLabel>
@@ -203,7 +204,7 @@ export const NewMilestone = clientEntry(import.meta.url, function NewMilestone(h
             </div>
           </FieldGroup>
         </CardContent>
-        <CardFooter mix={footerStack}>
+        <CardFooter mix={[showcaseCardFooter, footerStack]}>
           <Button type="submit">Create goal</Button>
           <Button type="reset" variant="outline">Reset</Button>
           <p role="status" mix={css({ fontSize: '0.875rem', '&:empty': { display: 'none' } })}>{summary}</p>
@@ -220,12 +221,12 @@ export const PayoutThreshold = clientEntry(import.meta.url, function PayoutThres
   let amount = initialPayout
 
   return () => (
-    <Card>
-      <CardHeader>
+    <Card mix={showcaseCard}>
+      <CardHeader mix={showcaseCardHeader}>
         <CardTitle>Payout Threshold</CardTitle>
         <CardDescription>Choose the balance that triggers a payout.</CardDescription>
       </CardHeader>
-      <CardContent mix={stack}>
+      <CardContent mix={[showcaseCardContent, stack]}>
         <Field>
           <FieldLabel htmlFor="home-payout-threshold">Minimum payout</FieldLabel>
           <Input

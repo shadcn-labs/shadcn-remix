@@ -6,9 +6,10 @@ import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, SquarePenIcon } from '
 import { DiscordIcon, XIcon } from './brand-icons.tsx'
 import { LINK, type NavLink, type SiteNav } from './constants.ts'
 import { CopyPage } from './copy-page.tsx'
+import { DocsKeyboardShortcuts, DocsNavLink } from './docs-nav.tsx'
 import { DocsToc, type TocItem } from './docs-toc.tsx'
 import { SiteFooter, SiteHeader } from './site-header.tsx'
-import { containerWrapper, noScrollbar, srOnly } from './styles.ts'
+import { containerWrapper, noScrollbar } from './styles.ts'
 
 export interface DocsLayoutProps {
   pathname: string
@@ -195,7 +196,7 @@ function SidebarGroup(handle: Handle<{ label: string; links: NavLink[]; isActive
 export function DocsSidebar(handle: Handle<{ pathname: string; nav: SiteNav }>) {
   return () => {
     let { pathname, nav } = handle.props
-    let [docsHome, , , componentsHome] = nav.sections
+    let docsHome = nav.sections[0]
     return (
       <aside mix={sidebarStyles}>
         <div style={{ height: '2.25rem' }} />
@@ -205,9 +206,7 @@ export function DocsSidebar(handle: Handle<{ pathname: string; nav: SiteNav }>) 
           <SidebarGroup
             label="Sections"
             links={nav.sections}
-            isActive={(href) =>
-              href === docsHome?.href || href === componentsHome?.href ? pathname === href : pathname.startsWith(href)
-            }
+            isActive={(href) => (href === docsHome?.href ? pathname === href : pathname.startsWith(href))}
           />
           <SidebarGroup label="Components" links={nav.components} isActive={(href) => pathname === href} />
           <div mix={sidebarBottomFade} />
@@ -261,13 +260,6 @@ const descriptionStyles = css({
   '@media (min-width: 40rem)': { fontSize: '1rem', lineHeight: 1.5 },
 })
 
-const navButtonStyles = css({
-  '--tw-shadow': '0 0 #0000',
-  width: '2rem',
-  height: '2rem',
-  '@media (min-width: 48rem)': { width: '1.75rem', height: '1.75rem' },
-})
-
 const bottomNavStyles = css({
   marginInline: 'auto',
   display: 'none',
@@ -317,6 +309,7 @@ export function DocsLayout(handle: Handle<DocsLayoutProps>) {
     return (
       <div mix={shellStyles}>
         <SiteHeader pathname={pathname} nav={nav} stars={stars} />
+        <DocsKeyboardShortcuts previous={previous?.href} next={next?.href} />
         <main mix={mainStyles}>
           <div mix={[containerWrapper, css({ display: 'flex', flex: '1 1 0%', flexDirection: 'column' })]}>
             <div mix={gridStyles}>
@@ -334,18 +327,8 @@ export function DocsLayout(handle: Handle<DocsLayoutProps>) {
                               <CopyPage markdown={markdown} url={url} />
                             </div>
                             <div style={{ marginLeft: 'auto', display: 'flex', gap: '0.5rem' }}>
-                              {previous ? (
-                                <a href={previous.href} mix={[buttonVariants({ variant: 'secondary', size: 'icon' }), navButtonStyles]}>
-                                  <ArrowLeftIcon />
-                                  <span mix={srOnly}>Previous</span>
-                                </a>
-                              ) : null}
-                              {next ? (
-                                <a href={next.href} mix={[buttonVariants({ variant: 'secondary', size: 'icon' }), navButtonStyles]}>
-                                  <ArrowRightIcon />
-                                  <span mix={srOnly}>Next</span>
-                                </a>
-                              ) : null}
+                              {previous ? <DocsNavLink href={previous.href} direction="previous" /> : null}
+                              {next ? <DocsNavLink href={next.href} direction="next" /> : null}
                             </div>
                           </div>
                         </div>
@@ -364,7 +347,11 @@ export function DocsLayout(handle: Handle<DocsLayoutProps>) {
                     </div>
                     <div mix={bottomNavStyles}>
                       {previous ? (
-                        <a href={previous.href} mix={[buttonVariants({ variant: 'secondary', size: 'sm' }), css({ '--tw-shadow': '0 0 #0000' })]}>
+                        <a
+                          href={previous.href}
+                          data-sound="click"
+                          mix={[buttonVariants({ variant: 'secondary', size: 'sm' }), css({ '--tw-shadow': '0 0 #0000' })]}
+                        >
                           <ArrowLeftIcon />
                           {previous.title}
                         </a>
@@ -372,6 +359,7 @@ export function DocsLayout(handle: Handle<DocsLayoutProps>) {
                       {next ? (
                         <a
                           href={next.href}
+                          data-sound="click"
                           mix={[buttonVariants({ variant: 'secondary', size: 'sm' }), css({ marginLeft: 'auto', '--tw-shadow': '0 0 #0000' })]}
                         >
                           {next.title}
@@ -388,7 +376,7 @@ export function DocsLayout(handle: Handle<DocsLayoutProps>) {
                       </div>
                     ) : null}
                     <div style={{ marginInline: '2rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                      <a href={`${LINK.GITHUB_EDIT}/${sourcePath}`} target="_blank" rel="noopener noreferrer" mix={tocFooterLink}>
+                      <a href={`${LINK.GITHUB_EDIT}/apps/web/${sourcePath}`} target="_blank" rel="noopener noreferrer" mix={tocFooterLink}>
                         <SquarePenIcon />
                         Edit this page
                       </a>

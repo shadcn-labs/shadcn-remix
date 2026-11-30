@@ -27,7 +27,10 @@ Refer to ./.agents/skills/remix/SKILL.md and `node_modules/remix/INDEX.md`.
 - `app/ui/globals.css` — theme tokens, Tailwind preflight, `@layer base, rmx`, animation keyframes.
 - `app/ui/icons.tsx` — generated Lucide icons (`pnpm icons`); never edit by hand.
 - `app/ui/site/` — docs site chrome (header, sidebar, TOC, code blocks, command menu).
-- `app/actions/docs/components/content/<slug>.ts` — component page content (`ComponentDoc`).
+- `app/actions/docs/components/content/<slug>.md` — component page: metadata and `api` tables in
+  frontmatter, the page in Markdown with directives (`::example{name="…"}`, `::component-install`,
+  `::api-reference`). Guides live in `app/actions/docs/content/<page>.md`; directives are
+  documented in `app/actions/docs/content.tsx`.
 - `app/actions/docs/components/public/examples/<name>.tsx` — one example per file, exporting the
   PascalCase of the file name (or `<PascalCase>Example` when that name is a component it imports,
   e.g. `field-group.tsx` → `FieldGroupExample`); the docs hydrate each as its own client entry.

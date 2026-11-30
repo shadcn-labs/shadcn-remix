@@ -65,7 +65,13 @@ export const DocsToc = clientEntry(import.meta.url, function DocsToc(handle: Han
     <div mix={listStyles}>
       <p mix={headingStyles}>On This Page</p>
       {handle.props.toc.map((item) => (
-        <a href={`#${item.id}`} data-active={String(item.id === active)} data-depth={item.depth} mix={linkStyles}>
+        <a
+          href={`#${item.id}`}
+          data-active={String(item.id === active)}
+          data-depth={item.depth}
+          data-sound="tick"
+          mix={linkStyles}
+        >
           {item.title}
         </a>
       ))}

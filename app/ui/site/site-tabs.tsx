@@ -3,7 +3,8 @@ import { clientEntry, css, on, ref, type Handle } from 'remix/component'
 import { BunIcon, NpmIcon, PnpmIcon, YarnIcon } from './brand-icons.tsx'
 import { transitionColors } from './styles.ts'
 
-const SYNC_EVENT = 'site:tabs'
+/** Window event announcing a `storageKey` preference change: `{ detail: { key, value } }`. */
+export const SITE_TABS_SYNC_EVENT = 'site:tabs'
 
 export interface SiteTabsProps {
   /** Tab values and labels, in order. */
@@ -95,7 +96,7 @@ export const SiteTabs = clientEntry(import.meta.url, function SiteTabs(handle: H
     let { storageKey } = handle.props
     if (!storageKey) return
     localStorage.setItem(storageKey, next)
-    window.dispatchEvent(new CustomEvent(SYNC_EVENT, { detail: { key: storageKey, value: next } }))
+    window.dispatchEvent(new CustomEvent(SITE_TABS_SYNC_EVENT, { detail: { key: storageKey, value: next } }))
   }
 
   return () => {
@@ -112,7 +113,7 @@ export const SiteTabs = clientEntry(import.meta.url, function SiteTabs(handle: H
             let stored = localStorage.getItem(storageKey)
             if (stored) show(stored)
             window.addEventListener(
-              SYNC_EVENT,
+              SITE_TABS_SYNC_EVENT,
               (event) => {
                 let { key, value: next } = (event as CustomEvent<{ key: string; value: string }>).detail
                 if (key === storageKey && next !== value) show(next)
@@ -129,6 +130,7 @@ export const SiteTabs = clientEntry(import.meta.url, function SiteTabs(handle: H
               key={tab.value}
               type="button"
               role="tab"
+              data-sound={isPm ? 'tabSwitch' : undefined}
               aria-selected={tab.value === value ? 'true' : 'false'}
               mix={[isPm ? pmTrigger : underlineTrigger, on('click', () => select(tab.value))]}
             >

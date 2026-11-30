@@ -1,13 +1,225 @@
 import { clientEntry, css, on, ref, type Handle } from 'remix/component'
 
-import { Button } from '../button.tsx'
+import { buttonVariants } from '../button.tsx'
 import { ArrowUpRightIcon, ChevronDownIcon } from '../icons.tsx'
+import { Popover, PopoverContent, PopoverTrigger } from '../popover.tsx'
 import { LABS_LATEST, LABS_NAV_SECTIONS, withUtm, type LabsNavLink } from './constants.ts'
+import { containerWrapper, noScrollbar, transitionColors } from './styles.ts'
 
-const triggerStyles = css({
-  '&:hover, .dark &:hover': { backgroundColor: 'transparent' },
-  '& svg': { width: '0.75rem', height: '0.75rem', transition: 'transform 200ms' },
-  '&[aria-expanded="true"] svg': { transform: 'rotate(180deg)' },
+/** `lg:hidden` */
+const mobileOnly = css({ '@media (min-width: 64rem)': { display: 'none' } })
+
+/** `hidden lg:block` */
+const desktopOnly = css({ display: 'none', '@media (min-width: 64rem)': { display: 'block' } })
+
+const sectionTitleStyles = css({
+  fontSize: '0.875rem',
+  lineHeight: 'calc(1.25 / 0.875)',
+  fontWeight: 500,
+  color: 'var(--muted-foreground)',
+})
+
+/** `latestCardClassName`: the featured project card. */
+const latestCardStyles = css({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '1rem',
+  borderRadius: 'var(--radius)',
+  borderWidth: '1px',
+  borderColor: 'var(--border)',
+  backgroundColor: 'var(--background)',
+  padding: '1rem',
+  fontSize: '1rem',
+  lineHeight: 1.5,
+  fontWeight: 400,
+  textDecorationLine: 'none',
+  ...transitionColors,
+  '&:hover': { borderColor: 'color-mix(in oklab, var(--foreground) 25%, transparent)' },
+})
+
+const latestNameStyles = css({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  borderRadius: 'calc(var(--radius) - 2px)',
+  backgroundColor: 'var(--muted)',
+  fontSize: '1rem',
+  lineHeight: 1.5,
+  fontWeight: 500,
+})
+
+const latestTextStyles = css({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '0.25rem',
+  fontSize: '0.875rem',
+  lineHeight: 'calc(1.25 / 0.875)',
+  color: 'var(--foreground)',
+  '& svg': { display: 'inline-flex', flexShrink: 0 },
+})
+
+function LatestCardContent(handle: Handle<{ item: LabsNavLink; mobile?: boolean }>) {
+  return () => {
+    let { item, mobile } = handle.props
+    return (
+      <>
+        <span mix={[latestNameStyles, mobile ? latestNameMobileStyles : latestNameDesktopStyles]}>{item.name}</span>
+        <span mix={[latestTextStyles, mobile ? latestTextMobileStyles : null]}>
+          {item.description}
+          <ArrowUpRightIcon size={16} />
+        </span>
+      </>
+    )
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Mobile (< lg): a popover filling the viewport under the header, like the mobile nav.
+// ---------------------------------------------------------------------------------------------
+
+const mobileTriggerStyles = css({
+  '&:hover, &:focus-visible, &[data-state="open"], .dark &:hover': { backgroundColor: 'transparent' },
+  '& svg': { transitionProperty: 'transform', transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)', transitionDuration: '200ms' },
+  '&[aria-expanded="true"] svg': { rotate: '180deg' },
+})
+
+/** The mobile nav's full-screen popover: `bg-background/90 backdrop-blur duration-100`. */
+export const sheetPopoverStyles = css({
+  width: 'var(--radix-popover-content-available-width)',
+  height: 'var(--radix-popover-content-available-height)',
+  overflowY: 'auto',
+  borderRadius: 0,
+  borderWidth: 0,
+  padding: 0,
+  backgroundColor: 'color-mix(in oklab, var(--background) 90%, transparent)',
+  '--tw-shadow': '0 0 #0000',
+  backdropFilter: 'blur(8px)',
+  animationDuration: '100ms',
+})
+
+const mobileGroupsStyles = css({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '3rem',
+  overflow: 'auto',
+  padding: '1.5rem',
+})
+
+const mobileGroupStyles = css({ display: 'flex', flexDirection: 'column', gap: '1rem' })
+const mobileLinksStyles = css({ display: 'flex', flexDirection: 'column', gap: '0.75rem' })
+
+const mobileLinkStyles = css({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '0.25rem',
+  fontSize: '1.5rem',
+  lineHeight: 'calc(2 / 1.5)',
+  fontWeight: 500,
+  '& svg': { display: 'inline-flex', flexShrink: 0 },
+})
+
+const latestCardMobileStyles = css({ width: '100%' })
+const latestNameMobileStyles = css({ minHeight: '4rem', fontSize: '1.5rem', lineHeight: 'calc(2 / 1.5)' })
+const latestTextMobileStyles = css({ fontSize: '1rem', lineHeight: 1.5 })
+
+function LabsNavMobile(handle: Handle) {
+  let open = false
+  let setOpen = (next: boolean) => {
+    open = next
+    void handle.update()
+  }
+  let close = () => setOpen(false)
+
+  return () => (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger
+        aria-label="Shadcn Labs projects"
+        mix={[buttonVariants({ variant: 'ghost', size: 'icon-sm' }), mobileTriggerStyles]}
+      >
+        <ChevronDownIcon size={12} strokeWidth={2.5} />
+      </PopoverTrigger>
+      <PopoverContent
+        align="start"
+        side="bottom"
+        alignOffset={-16}
+        sideOffset={14}
+        aria-label="Shadcn Labs projects"
+        mix={[sheetPopoverStyles, noScrollbar]}
+      >
+        <div mix={mobileGroupsStyles}>
+          <div mix={mobileGroupStyles}>
+            <div mix={sectionTitleStyles}>Latest</div>
+            <a
+              href={withUtm(LABS_LATEST.href)}
+              target="_blank"
+              rel="noopener noreferrer"
+              mix={[latestCardStyles, latestCardMobileStyles, on('click', close)]}
+            >
+              <LatestCardContent item={LABS_LATEST} mobile />
+            </a>
+          </div>
+          {LABS_NAV_SECTIONS.map((section) => (
+            <div key={section.id} mix={mobileGroupStyles}>
+              <div mix={sectionTitleStyles}>{section.title}</div>
+              <div mix={mobileLinksStyles}>
+                {section.items.map((item) => (
+                  <a
+                    key={item.href}
+                    href={withUtm(item.href)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    mix={[mobileLinkStyles, on('click', close)]}
+                  >
+                    {item.name}
+                    <ArrowUpRightIcon size={24} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+// ---------------------------------------------------------------------------------------------
+// Desktop (lg+): a Radix NavigationMenu-style panel spanning the viewport under the header. It
+// opens on hover (no delay) or click and closes 150ms after the pointer leaves trigger and panel.
+// ---------------------------------------------------------------------------------------------
+
+/** Radix NavigationMenu's close delay after the pointer leaves the trigger or the content. */
+const CLOSE_DELAY = 150
+
+const desktopTriggerStyles = css({
+  display: 'inline-flex',
+  width: 'max-content',
+  alignItems: 'center',
+  justifyContent: 'center',
+  borderRadius: 'calc(var(--radius) - 2px)',
+  backgroundColor: 'transparent',
+  padding: '0.375rem',
+  fontSize: '0.875rem',
+  lineHeight: 'calc(1.25 / 0.875)',
+  fontWeight: 500,
+  transitionProperty: 'color, box-shadow',
+  transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
+  transitionDuration: '150ms',
+  outlineStyle: 'none',
+  '&:hover, &:focus, &[data-state="open"]': { color: 'var(--foreground)' },
+  '&:focus-visible': {
+    '--tw-ring-shadow': '0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent)',
+    boxShadow: 'var(--tw-ring-shadow)',
+  },
+  '& svg': {
+    position: 'relative',
+    top: '1px',
+    transitionProperty:
+      'color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate, filter, backdrop-filter',
+    transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
+    transitionDuration: '300ms',
+  },
+  '&[data-state="open"] svg': { rotate: '180deg' },
 })
 
 const backdropStyles = css({
@@ -25,219 +237,252 @@ const panelStyles = css({
   insetInline: 0,
   top: 'var(--header-height)',
   zIndex: '30',
-  maxHeight: 'calc(100dvh - var(--header-height))',
-  overflowY: 'auto',
-  overscrollBehaviorY: 'contain',
-  backgroundColor: 'var(--background)',
+  width: '100vw',
+  backgroundColor: 'var(--popover)',
+  padding: 0,
+  color: 'var(--popover-foreground)',
   boxShadow: '0 1px 0 0 var(--border)',
+  // Hover bridge between the trigger and the panel.
+  '&::before': { content: '""', position: 'absolute', insetInline: 0, top: '-0.75rem', height: '0.75rem' },
   '.dark &': { backgroundColor: 'black' },
-  '@media (max-width: 63.99rem)': {
-    bottom: 0,
-    scrollbarWidth: 'none',
-    backgroundColor: 'color-mix(in oklab, var(--background) 90%, transparent)',
-    backdropFilter: 'blur(8px)',
-    boxShadow: 'none',
-  },
 })
 
-const panelInnerStyles = css({
+const panelRowStyles = css({
   display: 'flex',
-  flexDirection: 'column',
-  gap: '3rem',
-  paddingInline: '1.5rem',
-  paddingBlock: '1.5rem',
-  '@media (min-width: 64rem)': {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: '1.25rem',
-    paddingBlock: '1rem',
-    paddingInlineStart: '2.25rem',
-  },
-  '@media (min-width: 86rem)': { gap: '2rem' },
+  gap: '2rem',
+  paddingBlock: '1rem',
+  paddingInlineStart: '0.75rem',
 })
 
 const sectionStyles = css({
   display: 'flex',
-  flexDirection: 'column',
-  gap: '1rem',
-  minWidth: 0,
-  '@media (min-width: 64rem)': {
-    minWidth: '11rem',
-    gap: '0.75rem',
-    '&[data-labs-section="latest"]': { minWidth: '16rem' },
-    '&[data-labs-section="registries"], &[data-labs-section="skills"]': { minWidth: '18rem' },
-  },
-})
-
-const sectionTitleStyles = css({
-  fontSize: '0.875rem',
-  lineHeight: 'calc(1.25 / 0.875)',
-  fontWeight: 500,
-  color: 'var(--muted-foreground)',
-})
-
-const listStyles = css({
-  display: 'flex',
+  width: '11rem',
   flexDirection: 'column',
   gap: '0.75rem',
-  '@media (min-width: 64rem)': {
-    display: 'block',
-    '& > li': { breakInside: 'avoid', paddingBlockEnd: '0.25rem' },
-    '&[data-columns]': { columns: '2', columnGap: '1rem' },
-  },
+  '&[data-labs-section="registries"], &[data-labs-section="skills"]': { width: '18rem' },
 })
 
-const linkStyles = css({
-  display: 'inline-flex',
+const listStyles = css({ columns: '1', gap: '0.25rem' })
+
+/** `columns-2 gap-x-6 space-y-1` */
+const registriesListStyles = css({
+  columns: '2',
+  columnGap: '1.5rem',
+  '& > :not(:last-child)': { marginBlockEnd: '0.25rem' },
+})
+
+const itemStyles = css({ width: '100%', breakInside: 'avoid' })
+
+const desktopLinkStyles = css({
+  display: 'flex',
+  width: '100%',
+  flexDirection: 'row',
   alignItems: 'center',
   gap: '0.25rem',
-  fontSize: '1.5rem',
-  lineHeight: 'calc(2 / 1.5)',
-  fontWeight: 500,
-  overflowWrap: 'anywhere',
+  whiteSpace: 'nowrap',
+  fontSize: '1rem',
+  lineHeight: 1.5,
+  fontWeight: 400,
+  outlineStyle: 'none',
   textUnderlineOffset: '4px',
   textDecorationColor: 'color-mix(in oklab, var(--muted-foreground) 50%, transparent)',
   textDecorationThickness: '1px',
-  '&:hover, &:focus-visible': { textDecorationLine: 'underline', outlineStyle: 'none' },
-  '& svg': { width: '1.5rem', height: '1.5rem', flexShrink: 0 },
-  '@media (min-width: 64rem)': {
-    display: 'flex',
-    width: '100%',
-    fontSize: '1rem',
-    lineHeight: 1.5,
-    fontWeight: 400,
-    '& svg': { width: '1rem', height: '1rem' },
-  },
-})
-
-const arrowMotion = css({
-  '& svg': { transition: 'transform 150ms ease' },
-  '@media (prefers-reduced-motion: no-preference)': {
-    '&:hover svg, &:focus-visible svg': { transform: 'translate(2px, -2px)' },
-  },
-})
-
-const latestStyles = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '1rem',
-  borderRadius: 'var(--radius)',
-  borderWidth: '1px',
-  backgroundColor: 'var(--background)',
-  padding: '1rem',
-  fontSize: '1rem',
-  transitionProperty: 'color, background-color, border-color',
+  transitionProperty: 'all',
+  transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
   transitionDuration: '150ms',
-  '&:hover, &:focus-visible': { borderColor: 'color-mix(in oklab, var(--foreground) 25%, transparent)' },
-  '@media (min-width: 64rem)': { flex: '1 1 0%', maxWidth: '15rem', gap: '0.5rem', padding: '0.75rem' },
+  '&:hover, &:focus': { color: 'var(--accent-foreground)', textDecorationLine: 'underline' },
+  '& svg': { display: 'inline-flex', flexShrink: 0 },
 })
 
-const latestNameStyles = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  borderRadius: 'calc(var(--radius) - 2px)',
-  backgroundColor: 'var(--muted)',
-  minHeight: '4rem',
-  fontSize: '1.5rem',
-  lineHeight: 'calc(2 / 1.5)',
-  fontWeight: 500,
-  '@media (min-width: 64rem)': { flex: '1 1 0%', minHeight: '2rem' },
+const latestSectionStyles = css({ display: 'flex', width: '16rem', flexDirection: 'column', gap: '0.75rem' })
+
+const latestCardDesktopStyles = css({
+  width: '15rem',
+  flex: '1 1 0%',
+  gap: '0.5rem',
+  padding: '0.75rem',
+  outlineStyle: 'none',
+  '&:hover, &:focus': { color: 'var(--accent-foreground)' },
 })
 
-const latestTextStyles = css({
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: '0.25rem',
-  fontSize: '1rem',
-  '@media (min-width: 64rem)': { fontSize: '0.875rem' },
-  '& svg': { width: '1rem', height: '1rem', flexShrink: 0 },
-})
+const latestNameDesktopStyles = css({ minHeight: '2rem', flex: '1 1 0%' })
 
-function ExternalLink(handle: Handle<{ item: LabsNavLink }>) {
-  return () => (
-    <a href={withUtm(handle.props.item.href)} target="_blank" rel="noopener noreferrer" mix={[linkStyles, arrowMotion]}>
-      {handle.props.item.name}
-      <ArrowUpRightIcon />
-    </a>
-  )
-}
-
-/** The Shadcn Labs project switcher next to the logo, as on every Shadcn Labs site. */
-export const LabsNav = clientEntry(import.meta.url, function LabsNav(handle: Handle) {
+function LabsNavDesktop(handle: Handle) {
   let open = false
   let trigger: HTMLButtonElement | undefined
-  let panelId = `${handle.id}-labs-nav`
-  let setOpen = (next: boolean) => {
-    open = next
-    void handle.update()
-  }
-  let close = () => {
-    setOpen(false)
-    trigger?.focus()
+  let panel: HTMLElement | undefined
+  let panelId = `${handle.id}-content`
+  let closeTimer = 0
+  // Radix NavigationMenu trigger bookkeeping: a click or Escape that closed the menu keeps a
+  // hovering pointer from reopening it until the pointer leaves and re-enters the trigger.
+  let wasClickClose = false
+  let wasEscapeClose = false
+  let pointerMoveOpened = false
+  let stopListening = () => {}
+
+  let isInside = (target: EventTarget | null) =>
+    target instanceof Node && (!!trigger?.contains(target) || !!panel?.contains(target))
+
+  let listen = () => {
+    let onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return
+      wasEscapeClose = true
+      setOpen(false)
+      trigger?.focus()
+    }
+    let onPointerDown = (event: PointerEvent) => {
+      if (!isInside(event.target)) setOpen(false)
+    }
+    let onFocusIn = (event: FocusEvent) => {
+      if (!isInside(event.target)) setOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    document.addEventListener('focusin', onFocusIn)
+    let timer = window.setTimeout(() => document.addEventListener('pointerdown', onPointerDown, true))
+    stopListening = () => {
+      clearTimeout(timer)
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('focusin', onFocusIn)
+      document.removeEventListener('pointerdown', onPointerDown, true)
+      stopListening = () => {}
+    }
   }
 
-  handle.queueTask(() => {
-    document.addEventListener(
-      'keydown',
-      (event) => {
-        if (event.key === 'Escape' && open) close()
-      },
-      { signal: handle.signal },
-    )
+  let setOpen = (next: boolean) => {
+    window.clearTimeout(closeTimer)
+    if (next === open) return
+    open = next
+    if (open) listen()
+    else stopListening()
+    void handle.update()
+  }
+  let startCloseTimer = () => {
+    window.clearTimeout(closeTimer)
+    closeTimer = window.setTimeout(() => setOpen(false), CLOSE_DELAY)
+  }
+
+  handle.signal.addEventListener('abort', () => {
+    window.clearTimeout(closeTimer)
+    stopListening()
   })
 
   return () => (
     <>
-      <Button
-        variant="ghost"
-        size="icon-sm"
+      {open ? (
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-label="Close menu"
+          mix={[backdropStyles, on('click', () => setOpen(false))]}
+        />
+      ) : null}
+      <button
         type="button"
+        aria-label="Shadcn Labs projects"
         aria-expanded={open ? 'true' : 'false'}
         aria-controls={open ? panelId : undefined}
-        aria-label="Shadcn Labs projects"
+        data-state={open ? 'open' : 'closed'}
         mix={[
-          triggerStyles,
-          ref((node) => { trigger = node }),
-          on('click', () => setOpen(!open)),
+          desktopTriggerStyles,
+          ref((node) => {
+            trigger = node
+          }),
+          on('pointerenter', () => {
+            wasClickClose = false
+            wasEscapeClose = false
+          }),
+          on('pointermove', (event) => {
+            if (event.pointerType !== 'mouse') return
+            if (wasClickClose || wasEscapeClose || pointerMoveOpened) return
+            setOpen(true)
+            pointerMoveOpened = true
+          }),
+          on('pointerleave', (event) => {
+            if (event.pointerType !== 'mouse') return
+            if (open) startCloseTimer()
+            pointerMoveOpened = false
+          }),
+          on('click', () => {
+            wasClickClose = open
+            setOpen(!open)
+          }),
+          on('keydown', (event) => {
+            if (event.key !== 'ArrowDown') return
+            event.preventDefault()
+            if (!open) setOpen(true)
+            handle.queueTask(() => panel?.querySelector<HTMLElement>('a')?.focus())
+          }),
         ]}
       >
-        <ChevronDownIcon strokeWidth={2.5} />
-      </Button>
+        <ChevronDownIcon size={12} strokeWidth={2.5} />
+      </button>
       {open ? (
-        <>
-          <nav id={panelId} aria-label="Shadcn Labs projects" mix={[
+        <nav
+          id={panelId}
+          aria-label="Shadcn Labs projects"
+          data-state="open"
+          mix={[
             panelStyles,
-            on('click', (event) => {
-              if (event.target instanceof Element && event.target.closest('a')) close()
+            ref((node) => {
+              panel = node
             }),
-          ]}>
-            <div mix={panelInnerStyles}>
-              <div data-labs-section="latest" mix={sectionStyles}>
+            on('pointerenter', (event) => {
+              if (event.pointerType === 'mouse') window.clearTimeout(closeTimer)
+            }),
+            on('pointerleave', (event) => {
+              if (event.pointerType === 'mouse') startCloseTimer()
+            }),
+            on('click', (event) => {
+              if (event.target instanceof Element && event.target.closest('a')) setOpen(false)
+            }),
+          ]}
+        >
+          <div mix={[containerWrapper, css({ paddingInline: '1.5rem' })]}>
+            <div mix={panelRowStyles}>
+              <div mix={latestSectionStyles}>
                 <div mix={sectionTitleStyles}>Latest</div>
-                <a href={withUtm(LABS_LATEST.href)} target="_blank" rel="noopener noreferrer" mix={[latestStyles, arrowMotion]}>
-                  <span mix={latestNameStyles}>{LABS_LATEST.name}</span>
-                  <span mix={latestTextStyles}>
-                    {LABS_LATEST.description}
-                    <ArrowUpRightIcon />
-                  </span>
+                <a
+                  href={withUtm(LABS_LATEST.href)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  mix={[latestCardStyles, latestCardDesktopStyles]}
+                >
+                  <LatestCardContent item={LABS_LATEST} />
                 </a>
               </div>
               {LABS_NAV_SECTIONS.map((section) => (
                 <div key={section.id} data-labs-section={section.id} mix={sectionStyles}>
                   <div mix={sectionTitleStyles}>{section.title}</div>
-                  <ul mix={listStyles} data-columns={section.id === 'registries' ? '' : undefined}>
+                  <ul mix={section.id === 'registries' ? [listStyles, registriesListStyles] : listStyles}>
                     {section.items.map((item) => (
-                      <li key={item.href}><ExternalLink item={item} /></li>
+                      <li key={item.href} mix={itemStyles}>
+                        <a href={withUtm(item.href)} target="_blank" rel="noopener noreferrer" mix={desktopLinkStyles}>
+                          {item.name}
+                          <ArrowUpRightIcon size={16} />
+                        </a>
+                      </li>
                     ))}
                   </ul>
                 </div>
               ))}
             </div>
-          </nav>
-          <button type="button" tabIndex={-1} aria-label="Close menu" mix={[backdropStyles, on('click', close)]} />
-        </>
+          </div>
+        </nav>
       ) : null}
+    </>
+  )
+}
+
+/** The Shadcn Labs project switcher next to the logo, as on every Shadcn Labs site. */
+export const LabsNav = clientEntry(import.meta.url, function LabsNav() {
+  return () => (
+    <>
+      <div mix={mobileOnly}>
+        <LabsNavMobile />
+      </div>
+      <div mix={desktopOnly}>
+        <LabsNavDesktop />
+      </div>
     </>
   )
 })

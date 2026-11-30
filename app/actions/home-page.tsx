@@ -1,18 +1,19 @@
 import { css, type Handle } from 'remix/component'
 
 import { routes } from '../routes.ts'
-import { badgeVariants } from '../ui/badge.tsx'
 import { buttonVariants } from '../ui/button.tsx'
 import { ArrowRightIcon, LayoutGridIcon } from '../ui/icons.tsx'
+import { CommandBox } from '../ui/site/command-box.tsx'
 import type { SiteNav } from '../ui/site/constants.ts'
 import { CopyButton } from '../ui/site/copy-button.tsx'
-import { SiteTabs } from '../ui/site/site-tabs.tsx'
 import { SiteFooter, SiteHeader } from '../ui/site/site-header.tsx'
-import { PACKAGE_MANAGER_STORAGE_KEY, type PackageManager } from '../ui/site/constants.ts'
 import { container, containerWrapper } from '../ui/site/styles.ts'
+import { componentDocs } from './docs/components/content/index.ts'
 import { ClaimableBalance, ContributionHistory, DividendIncome, NewMilestone, PayoutThreshold } from './public/home-finance.tsx'
 import { NotificationSettings, PaymentMethods } from './public/home-payments.tsx'
 import { ComponentSampler, SavingsTargets, ShowcaseNavigation } from './public/home-sampler.tsx'
+import { MessageScrollerDemo } from './public/home-chat.tsx'
+import { AccountAccess, AnalyticsCard, EmptyDistributeTrack, PowerUsage, QrConnect } from './public/home-studio.tsx'
 import { Document } from './document.tsx'
 
 interface HomePageProps {
@@ -35,101 +36,128 @@ const heroStyles = css({
   flexDirection: 'column',
   alignItems: 'center',
   gap: '1rem',
-  paddingBlock: '4rem',
+  paddingBlock: '2rem',
   textAlign: 'center',
-  '@media (min-width: 48rem)': { paddingBlock: '5rem' },
-  '@media (min-width: 64rem)': { paddingBlock: '6rem' },
+  '@media (min-width: 48rem)': { paddingBlock: '4rem' },
+  '@media (min-width: 64rem)': { paddingBlock: '5rem' },
 })
 
 const titleStyles = css({
-  maxWidth: '80rem',
+  maxWidth: '56rem',
   backgroundImage:
     'linear-gradient(to bottom, var(--foreground), var(--foreground), color-mix(in oklab, var(--foreground) 65%, transparent))',
   backgroundClip: 'text',
   color: 'transparent',
-  fontSize: '2.25rem',
-  lineHeight: 'calc(2.5 / 2.25)',
-  fontWeight: 700,
+  fontSize: '1.875rem',
+  lineHeight: 1.25,
+  fontWeight: 600,
   letterSpacing: '-0.025em',
-  '@media (min-width: 40rem)': { fontSize: '3rem', lineHeight: 1 },
-  '@media (min-width: 48rem)': { fontSize: '3.75rem', lineHeight: 1 },
-})
-
-const descriptionStyles = css({
-  maxWidth: '42rem',
-  fontSize: '1.125rem',
-  lineHeight: 1.625,
   textWrap: 'balance',
-  color: 'var(--muted-foreground)',
-  '@media (min-width: 40rem)': { fontSize: '1.25rem' },
+  '@media (min-width: 64rem)': { lineHeight: 1.1 },
+  '@media (min-width: 80rem)': { fontSize: '3rem', letterSpacing: '-0.05em' },
 })
 
-const smBreak = css({ display: 'none', '@media (min-width: 40rem)': { display: 'block' } })
+/** shadcn/ui `PageHeaderDescription`. */
+const descriptionStyles = css({
+  maxWidth: '48rem',
+  fontSize: '1rem',
+  lineHeight: 1.5,
+  textWrap: 'balance',
+  color: 'var(--foreground)',
+  '@media (min-width: 40rem)': { fontSize: '1.125rem', lineHeight: 'calc(1.75 / 1.125)' },
+})
 
-const commandBoxStyles = css({
-  position: 'relative',
+const commandBoxSlot = css({ marginTop: '1rem', display: 'flex', width: '100%', justifyContent: 'center' })
+
+const ctasStyles = css({
   marginTop: '1rem',
-  width: '100%',
-  maxWidth: '36rem',
-  overflow: 'hidden',
-  borderRadius: 'var(--radius)',
-  backgroundColor: 'var(--code)',
-  color: 'var(--code-foreground)',
-  fontSize: '0.875rem',
-  lineHeight: 'calc(1.25 / 0.875)',
-})
-
-const commandHeaderStyles = css({
   display: 'flex',
+  flexWrap: 'wrap',
   alignItems: 'center',
-  gap: '0.5rem',
-  borderBottom: '1px solid color-mix(in oklab, var(--border) 50%, transparent)',
-  paddingInline: '0.75rem',
-  paddingBlock: '0.25rem',
+  justifyContent: 'center',
+  gap: '1rem',
 })
+const ctaIcon = css({ '@media (width < 40rem)': { '& svg': { display: 'none' } } })
 
-const commandCodeStyles = css({
-  display: 'block',
-  translate: '0 -1px',
-  paddingInline: '1rem',
-  paddingBlock: '0.875rem',
-  textAlign: 'left',
-  fontFamily: 'var(--font-mono)',
-  fontSize: '0.875rem',
-  color: 'var(--muted-foreground)',
-  '& b': { fontWeight: 400, color: 'var(--foreground)' },
-})
+/** Every installable component, alphabetical, for the command box to cycle through. */
+const REGISTRY_ITEM_NAMES = componentDocs.map((doc) => doc.slug).sort((a, b) => a.localeCompare(b, 'en'))
 
-const ctasStyles = css({ marginTop: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' })
-
-const PM_ORDER: PackageManager[] = ['bun', 'npm', 'pnpm', 'yarn']
-const PM_RUN: Record<PackageManager, string> = { bun: 'bunx --bun', npm: 'npx', pnpm: 'pnpm dlx', yarn: 'yarn' }
-
+/** shadcn-cssinjs `CardsDemo`: a muted band, cards cut off under a fade at the bottom. */
 const showcaseCanvas = css({
-  '--showcase-gap': '1rem',
-  padding: 'var(--showcase-gap)',
-  paddingBlockEnd: '3rem',
-  backgroundImage: 'linear-gradient(var(--background), var(--muted) 10rem, var(--muted) calc(100% - 8rem), var(--background))',
-  '.dark &': { backgroundImage: 'none' },
-  '@media (min-width: 48rem)': { '--showcase-gap': '1.5rem' },
-  '@media (min-width: 87.5rem)': { paddingBlockEnd: '5rem' },
+  '--gap': '2rem',
+  position: 'relative',
+  display: 'flex',
+  width: '100%',
+  flexDirection: 'column',
+  overflow: 'hidden',
+  backgroundColor: 'var(--muted)',
+  padding: '3rem',
+  paddingBottom: 0,
+  '.dark &': { backgroundColor: 'var(--background)' },
+  '@media (min-width: 64rem)': { '--gap': '1.5rem', padding: '1.5rem', paddingBottom: 0 },
+  '@media (min-width: 118.75rem)': { '--gap': '2.5rem', padding: '3rem', paddingBottom: 0 },
+  // The sibling's cards are the shadcn base Card: a hairline ring, no drop shadow, `rounded-md`.
+  // Scoped here so the registry's new-york-v4 Card keeps its own look everywhere else.
+  '& [data-slot="card"]': {
+    width: '100%',
+    overflow: 'hidden',
+    borderWidth: '0 !important',
+    borderRadius: 'calc(var(--radius) - 2px) !important',
+    boxShadow: '0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent) !important',
+  },
+})
+
+/** Tints the band from the page background into muted behind the first row (light mode only). */
+const showcaseTopFade = css({
+  position: 'absolute',
+  insetInline: 0,
+  top: 0,
+  zIndex: '1',
+  height: '30rem',
+  backgroundImage: 'linear-gradient(to bottom, var(--background), var(--muted), transparent)',
+  pointerEvents: 'none',
+  '.dark &': { display: 'none' },
+})
+
+/** Fades the bottom of the cards into the page background. */
+const showcaseBottomFade = css({
+  position: 'absolute',
+  insetInline: 0,
+  bottom: 0,
+  zIndex: '20',
+  height: '12rem',
+  backgroundImage:
+    'linear-gradient(to top, var(--background), color-mix(in oklab, var(--muted) 80%, transparent), transparent)',
+  pointerEvents: 'none',
+  '.dark &': {
+    backgroundImage:
+      'linear-gradient(to top, var(--background), color-mix(in oklab, var(--background) 80%, transparent), transparent)',
+  },
+  '@media (min-width: 64rem)': { height: '20rem' },
+  '@media (min-width: 80rem)': { height: '16rem' },
 })
 
 const showcaseGrid = css({
+  position: 'relative',
+  zIndex: '10',
   display: 'grid',
   gridTemplateColumns: 'minmax(0, 1fr)',
-  gap: 'var(--showcase-gap)',
+  gap: 'var(--gap)',
   width: '100%',
-  maxWidth: '100rem',
   marginInline: 'auto',
-  '@media (min-width: 48rem)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
-  '@media (min-width: 64rem)': { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' },
+  '@media (min-width: 48rem)': { maxWidth: '48rem', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
+  '@media (min-width: 64rem)': { maxWidth: 'none', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' },
+  '@media (min-width: 80rem)': { maxWidth: '1600px' },
   '@media (min-width: 87.5rem)': { gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' },
+  '@media (min-width: 96rem)': { maxWidth: '1900px' },
+  '@media (min-width: 118.75rem)': { gridTemplateColumns: 'repeat(5, minmax(0, 1fr))' },
 })
 
-const showcaseStack = css({ display: 'flex', flexDirection: 'column', gap: 'var(--showcase-gap)' })
+const showcaseStack = css({ display: 'flex', flexDirection: 'column', gap: 'var(--gap)' })
 const activityStack = css({ '@media (width < 64rem)': { display: 'none' } })
 const goalsStack = css({ '@media (width < 87.5rem)': { display: 'none' } })
+const connectStack = css({ '@media (width < 48rem)': { display: 'none' } })
+const studioStack = css({ '@media (width < 118.75rem)': { display: 'none' } })
 
 export function HomePage(handle: Handle<HomePageProps>) {
   return () => {
@@ -144,49 +172,22 @@ export function HomePage(handle: Handle<HomePageProps>) {
           <main style={{ display: 'flex', flex: '1 1 0%', flexDirection: 'column' }}>
             <section mix={[containerWrapper, css({ position: 'relative' })]}>
               <div mix={[container, heroStyles]}>
-                <header style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-                  <div style={{ position: 'absolute', bottom: '100%', left: '50%', marginBottom: '1rem', display: 'flex', translate: '-50% 0' }}>
-                    <a href={routes.docs.installation.href()} mix={[badgeVariants({ variant: 'secondary' }), css({ borderRadius: '9999px' })]}>
-                      Now on Remix 3 <ArrowRightIcon />
-                    </a>
-                  </div>
-                  <h1 mix={titleStyles}>Beautiful components, made simple</h1>
-                  <p mix={descriptionStyles}>
-                    The components you know from shadcn/ui, ported to Remix 3.{' '}
-                    <br mix={smBreak} />
-                    Built on remix/component and @remix-run/ui. Distributed via shadcn.
-                  </p>
-                </header>
+                <h1 mix={titleStyles}>The Foundation for your Design System</h1>
+                <p mix={descriptionStyles}>
+                  A set of beautifully designed components that you can customize, extend, and build on. Start here then
+                  make it your own. Open Source. Open Code.
+                </p>
 
-                <div data-slot="site-tabs" mix={commandBoxStyles}>
-                  <div mix={commandHeaderStyles}>
-                    <SiteTabs
-                      variant="package-manager"
-                      storageKey={PACKAGE_MANAGER_STORAGE_KEY}
-                      defaultValue="pnpm"
-                      tabs={PM_ORDER.map((pm) => ({ value: pm, label: pm }))}
-                    />
-                  </div>
-                  {PM_ORDER.map((pm) => (
-                    <div data-tab-panel={pm} hidden={pm !== 'pnpm'}>
-                      <pre>
-                        <code mix={commandCodeStyles}>
-                          <span style={{ userSelect: 'none' }}>$ </span>
-                          {PM_RUN[pm]} shadcn add {registry}
-                          <b>button.json</b>
-                        </code>
-                      </pre>
-                      <CopyButton value={`${PM_RUN[pm]} shadcn add ${registry}button.json`} appearance="command" />
-                    </div>
-                  ))}
+                <div mix={commandBoxSlot}>
+                  <CommandBox registry={registry} names={REGISTRY_ITEM_NAMES} />
                 </div>
 
                 <div mix={ctasStyles}>
-                  <a href={routes.docs.installation.href()} mix={[buttonVariants(), css({ paddingInline: '1rem' })]}>
+                  <a href={routes.docs.installation.href()} data-sound="click" mix={[buttonVariants(), ctaIcon]}>
                     Get Started
                     <ArrowRightIcon />
                   </a>
-                  <a href={routes.docs.components.index.href()} mix={[buttonVariants({ variant: 'outline' }), css({ paddingInline: '1rem' })]}>
+                  <a href={routes.docs.components.index.href()} data-sound="click" mix={[buttonVariants({ variant: 'outline' }), ctaIcon]}>
                     <LayoutGridIcon />
                     Browse Components
                   </a>
@@ -196,6 +197,7 @@ export function HomePage(handle: Handle<HomePageProps>) {
             </section>
 
             <section aria-label="Component showcase" mix={showcaseCanvas}>
+              <div aria-hidden="true" mix={showcaseTopFade} />
               <div mix={showcaseGrid}>
                 <div mix={showcaseStack}>
                   <ComponentSampler />
@@ -210,12 +212,21 @@ export function HomePage(handle: Handle<HomePageProps>) {
                 <div mix={[showcaseStack, goalsStack]}>
                   <NewMilestone />
                   <PayoutThreshold />
+                  <AccountAccess />
                 </div>
-                <div mix={showcaseStack}>
+                <div mix={[showcaseStack, connectStack]}>
+                  <QrConnect />
+                  <MessageScrollerDemo />
                   <PaymentMethods />
+                </div>
+                <div mix={[showcaseStack, studioStack]}>
+                  <EmptyDistributeTrack />
+                  <AnalyticsCard />
                   <NotificationSettings />
+                  <PowerUsage />
                 </div>
               </div>
+              <div aria-hidden="true" mix={showcaseBottomFade} />
             </section>
           </main>
           <SiteFooter />

@@ -20,7 +20,7 @@ To avoid PRs that are unlikely to be reviewed or merged:
 1. Port the shadcn/ui (`new-york-v4`) source to `app/ui/<component-name>.tsx`: same exported names, props, variants and `data-*` attributes. `className` becomes `mix`; `asChild` becomes an exported style recipe such as `buttonVariants()`.
 2. Use `@remix-run/ui` primitives for behavior where one exists.
 3. Port the shadcn examples to `app/actions/docs/components/public/examples/<example-name>.tsx`, one per file.
-4. Add the page content in `app/actions/docs/components/content/<component-name>.ts` and list it in `content/index.ts`.
+4. Write the page in `app/actions/docs/components/content/<component-name>.md`, using an existing page as a template (see "Docs content" in DEVELOPMENT.md). The sidebar and registry pick it up automatically.
 5. Compare each example at `/view/<example-name>` with `https://ui.shadcn.com/view/new-york-v4/<example-name>`, in light and dark mode.
 
 ## Code style

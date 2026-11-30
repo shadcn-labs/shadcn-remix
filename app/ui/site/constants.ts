@@ -18,8 +18,9 @@ export const LINK = {
   GITHUB_EDIT: `${githubUrl}/edit/${GITHUB.branch}`,
   PORTFOLIO: 'https://aniketpawar.com',
   SHADCN_LABS: 'https://shadcn-labs.com',
-  SPONSOR: `https://github.com/sponsors/${GITHUB.user}`,
   X_SHADCN_LABS: 'https://x.com/shadcnlabs',
+  SHADCN_MCP_DOCS: 'https://ui.shadcn.com/docs/mcp',
+  SPONSOR: `https://github.com/sponsors/${GITHUB.user}`,
 } as const
 
 export interface LabsNavLink {
@@ -44,19 +45,19 @@ export const LABS_NAV_SECTIONS: Array<{
     title: 'Registries',
     items: [
       { href: 'https://termcn.dev', name: 'termcn' },
-      { href: 'https://emailcn.run', name: 'emailcn' },
       { href: 'https://framecn.dev', name: 'framecn' },
       { href: 'https://ogimagecn.com', name: 'ogimagecn' },
       { href: 'https://agentcn.run', name: 'agentcn' },
+      { href: 'https://emailcn.run', name: 'emailcn' },
       { href: 'https://mcpcn.dev', name: 'mcpcn' },
-      { href: 'https://editorcn.vercel.app', name: 'editorcn' },
+      { href: 'https://pdfcn.dev', name: 'pdfcn' },
       { href: 'https://shadercn.run', name: 'shadercn' },
+      { href: 'https://editorcn.vercel.app', name: 'editorcn' },
       { href: 'https://mdxcn.dev', name: 'mdxcn' },
       { href: 'https://snapcn.dev', name: 'snapcn' },
       { href: 'https://www.shadcn-form.com', name: 'form-builder' },
       { href: 'https://sensory-ui.com', name: 'sensory-ui' },
       { href: 'https://pinui.xyz', name: 'pin-ui' },
-      { href: 'https://pdfcn.dev', name: 'pdfcn' },
     ],
   },
   {
