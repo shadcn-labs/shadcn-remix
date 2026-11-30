@@ -4,7 +4,7 @@ Thanks for your interest in contributing! For local setup, development commands,
 
 ## Before opening a pull request
 
-Every pull request must be tied to an issue. Before opening a PR, search the existing issues, discussions, and pull requests so you do not duplicate active work. If there is no existing issue, open one and describe the problem, use case, or bug reproduction.
+Every pull request must be tied to an issue. Before opening a PR, search the existing issues, discussions, and pull requests so you do not duplicate active work. If there is no existing issue, open one with the relevant template and describe the problem, use case, or bug reproduction.
 
 For non-trivial changes, wait for discussion on the issue before investing in the implementation. The goal is to agree that the problem is real and that the proposed direction fits shadcn-remix before review shifts to code.
 
@@ -36,7 +36,7 @@ To avoid PRs that are unlikely to be reviewed or merged:
 2. Link the issue where the change was discussed and agreed on.
 3. Make your change, including tests and docs where relevant.
 4. Sign off every commit with `git commit -s`.
-5. Make sure `pnpm typecheck` and `pnpm test` pass.
+5. Make sure `pnpm check`, `pnpm typecheck`, and `pnpm test` pass (`pnpm fix` formats and fixes lint issues).
 6. Open the PR with a clear description of the problem and solution.
 
 ## Developer Certificate of Origin (DCO)
@@ -59,9 +59,15 @@ If you forget, amend the last commit:
 git commit --amend -s --no-edit
 ```
 
+To sign off a series of commits, rebase with `--signoff`:
+
+```bash
+git rebase --signoff main
+```
+
 ## Reporting bugs and requesting features
 
-Please open an [issue](https://github.com/shadcn-labs/shadcn-remix/issues/new).
+Please use the [issue templates](https://github.com/shadcn-labs/shadcn-remix/issues/new/choose).
 
 ## Code of conduct
 

@@ -1,0 +1,14 @@
+pre-commit:
+  jobs:
+    - name: format
+      run: pnpm exec oxfmt --write {staged_files}
+      glob:
+        - "*.{js,ts,tsx,json,jsonc,css}"
+        - "{api,app,scripts}/**/*.{js,mjs,ts,tsx,json,jsonc,css}"
+      stage_fixed: true
+    - name: lint
+      run: pnpm exec oxlint --fix {staged_files}
+      glob:
+        - "*.{js,ts,tsx}"
+        - "{api,app,scripts}/**/*.{js,mjs,ts,tsx}"
+      stage_fixed: true

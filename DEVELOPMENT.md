@@ -78,6 +78,8 @@ Markdown. See `app/actions/docs/content.tsx` for the full list.
 | `pnpm start`     | Start in production mode                                 |
 | `pnpm typecheck` | Run TypeScript type checking                             |
 | `pnpm test`      | Run the tests                                            |
+| `pnpm check`     | Lint (oxlint) and check formatting (oxfmt) with Ultracite |
+| `pnpm fix`       | Format and fix lint issues                                |
 | `pnpm icons`     | Regenerate `app/ui/icons.tsx` from `scripts/generate-icons.ts` |
 
 ## Deploying

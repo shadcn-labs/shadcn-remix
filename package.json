@@ -11,10 +11,10 @@
     "start": "NODE_ENV=production node --import remix/node-tsx server.ts",
     "test": "NODE_ENV=test remix test",
     "typecheck": "tsc --noEmit",
+    "check": "ultracite check",
+    "fix": "ultracite fix",
+    "prepare": "lefthook install",
     "icons": "node scripts/generate-icons.ts"
-  },
-  "engines": {
-    "node": ">=24.3.0"
   },
   "dependencies": {
     "@remix-run/ui": "0.12.1",
@@ -33,7 +33,14 @@
   "devDependencies": {
     "@types/mdast": "4.0.4",
     "@types/node": "latest",
+    "lefthook": "^2.2.4",
     "lucide": "^1.52.0",
-    "typescript": "latest"
+    "oxfmt": "^0.46.0",
+    "oxlint": "^1.95.0",
+    "typescript": "latest",
+    "ultracite": "7.6.1"
+  },
+  "engines": {
+    "node": ">=24.3.0"
   }
 }
