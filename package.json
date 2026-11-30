@@ -19,6 +19,7 @@
   "dependencies": {
     "@remix-run/ui": "0.12.1",
     "@resvg/resvg-js": "^2.6.2",
+    "goeist": "^0.1.0",
     "gray-matter": "4.0.3",
     "mdast-util-to-string": "4.0.0",
     "remark-directive": "4.0.0",

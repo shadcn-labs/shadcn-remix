@@ -2,7 +2,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { unsafeHTML } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 
-import { globalStylesHref, scriptEntry, siteStylesHref } from '../assets.ts'
+import { globalStylesHref, goeistMonoStylesHref, goeistSansStylesHref, scriptEntry, siteStylesHref } from '../assets.ts'
 
 export interface DocumentProps {
   children?: RemixNode
@@ -71,12 +71,8 @@ export function Document(handle: Handle<DocumentProps>) {
           {/* Declares `@layer base, rmx` before any generated component styles. */}
           <link rel="stylesheet" href={globalStylesHref} />
           <link rel="stylesheet" href={siteStylesHref} />
-          <link rel="preconnect" href="https://fonts.googleapis.com" />
-          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-          <link
-            rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
-          />
+          <link rel="stylesheet" href={goeistSansStylesHref} />
+          <link rel="stylesheet" href={goeistMonoStylesHref} />
           {head}
           <ImportMap value={importMap} />
           {preloads.map((preloadHref) => (

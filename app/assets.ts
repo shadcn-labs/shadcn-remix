@@ -12,8 +12,10 @@ export const assets = createAssetServer({
   // `app/ui/**` is the copy-owned component registry; every file there is meant to run in the
   // browser, so the whole directory is public rather than nesting it under `public/`.
   allowFiles: ['app/routes.ts', 'app/**/public/**', 'app/ui/**'],
-  allowPackages: ['remix', '@remix-run/ui'],
+  allowPackages: ['remix', '@remix-run/ui', 'goeist'],
   denyFiles: ['app/**/*.test.*'],
+  // Goeist's stylesheets reference their variable .woff2 files with relative url()s.
+  files: { extensions: ['.woff2'] },
   sourceMaps: isDevelopment ? 'external' : undefined,
   minify: !isDevelopment,
   watch: isDevelopment,
@@ -38,3 +40,6 @@ export const scriptEntry = await assets.getScriptEntry('app/actions/public/entry
 export const globalStylesHref = await assets.getHref('app/ui/globals.css')
 
 export const siteStylesHref = await assets.getHref('app/ui/site/site.css')
+
+export const goeistSansStylesHref = await assets.getHref('node_modules/goeist/assets/goeist-sans/goeist-sans.css')
+export const goeistMonoStylesHref = await assets.getHref('node_modules/goeist/assets/goeist-mono/goeist-mono.css')

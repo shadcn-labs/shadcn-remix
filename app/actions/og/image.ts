@@ -16,13 +16,14 @@ const STONE_400 = '#a8a29e'
 const fonts = loadFonts()
 
 async function loadFonts() {
+  // Satori reads WOFF2 directly; use the static weights so the 500/600 distinction survives.
   let [medium, semibold] = await Promise.all([
-    fs.readFile(new URL('Geist-Medium.ttf', import.meta.url)),
-    fs.readFile(new URL('Geist-SemiBold.ttf', import.meta.url)),
+    fs.readFile(new URL('../../../node_modules/goeist/assets/goeist-sans/Goeist-Medium.woff2', import.meta.url)),
+    fs.readFile(new URL('../../../node_modules/goeist/assets/goeist-sans/Goeist-SemiBold.woff2', import.meta.url)),
   ])
   return [
-    { name: 'Geist', data: medium, weight: 500 as const, style: 'normal' as const },
-    { name: 'Geist', data: semibold, weight: 600 as const, style: 'normal' as const },
+    { name: 'Goeist', data: medium, weight: 500 as const, style: 'normal' as const },
+    { name: 'Goeist', data: semibold, weight: 600 as const, style: 'normal' as const },
   ]
 }
 
@@ -54,7 +55,7 @@ function card(title: string, description: string): Node {
       height: '100%',
       backgroundColor: 'black',
       color: 'white',
-      fontFamily: 'Geist',
+      fontFamily: 'Goeist',
     },
     children: [
       rule({ top: 0, bottom: 0, left: 64, width: 1, borderLeftWidth: 1, borderStyle: 'dashed' }),
