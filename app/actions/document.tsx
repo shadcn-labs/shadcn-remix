@@ -41,6 +41,9 @@ const themeScript = `(() => {
 export function Document(handle: Handle<DocumentProps>) {
   return () => {
     let { children, head, title, description = SITE_DESCRIPTION } = handle.props
+    let ogTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME
+    // The image shows the bare page title, like the shadcn-cssinjs `/og` route.
+    let ogImage = `${SITE_URL}/og?${new URLSearchParams({ title: title ?? SITE_NAME, description })}`
     let { href, importMap, preloads } = scriptEntry
 
     return (
@@ -56,11 +59,16 @@ export function Document(handle: Handle<DocumentProps>) {
           <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
           <meta property="og:type" content="website" />
           <meta property="og:site_name" content={SITE_NAME} />
-          <meta property="og:title" content={title ? `${title} | ${SITE_NAME}` : SITE_NAME} />
+          <meta property="og:title" content={ogTitle} />
           <meta property="og:description" content={description} />
-          <meta property="og:image" content={`${SITE_URL}/opengraph-image.png`} />
+          <meta property="og:image" content={ogImage} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={ogTitle} />
           <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:image" content={`${SITE_URL}/opengraph-image.png`} />
+          <meta name="twitter:title" content={ogTitle} />
+          <meta name="twitter:description" content={description} />
+          <meta name="twitter:image" content={ogImage} />
           {/* Declares `@layer base, rmx` before any generated component styles. */}
           <link rel="stylesheet" href={globalStylesHref} />
           <link rel="stylesheet" href={siteStylesHref} />

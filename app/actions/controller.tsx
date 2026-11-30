@@ -5,10 +5,11 @@ import { routes } from '../routes.ts'
 import { loadExample } from './docs/components/examples.ts'
 import { allDocsMarkdown, docsMarkdown } from './docs/markdown.ts'
 import { githubStargazers, githubStars, siteNav } from './docs/navigation.ts'
-import { Document } from './document.tsx'
+import { Document, SITE_DESCRIPTION, SITE_NAME } from './document.tsx'
 import { HomePage } from './home-page.tsx'
 import { llmsTxt, robotsTxt, sitemapXml } from './llms.ts'
 import { SponsorsPage } from './sponsors-page.tsx'
+import { renderOgImage } from './og/image.ts'
 
 function text(body: string, contentType = 'text/plain') {
   return new Response(body, {
@@ -49,6 +50,14 @@ export default createController(routes, {
     },
     robots(context) {
       return text(robotsTxt(context.url.origin))
+    },
+    async og(context) {
+      let { searchParams } = context.url
+      let title = (searchParams.get('title') || SITE_NAME).slice(0, 120)
+      let description = (searchParams.get('description') || SITE_DESCRIPTION).slice(0, 300)
+      return new Response(await renderOgImage(title, description), {
+        headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400, immutable' },
+      })
     },
     sitemap(context) {
       return text(sitemapXml(context.url.origin), 'application/xml')

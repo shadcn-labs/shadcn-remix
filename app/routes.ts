@@ -12,6 +12,8 @@ export const routes = route({
   llmsFull: get('/llms-full.txt'),
   robots: get('/robots.txt'),
   sitemap: get('/sitemap.xml'),
+  /** Open Graph image for a page: `/og?title=…&description=…`. */
+  og: get('/og'),
   /** Markdown mirror of a docs page: `/docs.md`, `/docs/installation.md`, `/docs/components/button.md`. */
   docsMarkdown: get('/docs(/*path).md'),
   docs: route('docs', {

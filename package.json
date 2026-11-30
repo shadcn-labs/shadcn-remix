@@ -18,12 +18,14 @@
   },
   "dependencies": {
     "@remix-run/ui": "0.12.1",
+    "@resvg/resvg-js": "^2.6.2",
     "gray-matter": "4.0.3",
     "mdast-util-to-string": "4.0.0",
     "remark-directive": "4.0.0",
     "remark-gfm": "4.0.1",
     "remark-parse": "11.0.0",
     "remix": "^3.0.0",
+    "satori": "^0.63.2",
     "shiki": "^4.5.0",
     "unified": "11.0.5",
     "unist-util-visit": "5.1.0"
