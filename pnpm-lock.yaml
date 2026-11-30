@@ -6,7 +6,9 @@ settings:
 
 importers:
 
-  .:
+  .: {}
+
+  apps/web:
     dependencies:
       '@remix-run/ui':
         specifier: 0.12.1
@@ -29,6 +31,9 @@ importers:
       remix:
         specifier: ^3.0.0
         version: 3.0.0(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)
+      shadcn-remix:
+        specifier: workspace:*
+        version: link:../../packages/cli
       shiki:
         specifier: ^4.5.0
         version: 4.5.0
@@ -51,6 +56,12 @@ importers:
       typescript:
         specifier: latest
         version: 6.0.3
+
+  packages/cli:
+    dependencies:
+      remix:
+        specifier: 3.0.0
+        version: 3.0.0(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)
 
 packages:
 

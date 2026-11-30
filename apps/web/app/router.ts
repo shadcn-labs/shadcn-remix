@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url'
+
 import { createRouter, type MiddlewareContext } from 'remix/router'
 import { render } from 'remix/middleware/render'
 import { staticFiles } from 'remix/middleware/static'
@@ -20,7 +22,7 @@ declare module 'remix' {
 }
 
 export const router = createRouter<AppContext>({
-  middleware: [staticFiles('./public', { index: false }), renderMiddleware],
+  middleware: [staticFiles(fileURLToPath(new URL('../public/', import.meta.url)), { index: false }), renderMiddleware],
   defaultHandler: notFound,
 })
 

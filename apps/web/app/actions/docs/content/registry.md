@@ -15,7 +15,7 @@ The CLI installs the npm dependencies, pulls in the registry dependencies, and w
 
 ## Namespaced registry
 
-Add the registry to `components.json` under `registries` to install items by name.
+Add the registry to `components.json` under `registries` to install items by name. Projects created with the `shadcn-remix` CLI already have this entry.
 
 ```json title="components.json"
 {

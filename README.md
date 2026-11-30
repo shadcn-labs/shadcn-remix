@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/favicon.svg" alt="shadcn-remix logo" height="96" />
+  <img src="apps/web/public/favicon.svg" alt="shadcn-remix logo" height="96" />
 </p>
 
 <h1 align="center">shadcn-remix</h1>
@@ -14,7 +14,7 @@ Accessible and customizable components that you can copy and paste into your app
 
 Built on top of [@remix-run/ui](https://www.npmjs.com/package/@remix-run/ui) (headless primitives) and styled with the `css()` mixin of [remix/component](https://github.com/remix-run/remix/tree/main/packages/component).
 
-![hero](public/opengraph-image.png)
+![hero](apps/web/public/opengraph-image.png)
 
 ## Documentation
 

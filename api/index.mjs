@@ -5,7 +5,7 @@
 // the loader is registered, so it must be a dynamic import.
 import 'remix/node-tsx'
 
-const { router } = await import('../app/router.ts')
+const { router } = await import('../apps/web/app/router.ts')
 
 export default {
   fetch(request) {
