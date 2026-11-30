@@ -16,6 +16,7 @@ description: Notable changes to the shadcn-remix registry and docs.
 - A new homepage with a component showcase and a command box cycling through every registry item.
 - A [Sponsors](/sponsors) page.
 - Shadcn Labs navigation in the header.
+- The theme customizer is gone; components follow the shadcn/ui tokens in `globals.css`.
 
 ## October 2026
 

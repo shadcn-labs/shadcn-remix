@@ -2,7 +2,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { unsafeHTML } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 
-import { globalStylesHref, scriptEntry, siteStylesHref, themesStylesHref } from '../assets.ts'
+import { globalStylesHref, scriptEntry, siteStylesHref } from '../assets.ts'
 
 export interface DocumentProps {
   children?: RemixNode
@@ -21,9 +21,8 @@ const META_THEME_COLORS = { light: '#ffffff', dark: '#0a0a0a' }
 const SITE_URL = process.env.SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://shadcn-remix.vercel.app')
 
-// Runs before first paint so stored preferences never flash. `localStorage.theme` is
-// 'light' | 'dark' | 'system' (missing = system), matching next-themes in the React docs sites;
-// `theme-color` / `theme-radius` come from the theme customizer (`app/ui/site/theme-customizer.tsx`).
+// Runs before first paint so the stored color scheme never flashes. `localStorage.theme` is
+// 'light' | 'dark' | 'system' (missing = system), matching next-themes in the React docs sites.
 const themeScript = `(() => {
   try {
     let root = document.documentElement
@@ -31,9 +30,6 @@ const themeScript = `(() => {
     let dark = stored === 'dark' || ((stored === null || stored === 'system') && matchMedia('(prefers-color-scheme: dark)').matches)
     root.classList.toggle('dark', dark)
     root.style.colorScheme = dark ? 'dark' : 'light'
-    root.classList.add('theme-' + (localStorage.getItem('theme-color') || 'default'))
-    let radius = localStorage.getItem('theme-radius')
-    if (radius) root.style.setProperty('--radius', radius)
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '${META_THEME_COLORS.dark}' : '${META_THEME_COLORS.light}')
   } catch {}
 })()`
@@ -72,7 +68,6 @@ export function Document(handle: Handle<DocumentProps>) {
           {/* Declares `@layer base, rmx` before any generated component styles. */}
           <link rel="stylesheet" href={globalStylesHref} />
           <link rel="stylesheet" href={siteStylesHref} />
-          <link rel="stylesheet" href={themesStylesHref} />
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
           <link

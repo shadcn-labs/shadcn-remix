@@ -10,7 +10,6 @@ import { LabsNav } from './labs-nav.tsx'
 import { MobileNav } from './mobile-nav.tsx'
 import { SiteSettings } from './site-settings.tsx'
 import { containerWrapper, srOnly } from './styles.ts'
-import { ThemeCustomizer } from './theme-customizer.tsx'
 
 const headerStyles = css({
   position: 'sticky',
@@ -100,7 +99,6 @@ export function SiteHeader(handle: Handle<SiteHeaderProps>) {
                 <CommandMenu nav={nav} />
               </div>
               <GithubStars stars={stars} />
-              <ThemeCustomizer />
               <SiteSettings />
             </div>
           </div>

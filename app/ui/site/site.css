@@ -144,8 +144,13 @@
 }
 
 @layer base {
-  /* The theme customizer's Mono palette swaps `--font-sans` on `.theme-container`. */
   .theme-container {
     font-family: var(--font-sans);
+    /* The site's blue chart palette (shadcn-cssinjs default theme), for the homepage showcase. */
+    --chart-1: oklch(80.9% 0.105 251.813);
+    --chart-2: oklch(62.3% 0.214 259.815);
+    --chart-3: oklch(54.6% 0.245 262.881);
+    --chart-4: oklch(48.8% 0.243 264.376);
+    --chart-5: oklch(42.4% 0.199 265.638);
   }
 }

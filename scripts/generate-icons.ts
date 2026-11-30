@@ -6,9 +6,6 @@ import * as fs from 'node:fs/promises'
 import * as lucide from 'lucide'
 
 const ICONS = [
-  'Undo2Icon',
-  'ShuffleIcon',
-  'WandSparklesIcon',
   'PaletteIcon',
   'Code2Icon',
   'AlertCircleIcon',
