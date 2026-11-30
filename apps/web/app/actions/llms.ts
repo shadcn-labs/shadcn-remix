@@ -48,6 +48,7 @@ export function robotsTxt(origin: string): string {
 export function sitemapXml(origin: string): string {
   let entries: Array<{ href: string; priority: number; changefreq: 'weekly' | 'monthly' }> = [
     { href: routes.home.href(), priority: 1, changefreq: 'monthly' },
+    { href: routes.create.href(), priority: 0.7, changefreq: 'monthly' },
     { href: routes.sponsors.href(), priority: 0.5, changefreq: 'monthly' },
     ...docsOrder.map((link) => ({
       href: link.href,

@@ -1,37 +1,17 @@
 {
-  "name": "shadcn-remix",
+  "name": "shadcn-remix-workspace",
   "private": true,
-  "type": "module",
-  "imports": {
-    "#app/*": "./app/*"
-  },
-  "scripts": {
-    "dev": "NODE_ENV=development node --watch --import remix/node-tsx server.ts",
-    "hmr": "NODE_ENV=development node hmr.ts",
-    "start": "NODE_ENV=production node --import remix/node-tsx server.ts",
-    "test": "NODE_ENV=test remix test",
-    "typecheck": "tsc --noEmit",
-    "icons": "node scripts/generate-icons.ts"
-  },
+  "packageManager": "pnpm@10.28.2",
   "engines": {
     "node": ">=24.3.0"
   },
-  "dependencies": {
-    "@remix-run/ui": "0.12.1",
-    "gray-matter": "4.0.3",
-    "mdast-util-to-string": "4.0.0",
-    "remark-directive": "4.0.0",
-    "remark-gfm": "4.0.1",
-    "remark-parse": "11.0.0",
-    "remix": "^3.0.0",
-    "shiki": "^4.5.0",
-    "unified": "11.0.5",
-    "unist-util-visit": "5.1.0"
-  },
-  "devDependencies": {
-    "@types/mdast": "4.0.4",
-    "@types/node": "latest",
-    "lucide": "^1.52.0",
-    "typescript": "latest"
+  "scripts": {
+    "dev": "pnpm --filter @shadcn-remix/web dev",
+    "hmr": "pnpm --filter @shadcn-remix/web hmr",
+    "start": "pnpm --filter @shadcn-remix/web start",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm --filter @shadcn-remix/web typecheck",
+    "icons": "pnpm --filter @shadcn-remix/web icons",
+    "cli": "node packages/cli/bin.mjs"
   }
 }

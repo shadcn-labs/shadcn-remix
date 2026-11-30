@@ -17,10 +17,10 @@ To avoid PRs that are unlikely to be reviewed or merged:
 
 ## Adding a new component
 
-1. Port the shadcn/ui (`new-york-v4`) source to `app/ui/<component-name>.tsx`: same exported names, props, variants and `data-*` attributes. `className` becomes `mix`; `asChild` becomes an exported style recipe such as `buttonVariants()`.
+1. Port the shadcn/ui (`new-york-v4`) source to `apps/web/app/ui/<component-name>.tsx`: same exported names, props, variants and `data-*` attributes. `className` becomes `mix`; `asChild` becomes an exported style recipe such as `buttonVariants()`.
 2. Use `@remix-run/ui` primitives for behavior where one exists.
-3. Port the shadcn examples to `app/actions/docs/components/public/examples/<example-name>.tsx`, one per file.
-4. Write the page in `app/actions/docs/components/content/<component-name>.md`, using an existing page as a template (see "Docs content" in DEVELOPMENT.md). The sidebar and registry pick it up automatically.
+3. Port the shadcn examples to `apps/web/app/actions/docs/components/public/examples/<example-name>.tsx`, one per file.
+4. Write the page in `apps/web/app/actions/docs/components/content/<component-name>.md`, using an existing page as a template (see "Docs content" in DEVELOPMENT.md). The sidebar and registry pick it up automatically.
 5. Compare each example at `/view/<example-name>` with `https://ui.shadcn.com/view/new-york-v4/<example-name>`, in light and dark mode.
 
 ## Code style

@@ -2,6 +2,7 @@ import { createController } from 'remix/router'
 
 import { assets } from '../assets.ts'
 import { routes } from '../routes.ts'
+import { CreatePage } from './create-page.tsx'
 import { loadExample } from './docs/components/examples.ts'
 import { allDocsMarkdown, docsMarkdown } from './docs/markdown.ts'
 import { githubStargazers, githubStars, siteNav } from './docs/navigation.ts'
@@ -29,6 +30,11 @@ export default createController(routes, {
           stars={githubStars()}
           origin={context.url.origin}
         />,
+      )
+    },
+    create(context) {
+      return context.render(
+        <CreatePage pathname={context.url.pathname} nav={siteNav} stars={githubStars()} />,
       )
     },
     async sponsors(context) {

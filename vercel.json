@@ -3,10 +3,10 @@
   "framework": null,
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "",
-  "outputDirectory": "public",
+  "outputDirectory": "apps/web/public",
   "functions": {
     "api/index.mjs": {
-      "includeFiles": "{app/**,node_modules/**,tsconfig.json,package.json}",
+      "includeFiles": "{apps/web/app/**,apps/web/package.json,apps/web/tsconfig.json,apps/web/node_modules/**,node_modules/**,packages/cli/package.json,packages/cli/src/presets.json}",
       "maxDuration": 30
     }
   },

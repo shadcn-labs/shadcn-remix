@@ -7,6 +7,7 @@ export const siteNav: SiteNav = {
   main: [
     { title: 'Docs', href: routes.docs.index.href() },
     { title: 'Components', href: routes.docs.components.index.href() },
+    { title: 'Create', href: routes.create.href() },
     { title: 'Sponsors', href: routes.sponsors.href() },
   ],
   /** The sidebar's "Sections", in shadcn-cssinjs order. */

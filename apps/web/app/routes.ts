@@ -3,6 +3,7 @@ import { get, route } from 'remix/routes'
 export const routes = route({
   assets: get('/assets/*path'),
   home: '/',
+  create: '/create',
   sponsors: '/sponsors',
   /** One example rendered alone, like ui.shadcn.com/view/new-york-v4/<name>. */
   view: get('/view/:name'),

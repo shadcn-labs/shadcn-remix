@@ -1,0 +1,29 @@
+{
+  "name": "shadcn-remix",
+  "version": "0.1.0",
+  "description": "Create Remix 3 projects with shadcn-remix components and a native CSS theme",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shadcn-labs/shadcn-remix.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://www.shadcn-remix.com/docs/installation",
+  "bin": {
+    "shadcn-remix": "./bin.mjs"
+  },
+  "exports": {
+    "./presets": "./src/presets.json"
+  },
+  "files": ["bin.mjs", "src", "templates"],
+  "engines": {
+    "node": ">=24.3.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "remix": "3.0.0"
+  }
+}
