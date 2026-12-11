@@ -284,6 +284,7 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
               value={website}
               mix={on('input', (event) => {
                 website = event.currentTarget.value
+                void handle.update()
               })}
             />
             <div mix={fieldStyles}>
@@ -306,8 +307,9 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
                     if (status === 'error') {
                       status = 'idle'
                       message = ''
-                      void handle.update()
                     }
+                    // `value` is controlled: re-render so the runtime keeps what was typed.
+                    void handle.update()
                   }),
                 ]}
               />
