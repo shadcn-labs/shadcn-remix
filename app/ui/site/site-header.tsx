@@ -9,8 +9,8 @@ import { LINK, SITE, withUtm, type SiteNav } from './constants.ts'
 import { LabsNav } from './labs-nav.tsx'
 import { MobileNav } from './mobile-nav.tsx'
 import { SiteSettings } from './site-settings.tsx'
-import { SubscribePrompt } from './subscribe-prompt.tsx'
 import { containerWrapper, srOnly } from './styles.ts'
+import { SubscribePrompt } from './subscribe-prompt.tsx'
 
 const headerStyles = css({
   position: 'sticky',
