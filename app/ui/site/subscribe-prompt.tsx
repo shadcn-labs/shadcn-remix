@@ -187,20 +187,12 @@ const issueLinkStyles = css({
   textUnderlineOffset: '4px',
 })
 
-const successStyles = css({
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  gap: '1rem',
-  paddingBlock: '0.5rem',
-  textAlign: 'center',
-})
-
 const successBadgeStyles = css({
   display: 'grid',
   placeItems: 'center',
-  width: '2.5rem',
-  height: '2.5rem',
+  alignSelf: 'center',
+  width: '3.25rem',
+  height: '3.25rem',
   borderRadius: '9999px',
   backgroundColor: 'rgb(0 130 251 / 0.1)',
   color: '#0082fb',
@@ -410,11 +402,11 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
         </div>
 
         {status === 'success' ? (
-          <div mix={successStyles}>
+          <>
             <span mix={successBadgeStyles}>
-              <CheckIcon size={20} strokeWidth={2.5} />
+              <CheckIcon size={24} strokeWidth={2.5} />
             </span>
-            <output mix={stackStyles}>
+            <output mix={[stackStyles, css({ textAlign: 'center' })]}>
               <h2
                 id="subscribe-prompt-title"
                 tabIndex={-1}
@@ -437,7 +429,7 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
             >
               Read the latest issue
             </a>
-          </div>
+          </>
         ) : (
           <>
             <div mix={stackStyles}>
