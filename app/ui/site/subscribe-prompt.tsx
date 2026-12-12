@@ -15,7 +15,7 @@ const SOURCE = 'shadcn-remix'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
 type View = 'main' | 'weekly'
-/** Clicks slide in the direction of travel, keyboard (Escape, Enter/Space) swaps instantly. */
+/** Views slide in the direction of travel; the first open shows the main view without a slide. */
 type ViewMode = 'forward' | 'back' | 'instant'
 
 function wasRecentlyDismissed(): boolean {
@@ -189,11 +189,10 @@ const issueLinkStyles = css({
 
 const successStyles = css({
   display: 'flex',
-  flex: '1',
   flexDirection: 'column',
   alignItems: 'center',
-  justifyContent: 'center',
   gap: '1rem',
+  paddingBlock: '0.5rem',
   textAlign: 'center',
 })
 
@@ -226,9 +225,6 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
   let website = ''
   let status: Status = 'idle'
   let message = ''
-  /* the signup view is held at the main view's height, so the card never resizes */
-  let mainHeight = 0
-  let mainView: HTMLElement | undefined
   let weeklyCard: HTMLElement | undefined
   let emailInput: HTMLInputElement | undefined
   let successTitle: HTMLElement | undefined
@@ -249,17 +245,15 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
     void handle.update()
   }
 
-  /* `fromKeyboard`: a click whose `detail` is 0 (Enter/Space) */
-  function showWeekly(fromKeyboard: boolean) {
-    mainHeight = mainView?.offsetHeight ?? 0
-    viewMode = fromKeyboard ? 'instant' : 'forward'
+  function showWeekly() {
+    viewMode = 'forward'
     view = 'weekly'
     void handle.update()
     handle.queueTask(focusWeekly)
   }
 
-  function showMain(fromKeyboard: boolean) {
-    viewMode = fromKeyboard ? 'instant' : 'back'
+  function showMain() {
+    viewMode = 'back'
     view = 'main'
     if (status === 'error') {
       status = 'idle'
@@ -320,7 +314,7 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
       'keydown',
       (event) => {
         if (!open || event.key !== 'Escape') return
-        if (view === 'weekly') showMain(true)
+        if (view === 'weekly') showMain()
         else dismiss()
       },
       { signal: handle.signal },
@@ -339,7 +333,7 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
 
   function renderMain() {
     return (
-      <div key="main" mix={[viewStyles, viewModeStyles[viewMode], ref((node: HTMLElement) => (mainView = node))]}>
+      <div key="main" mix={[viewStyles, viewModeStyles[viewMode]]}>
         <LogoMark width="24" height="24" />
 
         <div mix={stackStyles}>
@@ -379,11 +373,7 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
         <button
           type="button"
           data-sound="click"
-          mix={[
-            weeklyCardStyles,
-            ref((node: HTMLElement) => (weeklyCard = node)),
-            on('click', (event) => showWeekly(event.detail === 0)),
-          ]}
+          mix={[weeklyCardStyles, ref((node: HTMLElement) => (weeklyCard = node)), on('click', () => showWeekly())]}
         >
           <span mix={weeklyTileStyles}>
             <ShadcnWeeklyIcon
@@ -406,14 +396,13 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
 
   function renderWeekly() {
     return (
-      <div key="weekly" mix={[viewStyles, viewModeStyles[viewMode]]} style={{ minHeight: `${mainHeight}px` }}>
+      <div key="weekly" mix={[viewStyles, viewModeStyles[viewMode]]}>
         <div mix={weeklyHeaderStyles}>
           <ShadcnWeeklyIcon width="20" height="20" />
           Shadcn Weekly
         </div>
 
         {status === 'success' ? (
-          /* the confirmation takes over the view, centred in the space the form used */
           <div mix={successStyles}>
             <span mix={successBadgeStyles}>
               <CheckIcon size={20} strokeWidth={2.5} />
@@ -562,7 +551,7 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
             type="button"
             aria-label="Back"
             data-sound="click"
-            mix={[cornerStyles, css({ left: '0.75rem' }), on('click', (event) => showMain(event.detail === 0))]}
+            mix={[cornerStyles, css({ left: '0.75rem' }), on('click', () => showMain())]}
           >
             <ArrowLeftIcon size={16} />
           </button>
