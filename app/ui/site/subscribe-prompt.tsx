@@ -218,6 +218,7 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
   let status: Status = 'idle'
   let message = ''
   let weeklyCard: HTMLElement | undefined
+  let dialogNode: HTMLElement | undefined
   let emailInput: HTMLInputElement | undefined
   let successTitle: HTMLElement | undefined
 
@@ -251,6 +252,8 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
   }
 
   function showMain() {
+    // stay on the signup while it is sending, so its confirmation is seen
+    if (status === 'loading') return
     viewMode = 'back'
     view = 'main'
     if (status === 'error') {
@@ -313,6 +316,9 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
       (event) => {
         // skip an Escape another overlay (a menu, a dialog) already handled
         if (!open || event.key !== 'Escape' || event.defaultPrevented) return
+        // an Escape meant for a search box or a menu elsewhere leaves the prompt alone
+        let active = document.activeElement
+        if (active && active !== document.body && !dialogNode?.contains(active)) return
         if (view === 'weekly') showMain()
         else dismiss()
       },
@@ -543,14 +549,19 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
         open
         aria-labelledby="subscribe-prompt-title"
         aria-describedby="subscribe-prompt-description"
-        mix={promptStyles}
+        mix={[promptStyles, ref((node: HTMLElement) => (dialogNode = node))]}
       >
         {view === 'weekly' ? (
           <button
             type="button"
             aria-label="Back"
             data-sound="click"
-            mix={[cornerStyles, css({ left: '0.75rem' }), on('click', () => showMain())]}
+            disabled={status === 'loading'}
+            mix={[
+              cornerStyles,
+              css({ left: '0.75rem', '&:disabled': { opacity: 0.5, cursor: 'default' } }),
+              on('click', () => showMain()),
+            ]}
           >
             <ArrowLeftIcon size={16} />
           </button>
