@@ -231,6 +231,17 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
   let mainView: HTMLElement | undefined
   let weeklyCard: HTMLElement | undefined
   let emailInput: HTMLInputElement | undefined
+  let successTitle: HTMLElement | undefined
+
+  /*
+   * The view's first stop: the email field, or the confirmation once subscribed. The confirmation
+   * replaces the form (and its focused Subscribe button), so it takes focus itself: screen readers
+   * announce it and the next Tab reaches "Read the latest issue".
+   */
+  function focusWeekly() {
+    if (status === 'success') successTitle?.focus({ preventScroll: true })
+    else emailInput?.focus({ preventScroll: true })
+  }
 
   function dismiss() {
     rememberDismissal()
@@ -244,7 +255,7 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
     viewMode = fromKeyboard ? 'instant' : 'forward'
     view = 'weekly'
     void handle.update()
-    handle.queueTask(() => emailInput?.focus({ preventScroll: true }))
+    handle.queueTask(focusWeekly)
   }
 
   function showMain(fromKeyboard: boolean) {
@@ -291,6 +302,7 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
       rememberDismissal()
     }
     void handle.update()
+    if (status === 'success') handle.queueTask(focusWeekly)
   }
 
   handle.queueTask(() => {
@@ -407,7 +419,11 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
               <CheckIcon size={20} strokeWidth={2.5} />
             </span>
             <output mix={stackStyles}>
-              <h2 id="subscribe-prompt-title" mix={titleStyles}>
+              <h2
+                id="subscribe-prompt-title"
+                tabIndex={-1}
+                mix={[titleStyles, css({ outline: 'none' }), ref((node: HTMLElement) => (successTitle = node))]}
+              >
                 Thanks for subscribing!
               </h2>
               <span id="subscribe-prompt-description" mix={[mutedTextStyles, css({ textWrap: 'balance' })]}>
