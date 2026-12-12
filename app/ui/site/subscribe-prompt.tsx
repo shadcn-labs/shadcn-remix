@@ -21,7 +21,7 @@ type ViewMode = 'forward' | 'back' | 'instant'
 function wasRecentlyDismissed(): boolean {
   try {
     let at = Number(localStorage.getItem(DISMISSED_KEY))
-    return at > 0 && Date.now() - at < DISMISS_MS
+    return at > 0 && at <= Date.now() && Date.now() - at < DISMISS_MS
   } catch {
     return false
   }
@@ -239,6 +239,12 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
     else emailInput?.focus({ preventScroll: true })
   }
 
+  /* After subscribing: only while the visitor is still in the prompt, not if they moved on to the page */
+  function focusConfirmation() {
+    let active = document.activeElement
+    if (active === document.body || (successTitle?.closest('dialog')?.contains(active) ?? false)) focusWeekly()
+  }
+
   function dismiss() {
     rememberDismissal()
     open = false
@@ -296,7 +302,7 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
       rememberDismissal()
     }
     void handle.update()
-    if (status === 'success') handle.queueTask(focusWeekly)
+    if (status === 'success') handle.queueTask(focusConfirmation)
   }
 
   handle.queueTask(() => {
@@ -313,7 +319,8 @@ export const SubscribePrompt = clientEntry(import.meta.url, function SubscribePr
     window.addEventListener(
       'keydown',
       (event) => {
-        if (!open || event.key !== 'Escape') return
+        // skip an Escape another overlay (a menu, a dialog) already handled
+        if (!open || event.key !== 'Escape' || event.defaultPrevented) return
         if (view === 'weekly') showMain()
         else dismiss()
       },
