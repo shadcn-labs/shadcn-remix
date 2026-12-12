@@ -1,9 +1,11 @@
-import { get, route } from 'remix/routes'
+import { get, post, route } from 'remix/routes'
 
 export const routes = route({
   assets: get('/assets/*path'),
   home: '/',
   sponsors: '/sponsors',
+  /** Same-origin proxy to the central Shadcn Weekly subscribe API. */
+  subscribe: post('/api/subscribe'),
   /** One example rendered alone, like ui.shadcn.com/view/new-york-v4/<name>. */
   view: get('/view/:name'),
   /** Index of the docs for LLMs (https://llmstxt.org). */

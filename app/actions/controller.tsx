@@ -10,6 +10,7 @@ import { HomePage } from './home-page.tsx'
 import { llmsTxt, robotsTxt, sitemapXml } from './llms.ts'
 import { renderOgImage } from './og/image.ts'
 import { SponsorsPage } from './sponsors-page.tsx'
+import { forwardSubscribe } from './subscribe.ts'
 
 function text(body: string, contentType = 'text/plain') {
   return new Response(body, {
@@ -26,6 +27,9 @@ export default createController(routes, {
       return context.render(
         <HomePage pathname={context.url.pathname} nav={siteNav} stars={githubStars()} origin={context.url.origin} />,
       )
+    },
+    subscribe(context) {
+      return forwardSubscribe(context.request)
     },
     async sponsors(context) {
       return context.render(
