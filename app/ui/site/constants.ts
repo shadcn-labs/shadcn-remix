@@ -45,7 +45,6 @@ export const LABS_NAV_SECTIONS: {
     title: 'Registries',
     items: [
       { href: 'https://termcn.dev', name: 'termcn' },
-      { href: 'https://framecn.dev', name: 'framecn' },
       { href: 'https://ogimagecn.com', name: 'ogimagecn' },
       { href: 'https://agentcn.run', name: 'agentcn' },
       { href: 'https://emailcn.run', name: 'emailcn' },
