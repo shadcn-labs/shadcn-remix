@@ -10,6 +10,7 @@ import { LabsNav } from './labs-nav.tsx'
 import { MobileNav } from './mobile-nav.tsx'
 import { SiteSettings } from './site-settings.tsx'
 import { containerWrapper, srOnly } from './styles.ts'
+import { SubscribePrompt } from './subscribe-prompt.tsx'
 
 const headerStyles = css({
   position: 'sticky',
@@ -65,45 +66,48 @@ export function SiteHeader(handle: Handle<SiteHeaderProps>) {
   return () => {
     let { pathname, nav, stars } = handle.props
     return (
-      <header mix={headerStyles}>
-        <div mix={[containerWrapper, css({ paddingInline: '1.5rem' })]}>
-          <div mix={innerStyles}>
-            <MobileNav nav={nav} />
-            <div style={{ display: 'flex', alignItems: 'center' }}>
-              <a
-                href={routes.home.href()}
-                data-sound="click"
-                mix={[buttonVariants({ variant: 'ghost', size: 'icon-sm' }), logoStyles]}
-              >
-                <LogoMark />
-                <span mix={srOnly}>{SITE.NAME}</span>
-              </a>
-              <LabsNav />
-            </div>
-            <nav mix={mainNavStyles}>
-              {nav.main.map((item) => (
+      <>
+        <header mix={headerStyles}>
+          <div mix={[containerWrapper, css({ paddingInline: '1.5rem' })]}>
+            <div mix={innerStyles}>
+              <MobileNav nav={nav} />
+              <div style={{ display: 'flex', alignItems: 'center' }}>
                 <a
-                  href={item.href}
+                  href={routes.home.href()}
                   data-sound="click"
-                  mix={[
-                    buttonVariants({ variant: 'ghost', size: 'sm' }),
-                    pathname === item.href ? activeNavStyles : null,
-                  ]}
+                  mix={[buttonVariants({ variant: 'ghost', size: 'icon-sm' }), logoStyles]}
                 >
-                  {item.title}
+                  <LogoMark />
+                  <span mix={srOnly}>{SITE.NAME}</span>
                 </a>
-              ))}
-            </nav>
-            <div mix={rightStyles}>
-              <div mix={searchSlotStyles}>
-                <CommandMenu nav={nav} />
+                <LabsNav />
               </div>
-              <GithubStars stars={stars} />
-              <SiteSettings />
+              <nav mix={mainNavStyles}>
+                {nav.main.map((item) => (
+                  <a
+                    href={item.href}
+                    data-sound="click"
+                    mix={[
+                      buttonVariants({ variant: 'ghost', size: 'sm' }),
+                      pathname === item.href ? activeNavStyles : null,
+                    ]}
+                  >
+                    {item.title}
+                  </a>
+                ))}
+              </nav>
+              <div mix={rightStyles}>
+                <div mix={searchSlotStyles}>
+                  <CommandMenu nav={nav} />
+                </div>
+                <GithubStars stars={stars} />
+                <SiteSettings />
+              </div>
             </div>
           </div>
-        </div>
-      </header>
+        </header>
+        <SubscribePrompt />
+      </>
     )
   }
 }

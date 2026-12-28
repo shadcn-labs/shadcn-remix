@@ -71,6 +71,42 @@ export function XIcon(handle: Handle<Props<'svg'>>) {
   )
 }
 
+/** Shadcn Weekly's app icon, as on shadcnweekly.com. */
+export function ShadcnWeeklyIcon(handle: Handle<Props<'svg'>>) {
+  // Gradient ids are document-global; one per instance keeps multiple marks independent.
+  let gradientId = `shadcn-weekly-${handle.id}`
+  return () => (
+    <svg
+      width="16"
+      height="16"
+      aria-hidden="true"
+      viewBox="0 0 512 512"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...handle.props}
+    >
+      <defs>
+        <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#41a4ff" />
+          <stop offset="1" stop-color="#0082fb" />
+        </linearGradient>
+      </defs>
+      <rect width="512" height="512" fill={`url(#${gradientId})`} rx="128" />
+      <g
+        transform="translate(256 256) scale(0.95) translate(-168 -124)"
+        stroke="#fff"
+        stroke-width="32"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M0 128 80 208" />
+        <path d="M16 40 168 192 320 40" />
+        <path d="M336 128 256 208" />
+      </g>
+    </svg>
+  )
+}
+
 export function DiscordIcon(handle: Handle<Props<'svg'>>) {
   return () => (
     <svg
