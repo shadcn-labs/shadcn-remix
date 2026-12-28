@@ -19,7 +19,7 @@ export function BreadcrumbSeparator() {
           <SlashIcon />
         </BreadcrumbDivider>
         <BreadcrumbItem>
-          <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+          <BreadcrumbLink href="/docs/components">Components</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbDivider>
           <SlashIcon />

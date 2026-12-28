@@ -16,7 +16,7 @@ export function BreadcrumbLink() {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbAnchor href="/components">Components</BreadcrumbAnchor>
+          <BreadcrumbAnchor href="/docs/components">Components</BreadcrumbAnchor>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
