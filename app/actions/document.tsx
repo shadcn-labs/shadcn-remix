@@ -37,6 +37,10 @@ const themeScript = `(() => {
   } catch {}
 })()`
 
+// Queues events until Vercel's script loads. `@vercel/analytics` is not used because the asset server
+// cannot compile it: its published tsconfig.json extends a file outside the package.
+const analyticsScript = `window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments) }`
+
 export function Document(handle: Handle<DocumentProps>) {
   return () => {
     let { children, head, title, description = SITE_DESCRIPTION } = handle.props
@@ -78,6 +82,12 @@ export function Document(handle: Handle<DocumentProps>) {
           {preloads.map((preloadHref) => (
             <link key={preloadHref} rel="modulepreload" href={preloadHref} />
           ))}
+          {process.env.VERCEL ? (
+            <>
+              <script innerHTML={unsafeHTML(analyticsScript)} />
+              <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+            </>
+          ) : null}
           <script type="module" src={href}></script>
         </head>
         <body class="theme-container">{children}</body>

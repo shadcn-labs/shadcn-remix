@@ -1,8 +1,10 @@
 import { run } from 'remix/component'
 import { detectMultipleImportMapSupport, importModule, preloadShim } from 'remix/multiple-import-maps-polyfill'
 
+import { installAnalytics } from '../../ui/site/analytics.ts'
 import { installFeedback } from '../../ui/site/feedback.ts'
 
+installAnalytics()
 installFeedback()
 
 const app = run({
